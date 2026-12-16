@@ -597,3 +597,15 @@
         margin-right:0;
     }
 }
+/* ---- 窄屏下分类标题行（[娱乐休闲] - 直播 - 小说 …）允许折行，行高自动，不再压住下方站点行 ---- */
+@media (max-width:1080px){
+    .siteList dt{
+        height:auto;
+        min-height:30px;
+        padding:2px 10px;
+        line-height:26px;
+    }
+    .siteList dt a{
+        margin:0 5px;
+    }
+}
