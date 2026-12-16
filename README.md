@@ -28,7 +28,7 @@
 - **SEO 基线**：每页 head 固定 16 条 `meta`（description / keywords / og / twitter），`canonical` 与 `og:url` 逐页相等且与真实路径一致，全部写成 `https://49.net.cn/...` 的目录型地址。
 - **站点地图**：`sitemap.xml` 138 条（139 个页面里，留言板数据目录下的 403 占位页不收录），`robots.txt` 放行全站、屏蔽 `feedback/data/` 与 `feedback/api.php`。
 - **编码与结构**：UTF-8 无 BOM、CRLF 换行；标签开闭配平；分类页网格每行 5 条，行末条目用 `class="last"` 去掉右边框。
-- **站点图标**：根目录 `favicon.ico`（兼容旧浏览器自动请求），`static/images/logo/favicon-32.png`（标签页）、`favicon-180.png`（iOS 主屏，白底）；页面 head 里三条 `link` 按目录深度写相对路径。
+- **站点图标**：根目录 `favicon.ico`（兼容旧浏览器自动请求），`static/images/logo/favicon-32.png`（标签页，只取 logo 上方山形、去文字）、`favicon-180.png`（iOS 主屏，完整 logo 白底）；页面 head 里三条 `link` 按目录深度写相对路径。
 - **无第三方依赖**：不加载 CDN、统计或广告脚本；首页仅有一个天气 iframe（i.tianqi.com）。
 
 ## 部署
