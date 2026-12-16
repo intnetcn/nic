@@ -1,0 +1,653 @@
+小清新网址导航 v3.1 —— 发布说明
+================================
+生成日期：2026-12-16
+目录：D:\xqxwzdh_v3.1（当前唯一保留的版本目录）
+编码：全站 UTF-8（无 BOM），页面声明 charset=utf-8
+总体积：4.0 MB / 134 个文件（109 个网页）
+
+一、目录结构
+-------------
+index.html            首页（天气挂件、搜索、左栏工具、站点直达、分类列表）
+dlang.mp3             首页背景音乐（2.7 MB，首页底部 <audio id="bgm"> 引用，需一并上传）
+*.html                16 个根级分类页（彩票 caipiao、出行 chuxing，以及 14 个尚未归类的旧分类，见第 34 条）
+difang\               35 个地方分站
+shfw\                 生活服务目录：21 个分类子目录（购物/股票/汽车/办公/基金/健康/美食/手机/地图/房产/旅游/时尚/生活/保险/儿童/宠物/招聘/大学/英语/男人/家居，各一个 index.html）+ 聚合页 index.html
+gdfl\                 更多分类目录：20 个分类子目录（硬件/桌面/曲艺/摄影/数码/考试/教育/政府/法律/通信/行业/国外/公益/科技/文库/留学/银行/邮箱/目录/名站，各一个 index.html）+ 聚合页 index.html
+yykf\                 应用开发目录：10 个分类子目录（开源/工具/软件下载/存储/企商/系统/AI/设计/IT/IDC 各一个 index.html）+ 聚合页 index.html
+feedback\              留言板（index.html 前端 + api.php 后端 + data\ 数据，见第四节）
+static\css\           3 个样式：home.css / class_common.css / responsive.css
+static\js\            class_common.js / class_difang.js / home_js.js / lib\jquery.js
+static\images\        logo、分类图标、搜索引擎标志
+
+二、相对 v2.2 的主要改动
+-----------------------
+1. 广告/联盟/返利/统计脚本全部清除（153 处清零）。首页天气用第三方天气挂件
+   iframe（i.tianqi.com，见第 9 条），全站仅此一个外站 iframe，无任何外站脚本。
+2. 淘宝、邮箱相关页面与代码全删：mail.html、home_bd.js 及站内贴吧/百科/新闻/图片
+   收录链接（净减 171 条）全部移除；百度只作为搜索入口保留，见第 4 条。
+3. sex.html（两性）整页删除，导航入口同步移除。
+4. 搜索框引擎 7 个，顺序：必应（默认）/ 360 / 头条 / 百度 / 搜狗 / Google / Yandex；
+   首页为 tab 形式，107 个子页（含 35 个地方页）与留言板页为 radio 形式，共 107 页同步；
+   「更多∨」下拉为必应图片、新闻、视频、词典；百度标志为
+   static\images\baidu\baidu.png（官方图重制为 202x48，与其他引擎同规格）。
+5. 首页团购、彩票图标改为 Bootstrap Icons 内联 SVG（购物袋 / 社区）。
+6. 整站 GB2312 → UTF-8，URL 里的 GBK 百分号编码同步转码。
+7. 修好 difang\beijing.html 缺失的 </div>、difang\fujian.html 多余 </li>。
+8. 新增 feedback 留言板：前端 index.html，后端 api.php（PHP 5.6 + 文本数据库，不用数据库）。
+9. 首页天气用天气网（tianqi.com）的免费挂件 iframe，恢复 v2.2 做法：
+   https://i.tianqi.com/index.php?c=code&id=12&num=5
+   660×50，横排 5 天（今天/明天/后天/周几），摆在头部 .head（85px）右侧 660px 位置，
+   样式零改动，只吃 home.css 里 .weather 的既有规则。
+   参数：c=code 固定；id=12 挂件样式编号（换样式改 id）；num=5 显示天数（1-5）。
+   城市由访问者 IP 自动判定，不用改代码。挂件不带统计代码、不写 cookie，
+   窄屏（≤1080）宽度自适应，≤420px 整块隐藏。
+   之前 2345 官方小组件（760×76 缩放 660×66、只能显示 3 天、带 50bangzh 追踪像素）
+   已整块撤掉，相关 .wxFrame 样式与窄屏规则同步删除。
+10. 清理无用的历史文件：删除 widget\weather\（38 个文件，无任何页面引用的残缺
+    第三方天气组件）、feedback\ 下原 ASP 留言本源码（12 个 .asp、post.htm、
+    admin_login.htm、include\ 目录、style.css、留言板说明.txt）。feedback\ 现只剩
+    index.html。
+
+11. 首页背景音乐：dlang.mp3 由底部 <audio id="bgm" loop preload="auto"> 播放，
+    右下角绿色圆形喇叭按钮（.bgmBtn，固定定位 24/24，≤420px 收成 14/14、40px）控制开关：
+    播放中显示带声波喇叭，关闭显示带斜杠喇叭，hover 变深绿、轻放大，支持 Tab 聚焦 + 回车/空格。
+    进站会尝试自动播放，被浏览器自动播放策略拦住时，等访客第一次点击/按键盘/滚动页面
+    自动开始；访客手动关过之后（localStorage 键 xqxwzdh_bgm_on=0）不再自动响。
+    <audio> 没有 volume 属性，改音量在脚本里加一句 a.volume=0.6（0-1）；不想自动响就把
+    localStorage 那条读取的条件改成 false（脚本内 var st={want:...} 一行）。
+12. 首页底部恢复两条快捷链接带（.botList，990 版心，绿框，每行 27px）：
+    「酷站推荐：」指向 cool.html，「常用软件：」指向 soft.html，行尾均有「更多 »」。
+    条目取自对应分类页里已有的站点，未新引入外站；容器加了 clear:both，
+    避免与上方浮动的左栏/右栏重叠。
+13. v3.1：留言板存储由「JSON 数组文件」改为「文本数据库」——feedback\data\messages.php
+    一行一条留言、字段用 Tab 分隔，仍是 PHP 5.6 + 不用 MySQL，可用记事本直接查看和编辑。
+15. 内页补全 meta（2026-12-16）：107 个内页（71 个分类页 + 35 个地方页 + 留言板）统一在 viewport 之后加入 description / keywords / author / copyright / robots / og:title / og:description / og:type / og:url / og:image / twitter:card / twitter:title / twitter:description / X-UA-Compatible，共 14 条；description 与 keywords 按页面标题和该页 h2 小节名自动生成，107 页互不重复；og:url、og:image 均用正式域名 https://49.net.cn 的绝对地址，路径与文件一一对应；全站 108 页（含首页）另加 <link rel="canonical">，与 og:url 完全一致，目录页写 /、/difang/、/feedback/；
+    校验：107 页 head 均 16 个 meta（Content-Type + viewport + 新增 14），标签配平 0 异常，UTF-8 无 BOM、CRLF 换行与原文件一致，头部无游离文本。
+
+14. v3.1：首页底部「酷站推荐 / 常用软件」曾试过与主栏左边缘对齐，已按要求还原为
+    990 版心整宽（左边缘与左栏对齐），窄屏表现与 v3.0 一致。
+
+16. SEO 配套文件（2026-12-16）：根目录新增 robots.txt 与 sitemap.xml。
+    robots.txt 放行全站，屏蔽 feedback/data/ 与 feedback/api.php（留言数据与写入接口），
+    末尾声明 Sitemap 地址；sitemap.xml 收录全站 108 个页面（首页 1.0/daily、分类页 0.8/weekly、
+    地方首页 0.7、地方页 0.6/weekly、留言板 0.3/monthly），URL 与各页 canonical 逐字一致，
+    lastmod 取文件修改日期，共 108 条，XML 已通过解析校验。
+
+17. 站名更换（2026-12-16）：全站由「网址大全 / 清新的网址导航」统一改为「天衍网站导航」。
+    内页 title 保留分类名，写成「硬件 - 天衍网站导航」这种形式；首页 title 为「天衍网站导航」。
+    同步替换的还有 og:title、twitter:title、description / og:description / twitter:description、
+    keywords、copyright、页头 <strong> 站名与 logo 的 alt；首页描述整段重写，去掉原来「网址大全库」的表述。
+    全站 108 页已无「网址大全」「清新的网址导航」残留，页面 URL、canonical、sitemap 不受影响。
+
+18. 电脑页合并（2026-12-16）：it.html 与 computer.html 正文完全重复（152 行仅 head 里 description/keywords/canonical/og:url 不同），合并到 it.html —— 首页 4 处内链（更多分类、站点直达、更多 »）全部改指 it.html；computer.html 改为跳转页（canonical 指向 it.html、noindex,follow、meta refresh + JS、附手动链接），旧外链和新访客都能落到 it.html；sitemap.xml 去掉 computer.html，剩 107 条。
+    注意：首页仍有 50 个站内链接指向不存在的页面（xxyl/ 下的分类目录、mail.html、mall.html、down.html、idc.html 等，共 88 处），这批是首页模板自带的旧链接，尚未处理。
+
+19. 链接补全（2026-12-16）：life.html 生活服务里的「今题网」原为 href="http:jinti.com/"（少两条斜杠，浏览器会当相对路径），已补全为 http://jinti.com/；全站复检这类畸形外链，剩余 0 处。
+
+三、上传方式
+-------------
+1. 把本目录内全部文件上传到主机网站根目录（保持子目录层级不变）。
+2. 默认文档设为 index.html。
+3. 除 feedback\ 需要 PHP 5.6+ 外，其余页面都是纯静态；不需要数据库。
+4. 验证：首页、随便点几个内页、一个地方页、留言板页面能打开且无 404。
+
+四、留言板（PHP 5.6 + 文本数据库，不用 MySQL）
+--------------------------------------------
+页面：feedback\index.html   前端（原来的界面不变，只把存储换成服务器）
+后端：feedback\api.php      PHP 5.6 兼容，单文件，无外部依赖
+数据：feedback\data\messages.php   文本数据库，第一行是 <?php exit; ?> 保护头，
+      之后一行一条留言，字段用 Tab 分隔，顺序为：
+        id   时间戳   昵称   邮箱   内容   IP
+      样子像这样（下面用 <TAB> 表示那个不可见的制表符）：
+        3<TAB>1797417602<TAB>老王<TAB>laowang@example.com<TAB>你好<TAB>127.0.0.1
+      内容里的回车换行存成 \n、制表符存成 \t、反斜杠存成 \\，
+      所以一条留言永远只占一行，用记事本看也是一行一条，不会串行。
+      feedback\data\rate.php       提交频率记录（IP + 时间戳，一行一条）
+      feedback\data\.htaccess      禁止浏览器访问该目录（Apache）
+
+用文本数据库的好处：
+  · 不装 MySQL，PHP 自带的文件函数读写，打理和搬家只拷文件
+  · 用记事本 / Notepad++ 直接打开就能看全部留言、改错字、删掉某一行
+  · 用 Excel 打开时把分隔符选「制表符」，就是一张表格
+  · 只能整文件加锁读写，几千条以内毫无压力；本站默认最多存 2000 条
+
+部署三步：
+  1) 把 feedback\ 整个目录（含 data\）原样上传，层级不变
+  2) 给 feedback\data\ 写权限：文件夹 755 属主为 www-data 即可；不行就临时 777
+  3) 浏览器打开 /feedback/ ，验证码能显示、能发一条留言就算通了
+
+接口（都是同目录 api.php，前端已接好，不用改）：
+  GET  ?action=cap          取算术验证码（算术题 + HMAC 签名，不依赖 session）
+  GET  ?action=list&p=1     分页读取，每页 20 条
+  POST action=post          提交，字段 name / mail / text / code / sig / t
+  GET  ?action=export       导出全部留言为 txt（存档、搬家用）
+  GET  ?action=del&id=1&key=xxx   删除某条
+
+防灌水（api.php 顶部 $CFG 可调）：
+  interval 20 秒/同一 IP；蜜罐字段；链接超过 3 个拒收；昵称 20 字、正文 2-500 字；
+  验证码 30 分钟有效；最多存 2000 条，超出丢最旧的。
+
+想删某条留言（两种办法任选）：
+  办法一 · 网页删：
+    1) 打开 api.php，把 'admin_key' => '' 里填上一串随机字符，比如 'xq-2026-del'
+    2) 访问 /feedback/api.php?action=del&id=留言编号&key=xq-2026-del
+    3) 编号点「导出文本」能看到（#12 这种），也可以直接在 data\messages.php 里看
+    不填 admin_key 时删除接口完全关闭。
+  办法二 · 直接改文本库：
+    用记事本打开 data\messages.php，把不要的那一整行删掉，保存即可。
+    注意：第一行 <?php exit; ?> 不能删，其余行每条要有 6 段、用 Tab 隔开。
+
+备份：
+  直接把 data\messages.php 复制走就是完整备份，拷回来覆盖就是还原。
+
+常见问题：
+  · 提示「data 目录不可写」→ 改文件夹权限
+  · 提示「接口无响应」→ 主机没开 PHP，或 api.php 没上传
+  · 主机是 Nginx 且不认 .htaccess → 数据文件仍受 <?php exit; ?> 保护，
+    只要 PHP 正常就访问不到内容
+  · 用记事本编辑后留言不显示 → 多半是存成了带 BOM 的 UTF-8 或把 Tab 换成了空格，
+    用 Notepad++ 另存为「UTF-8 无 BOM」再试
+
+五、校验结果（2026-12-16 对全部 134 个文件跑过）
+--------------------------------------------
+编码   html/css/js/txt 严格 UTF-8 解码全部通过，U+FFFD 0，charset=utf-8 全站一致、
+       无例外（原来唯一 GBK 的 admin_login.htm 已随 ASP 源码删除）
+结构   div/ul/li/dl/dt/dd/span/label/p/h2/a/form/select/table/tr/td 开闭配平，0 异常
+       空 ul/dl 0 处，重复 id 0 处，缺 title 0 页
+链接   站内死链 0（含图片、css、js 引用）；路径大小写与文件名严格一致，
+       0 处差异，可直接部署到区分大小写的 Linux 主机
+资源   图片无 0 字节、无损坏文件
+样式   3 个 css 花括号配平（156/156、107/107、108/108），均带 @charset "utf-8"
+脚本   外部 js 与各页内联脚本经 node --check 全部通过；浏览器实测首页（1440 /
+       1000 / 395 三种宽度）、内页、地方页、留言板，无 JS 运行时报错
+杂项   垃圾文件（.bak/.tmp/.DS_Store 等）0 个；iframe 1 个（首页 i.tianqi.com 天气挂件）；站内无其他外站脚本
+已删   说明.htm —— 原内容不是说明，而是 meta refresh + JS 强制跳转 hycodes.cn，
+       站内无任何页面引用它，已删除（保留根目录 说明.txt）
+注意   天气挂件来自 i.tianqi.com（图标等资源在 static.tianqistatic.com），需要站点访问者能连上；若访客网络受限，
+       只影响天气那一小块，页面其余部分正常。
+
+六、回滚
+---------
+历史版本（v2.2、v3.0 以及各中间备份目录）已按需求清理，本机现只保留当前目录。
+如需回滚，可用站点源码仓库或上传主机上的旧文件；改动前建议先把本目录整体复制一份再动手。
+
+20. 首页死链清理与 11 个分类页补齐（2026-12-16）：
+    (1) 新建 11 个根目录分类页：mall.html(购物,5 小节 50 条)、idc.html(IDC)、mulu.html(目录)、kaiyuan.html(开源)、
+        bangong.html(办公)、chuxing.html(出行)、ai.html(AI)、mingzhan.html(名站)、qiye.html(企商)、cunchu.html(存储)、
+        xitong.html(系统)，除购物外每页 4 小节，每小节 10 个站点，共 440 个站点入口。
+        页面结构与既有内页完全一致（同一套 head、搜索框、面包屑、.list 版式、页脚），并同样带 14 条 meta + canonical。
+    (2) 4 个不建页的入口就地改向：down.html→soft.html（下载）、shequ.html→bbs.html（社区）、
+        baidu.html→https://www.baidu.com/（百度，改外链）、mail.html 邮箱行去掉链接只留文字（邮箱页已在第 2 条删除）。
+    (3) 首页另有 2 处旧模板错链一并修正：yyxf/kaiyuan/index.html→kaiyuan.html（开源），另一处 mail.html 文字改为无链接。
+    (4) 首页 <ul> 标签配对修复一处（bottomList 区域多出一个空 </ul>，导致 3 条 "更多" 条目落在 ul 之外）。
+    (5) 全站死链复检：88 处/50 唯一 → 45 处/32 唯一，剩余全部是 xxyl/ 系列（用户要求保留该系列页面，暂不改向）。
+    (6) 站点可达性：440 个网址逐条实测，14 个失效站点已换成可用替补（系统之家→微软更新目录、奶牛快传→小鹿快传、
+        Microsoft To Do→Microsoft 365、思否问答→阿里云开发者社区、OneDrive→群晖 Synology、Google 云端硬盘→Seafile、
+        Dropbox→rclone、MEGA→Filemail、哈啰出行→GoFun 出行、OpenStreetMap→MapQuest、沃尔玛中国→京东到家、
+        移动云盘→华为云空间、火山写作→DeepL Write、Linux 中国→Linux迷）；GitHub、百度贴吧、Canva、Stack Overflow、
+        文心一格等被反爬拦截（403/429）但站点正常的予以保留。
+    (7) sitemap.xml 重建：107 → 118 条，新增 11 页（priority 0.8 / weekly），robots.txt 无需改动。
+
+21. xxyl/ 系列 31 个分类页补齐（2026-12-16）：
+    (1) 首页原本指向 xxyl/ 下 31 个不存在页面的链接（45 处），现已按目录结构建页：
+        xxyl/index.html（更多导航，4 小节 40 条）、movie（影视，含 tv 电视 / video 电影 / shipin 直播）、
+        youxi（游戏，含 wangyo 网游 / yeyou 页游 / shouyo 手游 / xiaoyox 小游戏 / danji 单机）、
+        yinyue 音乐、xinwen 新闻（2 小节 20 条）、xiaoshuo 小说（含 xiaos 阅读）、junshi 军事、
+        tuhua 图片（含 tuku 图库 / tushe 图设）、tushe 图设（在线设计）、donman 动漫、jiaoyou 交友、
+        yule 娱乐、shequ 社区（含 blog 博客 / chat 聊天 / flarum 论坛 / flarum/luntan 综合论坛）、
+        xiaohua 笑话、aihao 兴趣、tiyu 体育。
+    (2) 每个小节 10 个站点，共 350 条；站名与分类名严格对应（如 电影页放豆瓣电影/猫眼/淘票票，
+        军事页放中国军网/环球网军事/参考消息，图设页放在线设计工具）。
+    (3) 所有网址逐个实测，剔除 404 / 域名失效 / DNS 不通的候选，只保留可访问站点；
+        个别在境外网络下被拦截（403/429，如百度贴吧）但站点本身正常的予以保留。
+    (4) 页面资源前缀按目录深度自动为 ../ 、../../ 、../../../ ，面包屑串联「导航首页 » 更多 » 上级分类 » 本页」，
+        canonical 使用目录型绝对地址（如 https://49.net.cn/xxyl/movie/）。
+    (5) 全站内链死链复检：45 处 / 32 唯一 → 0。
+    (6) sitemap.xml：118 → 149 条（新增 31 条，priority 0.6/0.5，weekly）。
+
+22. 全站无效外链体检与清理（2026-12-16）：
+    (1) 体检方法：抽取全站 6792 个唯一外链、5553 个域名，逐一做 DNS 解析 + 80/443 端口连通性检测；
+        解析失败（域名已注销/停用）判定为死链，共 1294 个域名；对「域名存在但端口无响应」的 368 个域名
+        再走一次 HTTP 复核，避免把自己网络访问受限的站点误判。
+    (2) 清理结果：删除死链条目 1509 条（列表格内整条移除），另有 439 处导航/页脚等非列表位置的死链
+        降级为纯文字（保留文案、去掉链接）；外链总数 8736 → 7389。
+    (3) 回填结果：清理后条目不足 6 条的小节，按小节名匹配主题补足到 6 条，共回填 601 条
+        （如「银行」补银行官网、「旅游」补携程/12306/高德、「设计」补 Canva/稿定/创客贴），全部为新检测可访问站点。
+    (4) 顶部导航中原先指向已停用影视站的「电影/电视剧/团购」，改为指向站内 /xxyl/movie/、/xxyl/movie/tv/、/mall.html。
+    (5) 修复 difang/beijing.html 因删除条目录残留的多余 </div>；11 个新建页与 feedback/index.html 的换行统一为 CRLF。
+    (6) 复检：全站 148 个页面，外链 7389 条、无 DNS 失效链接、无站内死链，div/ul/li/dl 标签全部配平，
+        UTF-8 无 BOM、CRLF 一致；sitemap.xml 149 条。
+
+23. 【修复】内页搜索引擎图标不显示
+    (1) 现象：首页搜索框正常显示引擎 logo，但所有内页（工具/购物等根级页、xxyl 下的分类页）搜索框上方空白、看不到图标。
+    (2) 根因：static/js/class_common.js 里 Page.Soso 七个引擎的图标写成了相对路径 static/images/xxx/xxx.png，
+        脚本初始化时会把这段路径覆盖到 <img src> 上；页面在子目录中（如 /xxyl/movie/）时被解析成
+        /xxyl/movie/static/images/...，文件不存在（404），图标即空白。HTML 里写的 ../static/... 直接被覆盖。
+    (3) 修法：在 class_common.js、class_difang.js 顶部新增 PAGE_STATIC 变量，按本脚本自身的加载地址自动推算
+        静态资源根（取 script.src 去掉 js/class_xxx.js），七个引擎图标改为 PAGE_STATIC + "images/xxx/xxx.png"，
+        这样无论页面在根目录、一层还是两层子目录都指向同一个正确的 static/images/。
+    (4) 同时给 145 个页面引用 class_common.js / class_difang.js 的 <script> 加上 ?v=20261216 版本号，
+        避免更新后被浏览器旧缓存顶上、改了却看不到效果（部署后如仍旧显示，Ctrl+F5 强刷一次即可）。
+    (5) 复检：145 个引用该脚本的页面逐一推算，七个引擎图标路径全部命中真实文件，0 异常；
+        node --check 语法检查通过；root 页 / difang 页 / xxyl 两层页实机截图渲染均正常；
+        全站 148 页、外链 7389 条、BOM 0、CRLF 一致、div/ul/li/dl 配平。
+
+24. 【新增】内页搜索引擎加上小图标
+    (1) 在 static/images/bing|baidu|sogou|so360|toutiao|google|yandex/ 下各放一枚 32×32 的 ico.png
+        （取自各引擎官网 favicon，Google 走 favicon.im 镜像），共 7 个文件、约 10 KB。
+    (2) 145 个内页的搜索分类区，在每个单选钮后插入 <img class="sIco" src="…static/images/<引擎>/ico.png">，
+        路径前缀按页面深度自动取（根目录 static/、difang 与 xxyl 一层 ../static/、xxyl 两层 ../../static/）。
+    (3) class_common.css 新增 .searchType 相关样式：图标 12×12、垂直对齐 -2px、右侧留 2px，
+        标签 nowrap 且间距收紧；同时把 .search 宽度 573px 调整为 610px，让「七引擎 + 更多」在 990px 版面里保持一行。
+    (4) responsive.css：≤760px 时 .searchType 去掉左内边距、标签允许换行，窄屏不会被图标顶出横向滚动条。
+    (5) 145 页的 class_common.js / class_difang.js 引用与全部页面样式表引用统一加 ?v=20261216，
+        防止部署后浏览器吃旧缓存看不到新图标和新样式。
+    (6) 复检：147 页图标数量与引擎数一致、src 全部命中真实文件（0 异常）；桌面宽度下 1280px 截图
+        七个引擎图标与名称同行显示正常；全站 BOM 0、CRLF 一致、div/ul/li/dl 配平。
+
+25. 【新增】首页搜索引擎标签加图标，并修好「当前标签看不见」的问题
+    (1) index.html 的 #JsearchTab 里 7 个 <li> 各插入 <img class="hIco" src="static/images/<引擎>/ico.png">，
+        与内页共用同一套 32×32 图标，显示尺寸 13×13。
+    (2) home.css 调整：.searchTab li 由固定 50px 改为宽度自适应（padding 0 7px、字号 12px、nowrap），
+        新增 .searchTab li .hIco 规则（13×13、基线 -2px、右侧间距 3px）。
+    (3) 原 .searchTab .current 靠 sprites 图 main.png 的 0 -32px 位置画深色胶囊，但本站 static/images 里
+        并没有 main.png（bg.png、side_bg.png 同样缺失），导致选中标签只剩白字、在浅底上几乎看不见。
+        现改为纯 CSS 实现：背景 #36a603（与「搜索一下」按钮同色）、白字加粗、2px 圆角、宽度自适应。
+    (4) index.html 引用 home.css 加 ?v=20261216，防止部署后旧样式被缓存。
+    (5) 复检：首页 div/ul/li/dl/a 全部配平，无 BOM、CRLF 一致；1000px 与 1280px 宽实机截图，
+        七个引擎图标 + 名称 + 更多一行排布正常，选中项绿底白字清晰可辨。
+
+26. 【补齐】补回缺失的雪碧图与背景图
+    (1) 用户提供的 main.png（430×200 雪碧图）、side_bg.png（654×12 侧栏底纹）已放入 static/images/。
+        补回后这些原本 404 的元素恢复正常：搜索框输入区边框、返回顶部/设为首页的小图标、
+        首页侧栏「查询/电视/电影/游戏/社区/开源」等栏目图标、首页热门站点名前的小标记。
+    (2) bg.png 原包中缺失（body 背景 background:#fff url(bg.png) repeat-x），按站点绿色调补了一张
+        4×220 的竖向渐变（顶 #eaf6e4 → 白，333 字节），仅作占位；如手上有原图，直接覆盖同名文件即可。
+    (3) sogou_sylogo.gif、tmalldian.png 一并未做改动放入 static/images/，当前页面没有引用（保留备用）。
+    (4) 全站静态资源自检：class_common.css / home.css 内 url() 引用与所有页面 <img src>，
+        缺失资源 0（此前唯一缺失项 bg.png 已补）。
+    (5) 首页「必应」选中态仍使用纯 CSS 绿底白字方案，未改回雪碧图胶囊：
+        雪碧图里该胶囊固定 51px 宽，而现在标签宽度随「图标 + 文字」自适应，用图片会截断。
+
+27. 【替换】bg.png 换回原版
+    (1) 用 v2.2w 原包里的 static/images/bg.png（50×120，292 字节）覆盖第 26 条中临时补的渐变占位图。
+    (2) 首页与内页顶部恢复原设计的浅绿底纹；全站静态资源自检仍为 0 缺失。
+    (3) 至此 static/images 下的 main.png、side_bg.png、bg.png、sogou_sylogo.gif、tmalldian.png 均为原始素材。
+
+28. 【调整】21 个生活服务类分类页并入 shfw\ 目录，每个分类一个文件夹
+    (1) 从根目录移入 shfw\ 的分类（原文件名 → 新路径）：
+        购物 mall→/shfw/mall/、股票 gupiao→/shfw/gupiao/、汽车 car→/shfw/car/、
+        办公 bangong→/shfw/bangong/、基金 jijin→/shfw/jijin/、健康 jiankang→/shfw/jiankang/、
+        美食 meishi→/shfw/meishi/、手机 shouji→/shfw/shouji/、地图 map→/shfw/map/、
+        房产 fangchan→/shfw/fangchan/、旅游 lvyou→/shfw/lvyou/、时尚 fashion→/shfw/fashion/、
+        生活 life→/shfw/life/、保险 baoxian→/shfw/baoxian/、儿童 child→/shfw/child/、
+        宠物 chongwu→/shfw/chongwu/、招聘 zhaopin→/shfw/zhaopin/、大学 daxue→/shfw/daxue/、
+        英语 english→/shfw/english/、男人 man→/shfw/man/、家居 jiaju→/shfw/jiaju/。
+        每个目录内统一放 index.html（与 xxyl\ 的目录写法一致），根目录同名 .html 已删除。
+    (2) shfw\index.html 为新增的生活服务聚合页，列出 21 个分类入口，供各页面包屑「生活服务」跳转。
+    (3) 路径适配：页面内静态资源由 static/ 改为 ../../static/；站内链接（caipiao/xiaohua/xiaoyouxi、
+        feedback/）与 21 个分类互链统一改为根路径，如 /shfw/mall/、/feedback/。
+    (4) 站点其他 145 个页面（含首页、difang\、xxyl\ 各级页）顶部导航里的 /mall.html 全部改为 /shfw/mall/；
+        首页分类列表与「更多 »」「网 购」等入口同步指向 /shfw/xxx/，全站已无 *mall.html 之类死链。
+    (5) 各页 canonical 与 og:url 由 https://49.net.cn/xxx.html 改为 https://49.net.cn/shfw/xxx/；
+        面包屑补一级「生活服务」（指向 /shfw/）；sitemap.xml 相应条目改为新地址，并新增 /shfw/ 一条（0.6）。
+    (6) 出行（chuxing.html）等不在本批清单内的分类仍留在根目录；银行（bank.html）、教育（jiaoyu.html）
+        随后在第 29 条一并移入 shfw\。
+
+29. 【调整】第二批 20 个分类页并入 shfw\（邮箱无对应页面）
+    (1) 从根目录移入 shfw\ 的分类（原文件名 → 新路径）：
+        电脑 computer→/shfw/computer/、硬件 Yingjian→/shfw/yingjian/、桌面 desktop→/shfw/desktop/、
+        曲艺 quyi→/shfw/quyi/、摄影 sheying→/shfw/sheying/、数码 shuma→/shfw/shuma/、
+        考试 kaoshi→/shfw/kaoshi/、教育 jiaoyu→/shfw/jiaoyu/、政府 zhengfu→/shfw/zhengfu/、
+        法律 law→/shfw/law/、通信 tongxin→/shfw/tongxin/、行业 hangye→/shfw/hangye/、
+        国外 guowai→/shfw/guowai/、公益 gongyi→/shfw/gongyi/、科技 keji→/shfw/keji/、
+        文库 wenku→/shfw/wenku/、留学 liuxue→/shfw/liuxue/、银行 bank→/shfw/bank/、
+        目录 mulu→/shfw/mulu/、名站 mingzhan→/shfw/mingzhan/。
+    (2) 邮箱：站内没有邮箱页（v3.1 已按要求删除 mail.html，首页「[生活服务]」里的「邮箱」只是
+        不可点的 <span>），因此本批实际移入 20 个分类，未为空分类建空目录。若需要邮箱导航页，
+        后续可单独新做一页再放进 shfw\youxiang\。
+    (3) 电脑页（computer.html）原本就是指向 it.html 的过渡页（noindex + 0 秒跳转，内容已并入
+        it.html），移入后保留该做法：跳转地址改为根路径 /it.html，canonical 仍指 /it.html，
+        因此 sitemap 里不为它收录条目。首页「电脑」入口仍直接指向 it.html，不经过该跳转页。
+    (4) 路径适配同第 28 条：静态资源改 ../../static/，站内链接改根路径，canonical / og:url 改为
+        https://49.net.cn/shfw/xxx/，面包屑补「生活服务」。硬件页原文件名首字母大写（Yingjian.html），
+        目录统一用小写 yingjian，站内引用一并改成小写，避免 Linux 主机大小写敏感导致 404。
+    (5) shfw\index.html 聚合页重建为 41 条（第 28 条的 21 个 + 本批 20 个），标题/描述同步更新；
+        sitemap.xml 新增本批条目并按地址重新排序，shfw 段现为 41 条。
+    (6) 校验：全站已无 computer/Yingjian/desktop/…/mingzhan 之类旧地址（0 处），41 个目录 index.html
+        齐全，首页分类列表、[生活服务]/[分类导航]/[常用网站] 各入口均指向 /shfw/xxx/。
+
+30. 【新增】邮箱导航页 shfw\youxiang\（补齐第 29 条里缺的「邮箱」分类）
+    (1) 新建 shfw\youxiang\index.html，沿用分类页模板（同一套头部/搜索框/面包屑/页脚与 CSS），
+        面包屑为「导航首页 » 生活服务 » 邮箱」，canonical 与 og:url 为 https://49.net.cn/shfw/youxiang/。
+    (2) 内容四个小节，共 30 个站点，均 target="_blank" 直达，未加任何外站脚本或统计代码：
+        常用邮箱（10）：163、126、yeah、QQ、新浪、搜狐、139（移动）、189（电信）、沃邮箱（联通）、网易VIP；
+        企业邮箱（5）：腾讯企业邮箱、网易企业邮箱、阿里企业邮箱、263企业邮箱、Coremail；
+        国际邮箱（10）：Gmail、Outlook、Yahoo Mail、iCloud 邮件、Proton Mail、Zoho Mail、Yandex Mail、
+                        GMX、AOL Mail、Mail.ru；
+        邮箱客户端（5）：Foxmail、Thunderbird、Outlook 桌面版、eM Client、临时邮箱（temp-mail.org）。
+        国内运营商邮箱地址已核对：139 为 mail.10086.cn、189 为 mail.189.cn、沃邮箱为 mail.wo.cn。
+    (3) 入口打通：首页「[生活服务]」里原来的 <span>邮箱</span> 改为可点链接 /shfw/youxiang/；
+        首页「邮 箱」小栏目标题改为链接，并在末尾补「更多 »」指向该页（与同排其他栏目写法一致）；
+        shfw\index.html 聚合页加第 42 条「邮箱」，标题/描述同步为 42 个分类。
+    (4) sitemap.xml 增加 /shfw/youxiang/（0.8/weekly），shfw 段现为 42 条，仍按地址排序。
+    (5) 校验：页面 div/ul/li 全部配平（15/15、6/6、38/38），全站站内死链 0 处。
+
+31. 【调整】技术类 10 个分类页独立成 yykf\（应用开发）目录
+    (1) 分类与原文件（清单共 11 个名称，其中「下载」和「软件」是同一个页面 soft.html，
+        站内该页标题为「软件」，导航里既是「下载」也是「软件」，因此实际是 10 个页面）：
+        开源 kaiyuan→/yykf/kaiyuan/、工具 tool→/yykf/tool/、软件/下载 soft→/yykf/soft/、
+        存储 cunchu→/yykf/cunchu/、企商 qiye→/yykf/qiye/、系统 xitong→/yykf/xitong/、
+        AI ai→/yykf/ai/、设计 design→/yykf/design/、IT it→/yykf/it/、IDC idc→/yykf/idc/。
+    (2) 这批页面先按第 30 条之后的指令放进过 shfw\，本轮按新要求整体改到 yykf\：
+        目录直接搬移，shfw\index.html 聚合页恢复为 42 条（去掉这 10 条）。
+    (3) 新建 yykf\index.html 聚合页（沿用 difang\index.html 头部与页脚，列表 10 条），
+        面包屑为「导航首页 » 应用开发 » 分类名」，canonical 与 og:url 为 https://49.net.cn/yykf/xxx/。
+        （yykf 取「应用开发」拼音首字母，页面标题写「应用开发 - 天衍网站导航」，如另有定名可直接改。）
+    (4) 全站链接同步：首页 [分类导航]/[常用网站] 各入口、底部「工具酷站 / 常用软件」链接带、
+        左侧「查 询」快捷入口等，凡指向这 10 个分类的地址全部由 /shfw/xxx/ 改为 /yykf/xxx/；
+        站内已无 /shfw/kaiyuan|tool|soft|cunchu|qiye|xitong|ai|design|it|idc/ 之类残留（0 处）。
+    (5) it.html 原为「电脑」分类正文页（标题即「电脑」），移入 yykf 后首页两处「电脑」入口直接指向
+        /yykf/it/；shfw\computer\ 那个过渡页的跳转目标与 canonical 也一并改指 /yykf/it/，
+        仍保留在 shfw\ 下（如需把「电脑」这一条也从 shfw 聚合页去掉，另行说明即可）。
+    (6) sitemap.xml：这 10 条 loc 改为 /yykf/xxx/，并新增 /yykf/（0.6）一条，yykf 段共 11 条；
+        shfw 段回到 42 条。
+    (7) 校验：文件 188 个、网页 154 个；shfw 42 个目录、yykf 10 个目录；全站站内死链 0 处。
+
+32. 【调整】第 29 条的 21 个分类页整体改放到 gdfl\（更多分类）
+    (1) 从 shfw\ 移入 gdfl\ 的分类：电脑 computer、硬件 yingjian、桌面 desktop、曲艺 quyi、
+        摄影 sheying、数码 shuma、考试 kaoshi、教育 jiaoyu、政府 zhengfu、法律 law、通信 tongxin、
+        行业 hangye、国外 guowai、公益 gongyi、科技 keji、文库 wenku、留学 liuxue、银行 bank、
+        邮箱 youxiang、目录 mulu、名站 mingzhan，共 21 个目录，原样搬移（目录名不变）。
+    (2) 页内适配：面包屑由「生活服务」改为「更多分类」，指向 /gdfl/；canonical 与 og:url 由
+        https://49.net.cn/shfw/xxx/ 改为 https://49.net.cn/gdfl/xxx/；静态资源仍是 ../../static/，
+        页内的顶部导航、站内链接不变。
+    (3) 聚合页：shfw\index.html 重建为 21 条（购物/股票/汽车/办公/基金/健康/美食/手机/地图/房产/
+        旅游/时尚/生活/保险/儿童/宠物/招聘/大学/英语/男人/家居）；新建 gdfl\index.html 聚合页 21 条，
+        标题「更多分类 - 天衍网站导航」，canonical 与 og:url 为 https://49.net.cn/gdfl/。
+        （gdfl 取「更多分类」拼音首字母；如想叫「各地分类」等其他名字，说一声统一改。）
+    (4) 全站链接：首页分类列表、[生活服务]/[分类导航]/[常用网站] 各栏及其「更多 »」、右侧直达区里
+        指向这 21 个分类的地址，全部由 /shfw/xxx/ 改为 /gdfl/xxx/，站内无旧地址残留。
+    (5) sitemap.xml：20 条 loc 改为 /gdfl/xxx/（电脑为 noindex 过渡页，照例不入 sitemap），
+        新增 /gdfl/（0.6）一条，gdfl 段 21 条；shfw 段回到 22 条（聚合页 + 21 个分类）。
+    (6) 校验：sitemap XML 合法、共 153 条；全站死链 0 处；gdfl 21 个、shfw 21 个、yykf 10 个目录。
+    (7) 说明：电脑（computer）仍是过渡页，跳 /yykf/it/（IT 页在 yykf 下），因此 gdfl 聚合页里的
+        「电脑」点进去会转到应用开发的 IT 页；若希望电脑这一条也归到 yykf 或直接从 gdfl 去掉，可再调。
+
+33. 【删除】删掉电脑过渡页 gdfl\computer\
+    (1) 删除 gdfl\computer\（连同其中唯一文件 index.html）。该目录只是 noindex + 0 秒跳转到
+        /yykf/it/ 的过渡页，正文早已并入 it.html，站内没有其他页面引用它。
+    (2) gdfl\index.html 聚合页去掉「电脑」这一条，重建为 20 条；标题保持「更多分类」，
+        description / keywords / og:description / twitter:description 里的「电脑」与「21 个」同步改为 20 个。
+    (3) 电脑这个分类本身仍可用：首页两处「电脑」入口、右侧「电 脑」栏目都直接指向 /yykf/it/
+        （该页标题即「电脑」，第一屏是电脑综合），所以删掉过渡页不影响访问。
+    (4) sitemap.xml 原本就没有收录该过渡页，无需改动；删除后全站检索 computer 命中 0 处。
+    (5) 校验：gdfl 20 个目录、聚合页 20 条且标签配平（li 28/28、div 15/15），全站死链 0 处，
+        sitemap 仍为 153 条、XML 合法。删除前的文件备份在 删除前备份_电脑页.zip。
+
+34. 【清理】根目录 15 个旧版分类页删除，入口全部改指 xxyl\ 新版（全站检查后按方案 A 处理）
+    (1) 删除的 15 个根级旧页（原本与 xxyl\ 下的新版同标题、内容重复，且多数已无任何入口）→ 现在统一走目录版：
+        bbs→/xxyl/shequ/、blog→/xxyl/shequ/blog/、dongman→/xxyl/donman/、junshi→/xxyl/junshi/、
+        liaotian→/xxyl/shequ/chat/、love→/xxyl/jiaoyou/、movie→/xxyl/movie/video/、news→/xxyl/xinwen/、
+        tiyu→/xxyl/tiyu/、tv→/xxyl/movie/tv/、xiaohua→/xxyl/xiaohua/、xiaoshuo→/xxyl/xiaoshuo/、
+        xiaoyouxi→/xxyl/youxi/xiaoyox/、yinyue→/xxyl/yinyue/、youxi→/xxyl/youxi/。
+        删除后根目录页面由 32 个减到 17 个（含首页），全站 154 页减到 139 页。
+    (2) 全站 153 个文件的链接批量改指：顶部导航里的 /xiaoyouxi.html、/xiaohua.html（含 /、../、相对三种写法）
+        统一改为 /xxyl/youxi/xiaoyox/、/xxyl/xiaohua/；首页「体育」2 处、「新闻」3 处、「军事」3 处、
+        「社区」1 处、「博客」1 处改指对应 xxyl 页。
+    (3) 首页左侧图标条两处错标一并修正：原本「社 区」指向 caipiao.html、「开 源」指向 blog.html，
+        现分别改为 /xxyl/shequ/ 与 /yykf/kaiyuan/。
+    (4) xxyl\index.html 与 xxyl\shequ\flarum\luntan\index.html 顶栏残留的模板演示站外链
+        （v.2838.net 电影、v.2838.net/tv 电视剧、tuan.2838.net 团购）改为站内 /xxyl/movie/、
+        /xxyl/movie/tv/、/shfw/mall/，全站已无 2838.net 引用。
+    (5) feedback\index.html 顶栏补齐「彩票」「团购」两项、首页链接由 ../ 改为 /，与其余页面一致；
+        16 个根级页顶栏里的相对 caipiao.html 统一为 /caipiao.html。
+        全站顶栏写法见第 (10) 条。
+    (6) sitemap.xml 去掉这 15 条：153 → 138 条；XML 合法、无重复、指向不存在页面 0、未收录页面 0。
+    (7) 复检：139 页、2059 条内链死链 0、标签配平 0 异常、BOM 0、纯 LF 0、sitemap 全覆盖。
+    (8) 仍留在根目录的 14 个孤立旧页（在 xxyl\ 下没有同主题新版，内容是唯一的，删除即彻底消失，故未动）：
+        aihao 爱好、cool 酷站、football 足球、jianfei 减肥、lady 女性、meitu 美图、muying 母婴、nba、
+        shadu 杀毒、star 明星、video 视频、weibo 微博、xingzuo 星座、zongjiao 宗教。
+        它们目前没有入口、但仍在 sitemap 里；后续可选：删除 / 收进 xxyl\ 建新目录 / 加 canonical+noindex。
+    (9) 改动前整站已打包：D:\xqxwzdh_v3.111_20261216\删除前备份_A方案_全站.zip（3.22 MB），
+        解压覆盖即可整体回退。
+    (10) 首页顶栏（.topLink）保留模板作者的友情链接：首页 » 真诚泽恩 » 上网导航 » 速录集 » 轻导航 » 旭网 » 天衍网。
+         曾按「与全站统一」改成标准写法（天衍网站导航 » 电影 » 电视剧 » 小游戏 » 搞笑 » 彩票 » 团购），
+         用户要求保持原样，已按原文完整恢复（含 #0000FF / #000000 颜色标记与单行排版，一字未改）。
+         此后又按要求把这版顶栏推到全站，见第 (11) 条。
+         校验：首页 ul 11/11、li 117/117、a 438/438、div 25/25、span 36/36、strong 36/36、font 10/10 全部配平，
+         无 BOM，文件 34,699 字节。
+    (11) 【全站统一顶栏】按「全站改成首页那一版」的要求，138 个页面的 .topLink 全部替换为：
+         首页 » 真诚泽恩 » 上网导航 » 速录集 » 轻导航 » 旭网 » 天衍网
+         （保留 <font color="#0000FF"> 首页 与 <font color="#000000"> 外站的原始标记、单行排版）。
+         做法：逐页定位 <ul class="topLink">…</ul> 整块替换，div.top 内的 topOther（设为首页/加入收藏）、
+         页头、正文一字未动；替换前整站已备份 顶栏统一前备份_全站.zip（3.18 MB，解压覆盖即可回退）。
+         结果：全站顶栏由 3 种写法收敛为 1 种，138 页逐字节一致；feedback\data\index.html（94 字节的
+         403 占位页）本来就没有导航，保持原样。
+         影响：顶栏不再有站内「电影/电视剧/小游戏/搞笑/彩票/团购」入口，这些分类仍可从首页分类列表、
+         各页正文与面包屑进入；顶栏里的站内链接由每页约 6 条降为 1 条（首页「/」），全站内链 2061 → 1239 条。
+         校验：139 页、内链死链 0；div/ul/li/a/span/strong/font 配平 0 异常；无 BOM；除那个 94 字节占位页外
+         全部 CRLF；sitemap 138 条不变、无重复、无失效目标。
+    (12) 【CSS 改色】顶栏颜色从 <font> 内联标签搬到样式表（颜色值不变，只是改成一处可控）
+         (a) 138 页顶栏里的 <font color="#0000FF">首页</font> 与 <font color="#000000">外站名</font> 全部去掉，
+             文本原样保留，HTML 里不再有字体颜色标签（顶栏内 font 标签 0 个）。
+         (b) static/css/class_common.css 与 static/css/home.css 各在 .topLink a 规则后面加两条：
+               .topLink li:first-child a{ color:#00f; }        /* 首页：蓝 */
+               .topLink li:first-child a:hover{ background:none; color:#390; text-decoration:underline; }
+             普通项继续用原有的 .topLink a{ color:#000; }（黑）。要换色只改这两处 color 值，
+             例如首页改红 #f00、普通项改灰 #666，无需再动 138 个页面。
+         (c) 全部页面样式与脚本引用版本号 ?v=20261216 → ?v=20261217；另修正 feedback\index.html、
+             xxyl\index.html、xxyl\shequ\flarum\luntan\index.html 三个页面残留的 ?1324892651 版本串，
+             统一为 ?v=20261217，避免浏览器沿用旧 CSS 看不到新规则。
+         (d) 观感差异：以前 <font> 的内联颜色会盖住 a:hover，鼠标悬停只加下划线、字色不变；
+             现在悬停与全站其它链接一致，变绿 #390 并加下划线。若希望悬停保持原色，把
+             .topLink a:hover 的 color 改成与自身相同即可。
+         (e) 校验：CSS 花括号配平（class_common 113/113、home 158/158、responsive 110/110）；
+             139 页标签配平 0 异常；内链 1235 条死链 0；sitemap 138 条不变；无 BOM，CRLF 一致。
+             改前整站备份 顶栏统一前备份_全站.zip 与 CSS改色前备份_全站.zip。
+    (13) 【改色】顶栏链接统一改为钢蓝 #4682B4
+         (a) static/css/class_common.css 与 static/css/home.css：
+               .topLink a{ margin-right:12px; color:#4682B4; }    /* 原来 #000 */
+               .topLink li:first-child a{ color:#4682B4; }        /* 原来 #00f */
+             顶栏 7 个链接（首页 + 6 个外站）现在同一颜色，只在样式表里改，HTML 无需再动。
+             悬停仍是全站统一的 #390 绿 + 下划线；若想让悬停跟着走蓝，把两条 .topLink a:hover /
+             li:first-child a:hover 的 color 改成 #2f6087 之类的深钢蓝即可。
+         (b) 缓存版本号 ?v=20261217 → ?v=20261218（138 页），部署后不会吃到旧 CSS。
+         (c) 校验：两个 CSS 花括号 113/113、158/158 配平；.topLink 规则内已无 #000 / #00f 残留；
+             139 页标签配平 0 异常；内链 1235 条死链 0；sitemap 138 条不变。
+             改前备份 改色4682B4前备份.zip。
+    (14) 【新增】页脚加一行站内快捷链接
+         (a) 138 个页面在 <div class="footer"> 内、原有内容之上插入一行：
+               查 询 → /yykf/tool/、电 视 → /xxyl/movie/tv/、电 影 → /xxyl/movie/video/、
+               游 戏 → /xxyl/youxi/、社 区 → /xxyl/shequ/、开 源 → /yykf/kaiyuan/
+             与首页左侧「查询/电视/电影/游戏/社区/开源」快捷栏指向完全一致，全部用根绝对路径，
+             页面在 difang\、xxyl\ 两三层目录下也不会 404；feedback\data\index.html（403 占位页）没有页脚，不涉及。
+         (b) 样式：class_common.css 与 home.css 各加一组 .footer .footQuick 规则——链接钢蓝 #4682B4、
+             悬停 #390 绿加下划线、左右各 9px 间距；responsive.css 另加 ≤760px 时间距收为 5px 的规则，
+             手机上一行放得下不折行。
+         (c) 顺手修掉一个旧 bug：home.css 原来是 .footer a:hover{color:#fff}，首页「意见反馈」鼠标一上去
+             变白字，在白底页脚上等于看不见；现改为 #390 + 下划线，与内页 .footer .goBack:hover 一致。
+         (d) 缓存版本号 ?v=20261218 → ?v=20261219（138 页）。
+         (e) 校验：139 页 div/p/a/ul/li/span/strong 配平 0 异常；内链 1235 → 2063 条（每页 +6 条），死链 0；
+             三个 CSS 花括号 116/116、161/161、112/112 配平；sitemap 138 条不变（页脚链接不新增收录条目）。
+             改前备份 加页脚快捷链接前备份.zip。
+35. 【全站检查与打包】2026-12-17
+    (1) 规模：173 个文件、139 个网页、4.4 MB；difang 35 页、xxyl 31 页、shfw 22 页、gdfl 21 页、
+        根目录 17 页、yykf 11 页、feedback 2 页。
+    (2) 链接与资源：页面 href/src 引用 3834 条，失效 0（含图片、CSS、JS、目录链接）；
+        CSS 内 url() 引用缺失 0；垃圾文件（.bak/.tmp/.DS_Store/Thumbs.db）0 个。
+    (3) 结构：div/ul/li/dl/dt/dd/p/span/strong/a/form/select/table/tr/td/h1/h2/font/audio/svg 配平 0 异常。
+    (4) 编码：BOM 0、纯 LF 0；唯一缺 charset 的是 feedback\data\index.html（94 字节 403 占位页，正常）。
+    (5) head：内容页 meta 均 ≥16 条；canonical 与 og:url 全站逐一相等；canonical 与实际文件路径不符 0 页。
+    (6) sitemap：138 条、XML 合法、无重复、指向不存在页面 0、未收录页面 0；robots.txt 放行全站、
+        屏蔽 feedback/data/ 与 api.php，Sitemap 地址正确。
+    (7) 重复：重复标题 2 组（均为 xxyl 内部旧对：shequ\flarum 与 shequ\flarum\luntan 都叫「论坛」，
+        tuhua\tushe 与 tushe 都叫「图设」）；重复 description 0 组。
+    (8) 无入链页面 16 个：14 个尚未归类的旧分类页（aihao、cool、football、jianfei、lady、meitu、
+        muying、nba、shadu、star、video、weibo、xingzuo、zongjiao）+ caipiao.html（第 34 条顶栏换成
+        作者友链后失去入口，仍在 sitemap 里）+ feedback\data\index.html（403 占位页，正常）。
+    (9) 组件一致性：顶栏 138 页同一写法（另有 403 占位页无导航）；页脚「查询/电视/电影/游戏/社区/开源」
+        138 页齐全；缓存版本号全站统一 ?v=20261219。
+    (10) 外链：7545 条、4013 个主机，其中明文 http:// 5124 条（仅作跳转，不构成混合内容拦截）。
+    (11) 留言板：feedback\index.html 26,120 字节、api.php 14,393 字节；data\ 下只有 .htaccess 与
+         index.html，messages.php / rate.php 不存在属正常状态——api.php 用 fopen(..., 'c') 写入，
+         第一条留言时自动生成，无需手工建文件。
+    (12) 打包：天衍网站导航_v3.111_发布包_20261217.zip（3.2 MB，174 个条目，顶层目录 xqxwzdh_v3.111），
+         位于 D:\xqxwzdh_v3.111_20261216\。上传时解压后取 xqxwzdh_v3.111 里的内容放到网站根目录，
+         保持 difang\ shfw\ gdfl\ yykf\ xxyl\ feedback\ static\ 的层级不变。
+    (13) 待定：是否给 caipiao.html 补入口（页脚加「彩 票」或首页分类资讯加一条）；2 组重复标题是否合并。
+36. 【删除彩票页】2026-12-17
+    (1) 删除根目录 caipiao.html（6,340 字节）。该页自第 34 条顶栏统一后已无任何入口（原唯一入口是首页
+        图标条上被错标成「社 区」的 cp 图标，已改为指向 /xxyl/shequ/），属孤立页面。
+    (2) 删除前全站复查：除该页自身的 canonical 与 og:url 外，0 个页面引用 caipiao。
+    (3) sitemap.xml 同步移除其 <url> 块，条目 138 → 137，XML 仍合法。
+    (4) 复查：本地引用 3,809 条、失效 0 条；CSS url() 缺失 0。
+    (5) 规模变为 172 个文件、138 个网页。备份：D:\xqxwzdh_v3.111_20261216\删除前备份_彩票页.zip。
+    (6) 若日后要恢复，解压该备份，文件放回站点根目录，并在 sitemap.xml 补回 <loc>https://49.net.cn/caipiao.html</loc>。
+37. 【两组重复标题处理】2026-12-17
+    (1) 处理方式：两组页面的正文内容各不相同（是同一大类下的不同子类），故不合并，改为按子类名称区分标题。
+    (2) xxyl\shequ\flarum\  「论坛」→「技术论坛」（该页 h2 为「技术论坛」，收录技术类社区）
+        xxyl\shequ\flarum\luntan\  「论坛」→「综合论坛」（该页 h2 为「综合论坛」，收录综合类社区）
+    (3) xxyl\tuhua\tushe\  「图设」→「图设素材」（该页 h2 为「图设素材」）
+        xxyl\tushe\  「图设」→「在线设计」（该页 h2 为「在线设计」）
+    (4) 每页同步改了 4 处：<title>、og:title、twitter:title、面包屑末项，四处文字保持一致；
+        description 与 keywords 本来就不重复，未改动；URL、canonical、sitemap 条目均不变。
+    (5) 首页两处「图设」标签按目标页区分：xxyl/tushe/ 改为「在线设计」，xxyl/tuhua/tushe/ 改为「图设素材」，
+        避免同一名字指向两个页面。
+    (6) 复核：重复标题 0 组、重复 description 0 组；本地引用 3,809 条、失效 0；5 个改动页 meta 均 16 条，
+        title / og:title / twitter:title 全部一致。
+    (7) 备份：D:\xqxwzdh_v3.111_20261216\改重复标题前备份.zip（5 个页面）。
+38. 【15 个旧分类页清理失效链接、补充对应新站】2026-12-17
+    (1) 范围：aihao 爱好、chuxing 出行、cool 酷站、football 足球、jianfei 减肥、lady 女性、meitu 美图、
+        muying 母婴、nba、shadu 杀毒、star 明星、video 视频、weibo 微博、xingzuo 星座、zongjiao 宗教。
+    (2) 实测方法：对 15 页共 600 条站内条目全部发请求（curl 并发，含 HEAD/GET 复测、放宽证书与 HTTP/1.1
+        重试，避免把支持老式 TLS 的站点误判为失效），4xx/5xx/连接失败/超时判为失效；401/403/405/429 一类
+        反爬拦截视为存活。
+    (3) 删除：117 行条目。其中 92 行为实测失效站点（去重后 87 个域名/地址），另有 video.html 的「免费影视」
+        栏目 25 条指向 sogou.com 搜索词的占位链接（无实际站点，一并清除）。
+    (4) 新增：95 条，均为当月实测可访问、且与所在栏目主题相符的站点。示例：
+        爱好——吉他世界、琴谱网、简谱网、中国象棋网、联众游戏、野狐围棋、中国美术家协会、微拍堂、赵涌在线；
+        酷站——抖音、快手、好看视频、站酷、小红书、摄图网、网易云音乐、QQ音乐、酷狗音乐、咪咕音乐、少数派、
+        爱范儿、IT之家、极客公园、UI中国、古田路9号、编织人生、什么值得买、即刻、壹心理、简单心理、一言、句子迷；
+        足球——懂球帝、雷速体育、中国足球协会、英超/意甲/西甲/德甲官网、转会市场；
+        减肥——薄荷健康、Keep、咕咚、丁香医生、39健康、39减肥健身；
+        女性——无新增（保留存活项）；
+        美图——摄图网、千图网、站酷、视觉中国、小红书、米拍、百度贴吧、500px；
+        母婴——妈妈网、亲宝宝、丁香医生、好大夫在线；
+        NBA——NBA中国官网、腾讯体育NBA、咪咕视频、虎扑NBA、CBA官网、中国篮球协会、网易体育；
+        杀毒——腾讯电脑管家、微步在线、FreeBuf、安全客、火绒安全论坛；
+        视频——哔哩哔哩、芒果TV、央视频、咪咕视频、央视网电视、豆瓣电影、猫眼电影、时光网、1905电影网、西瓜视频；
+        微博——微博热搜；星座——十二星座网、汉典、黄历网、周公解梦、天气网；
+        宗教——中国佛教协会、灵隐寺、中国基督教两会、中国伊斯兰教协会、中国道教协会、中国天主教。
+    (5) weibo.html 顺带补全 13 个被截断的账号名（如「当时我就震」→「当时我就震惊了」、
+        「公安网络发」→「公安网络发言人」、「龙岩公安博」→「龙岩公安微博」等）。
+    (6) 去重：cool.html 内「站酷」「小红书」各出现在两个栏目，已按栏目主题各保留一处，全页同页重复 0 组。
+    (7) 复核：15 页条目数合计 600 → 661（删 117、增 95、去重 2，另有 25 条占位链接替换为 10 条真站链接）；
+        全站站内链接失效 0；15 页 li/ul/div 标签配平；无空栏目。
+    (8) 遗留：站内顶栏的作者友链「旭网」http://www.xuw.net/ 实测返回 404（全站 138 页共用同一顶栏），
+        属作者外链，未擅自改动，需你确认是否替换。
+    (9) 备份：D:\xqxwzdh_v3.111_20261216\清理失效链接前备份.zip（15 个页面原样）。
+39. 【恢复彩票页并重建内容、补入口】2026-12-17
+    (1) 从「删除前备份_彩票页.zip」恢复 caipiao.html（原 6,340 字节），标题「彩票 - 天衍网站导航」、
+        canonical https://49.net.cn/caipiao.html、16 条 meta 与全站顶栏/页脚结构保持不变。
+    (2) 重写正文：原页只有「彩票网站」一个栏目、6 条里还有东方财富/同花顺/新浪财经/腾讯财经 4 条与彩票
+        无关的财经站，现改为两个与分类名相符的栏目，全部为彩票主题站点，均于当月实测可访问：
+        彩票综合（10 条）：中彩网、500彩票网、澳客网、新浪彩票、搜狐彩票、彩宝贝、彩经网、乐彩网、
+        福彩网、彩票2元网；
+        官方机构 · 开奖查询（6 条）：中国福利彩票（民政部福彩中心）、中国体育彩票（体彩中心）、
+        中国竞彩网、中彩网开奖、500开奖、澳客竞彩。
+    (3) 补入口：首页「[分类资讯]」行末追加「彩票」→ /caipiao.html（与新闻、军事、财经、汽车、手机、招聘并列）。
+    (4) sitemap.xml 补回 https://49.net.cn/caipiao.html（lastmod 2026-12-17），条目恢复为 138 条。
+    (5) 顺带修好一处样式细节：本轮新增条目都追加在各栏目末尾，原来带 class="last"（右边框为 0）的条目
+        被挤到了中间，现按模板规则把 class="last" 重新落到每个栏目的最后一条，共调整 16 个页面、66 个栏目。
+    (6) 复核：16 页 li/ul/div 配平；全站站内引用 3,835 条失效 0；CSS url() 缺失 0；首页入口可点通。
+    (7) 其余 14 个旧分类页（aihao/cool/football/jianfei/lady/meitu/muying/nba/shadu/star/video/weibo/
+        xingzuo/zongjiao）仍未加站内入口，需要挂到首页或分组页请另行确认。
+40. 【调整】10 个旧分类页迁入 shfw\（每个分类一个目录）2026-12-17
+    (1) 迁入清单（原根目录文件名 → 新路径）：
+        爱好 aihao→/shfw/aihao/、酷站 cool→/shfw/cool/、足球 football→/shfw/football/、
+        美图 meitu→/shfw/meitu/、NBA nba→/shfw/nba/、明星 star→/shfw/star/、
+        星座 xingzuo→/shfw/xingzuo/、视频 video→/shfw/video/、微博 weibo→/shfw/weibo/、
+        彩票 caipiao→/shfw/caipiao/，各目录内统一放 index.html，根目录同名 .html 已删除。
+    (2) 页内适配：静态资源 static/ → ../../static/（每页 13 处）；意见反馈 feedback/ → /feedback/；
+        canonical 与 og:url 由 https://49.net.cn/xxx.html 改为 https://49.net.cn/shfw/xxx/；
+        面包屑由「导航首页 » 分类名」补一级「生活服务」→ /shfw/。标题、正文、条目一律不动。
+    (3) 聚合页：shfw\index.html 由 21 条扩为 31 条（新增上述 10 个），
+        description / og:description / twitter:description 的「21 个」改「31 个」并补全分类名，
+        keywords 增补这 10 个词。
+    (4) 入口：首页「[分类资讯]」行末的「彩票」由 /caipiao.html 改为 /shfw/caipiao/（全站唯一引用点）；
+        其余 9 页原本无任何站内引用，现统一由 shfw 聚合页进入。
+        根目录尚余 5 个孤立旧页（jianfei 减肥、lady 女性、muying 母婴、shadu 杀毒、zongjiao 宗教），本轮未动。
+    (5) sitemap.xml：10 条 loc 由 /xxx.html 改为 /shfw/xxx/（lastmod 2026-12-17，weekly/0.8），
+        并移入 shfw 段集中排列；shfw 段 32 条（聚合页 + 31 分类），总条目仍 138 条。
+        顺带把 feedback 条目由 /feedback/index.html 修正为 /feedback/（与该页 canonical 一致）。
+    (6) 【样式修正】第 39 条 (5) 里把 class="last" 收成「每栏目一条」的做法与站内既有模板不符：
+        shfw\mall、gdfl\keji、yykf\ai 等页均为「每行 5 条一个 last」（右边框清零，避免行尾多一条竖线）。
+        本轮把 16 个相关页（本轮迁入的 10 页 + 仍留根目录的 6 页）按「每个栏目内第 5、10、15…条」重设 last，
+        逐页校验条数与 last 位置全部吻合。
+    (7) 复核：173 个文件、139 个网页、4.41 MB；站内引用 3,855 条失效 0；div/ul/li/p 配平 0 异常；
+        meta 均 ≥16 条、canonical 与 og:url 全一致；sitemap 138 条无重复无漏收（feedback\data\index.html 为
+        403 占位页，照例不收录）；重复标题 0 组；无入链页面剩 6 个（上述 5 个孤立旧页 + 403 占位页）。
+    (8) 备份：D:\xqxwzdh_v3.111_20261216\迁移10类到shfw前备份.zip（3.20 MB，解压覆盖即可回退）。
+
+41. 【调整】5 个旧分类页迁入 gdfl\（每个分类一个目录）2026-12-17
+    (1) 迁入清单（原根目录文件名 → 新路径）：
+        杀毒 shadu→/gdfl/shadu/、母婴 muying→/gdfl/muying/、女性 lady→/gdfl/lady/、
+        减肥 jianfei→/gdfl/jianfei/、宗教 zongjiao→/gdfl/zongjiao/，各目录内放 index.html，
+        根目录同名 .html 已删除。根目录由此只剩 index.html 与 chuxing.html 两个页面。
+    (2) 页内适配同第 40 条：静态资源 static/ → ../../static/（每页 13 处）；意见反馈 → /feedback/；
+        canonical 与 og:url 改为 https://49.net.cn/gdfl/xxx/；面包屑补「更多分类」→ /gdfl/。
+    (3) gdfl\index.html 聚合页由 20 条扩为 25 条（追加杀毒、母婴、女性、减肥、宗教），
+        并按「每行 5 条一个 class="last"」重排；description / og:description / twitter:description 的
+        「20 个」改「25 个」并补全分类名，keywords 增补 5 个词。
+    (4) sitemap.xml：5 条 loc 由 /xxx.html 改为 /gdfl/xxx/（lastmod 2026-12-17，weekly/0.8），
+        移入 gdfl 段集中排列，gdfl 段 26 条（聚合页 + 25 分类），总条目仍 138 条。
+    (5) 复核：173 个文件、139 个网页、4.41 MB；站内引用 3,865 条失效 0；div/ul/li/p 配平 0 异常；
+        meta 均 ≥16 条、canonical 与 og:url 全一致；sitemap 138 条无重复；重复标题 0 组；
+        无入链页面 0 个（第 40 条遗留的 5 个孤立旧页已全部收进 gdfl 聚合页）。
+    (6) 备份：D:\xqxwzdh_v3.111_20261216\迁移5类到gdfl前备份.zip（3.20 MB，解压覆盖即可回退）。
+
+42. 【全站检查与打包】2026-12-17（10+5 分类迁移之后）
+    (1) 规模：173 个文件、139 个页面、4.41 MB（另有 feedback\data\index.html 这个 403 占位页不计）。
+        difang 35 页、shfw 32 页、xxyl 31 页、gdfl 26 页、yykf 11 页、feedback 2 页、根目录 2 页
+        （index.html + chuxing.html）。
+    (2) 站内引用：页面 href/src 共 3,865 条，失效 0（含图片、CSS、JS、目录链接）。
+    (3) 结构：23 类标签（div/ul/li/p/dl/dt/dd/span/strong/a/form/select/table/tr/td/h1-h3/font/audio/svg/
+        iframe/script/style）× 139 页共 3,312 项开闭配对检查，异常 0；空 ul 0。
+    (4) 编码：BOM 0（本轮把 static\js\home_js.js 残留的 BOM 与 static\js\lib\jquery.js 的 BOM 一并清除，
+        内容与字节数其余不变，node --check 通过）；纯 LF 0；U+FFFD 0；
+        唯一缺 charset 的是 feedback\data\index.html（94 字节 403 占位页，正常）。
+    (5) head：139 页 meta 均 ≥16 条；canonical 与 og:url 逐一相等；canonical 与实际路径（目录型）不符 0 页。
+    (6) sitemap：138 条、XML 解析通过、无重复、漏收 0、多余 0；robots.txt 放行全站、屏蔽
+        /feedback/data/ 与 /feedback/api.php，Sitemap 地址正确。
+    (7) 重复内容：重复标题 0 组、重复 description 0 组。
+    (8) 无入链页面 0 个（此前 14 个孤立旧页已全部迁入 shfw 或 gdfl 聚合页）。
+    (9) 资源与脚本：3 个 CSS 花括号与 @charset 全正常、url() 引用缺失 0；4 个 JS 经 node --check 全部通过；
+        static\ 下 0 字节文件 0 个。
+    (10) 组件一致性：139 页顶栏写法逐字节一致（首页+6 个作者友链）；页脚「查询/电视/电影/游戏/社区/开源」
+        快捷条 139 页齐全；缓存版本号统一 ?v=20261219。
+    (11) 外链：7,526 条、3,997 个主机，其中明文 http:// 5,002 条（仅作跳转，不构成混合内容拦截）；
+         站内无任何外站脚本，首页仍只有 i.tianqi.com 一个天气 iframe。
+    (12) 垃圾文件（.bak/.tmp/.log/.DS_Store/Thumbs.db 等）0 个。
+    (13) 打包：天衍网站导航_v3.111_发布包_20261217_4.zip（3.21 MB，174 个条目，顶层目录 xqxwzdh_v3.111），
+         位于 D:\xqxwzdh_v3.111_20261216\。上传时解压，把 xqxwzdh_v3.111 里的内容放到网站根目录，
+         保持 difang\ shfw\ gdfl\ yykf\ xxyl\ feedback\ static\ 的层级不变；默认文档 index.html；
+         除 feedback\ 需 PHP 5.6+ 外其余纯静态。
+
+43. 【调整】出行页迁入 shfw\（收尾根目录最后一个分类页）2026-12-17
+    (1) 出行 chuxing.html → /shfw/chuxing/index.html，根目录同名 .html 已删除；
+        根目录由此只剩 index.html 一个页面。
+    (2) 页内适配：静态资源 static/ → ../../static/（13 处）；意见反馈 → /feedback/；
+        canonical 与 og:url 改为 https://49.net.cn/shfw/chuxing/；面包屑补「生活服务」→ /shfw/。
+        正文 4 个栏目 40 条站点、class="last"（每行第 5 条）原样保留，未改内容。
+    (3) 首页 3 处入口同步改指 /shfw/chuxing/：「[生活服务]」行的「出行」、「出 行」小栏目标题、
+        该栏末尾「更多 »」。
+    (4) shfw\index.html 聚合页 31 条 → 32 条（末尾加「出行」），description / og:description /
+        twitter:description 的「31 个」改「32 个」并补「出行」，keywords 增补。
+    (5) sitemap.xml：该条由 /chuxing.html 改为 /shfw/chuxing/（lastmod 2026-12-17，weekly/0.8），
+        移入 shfw 段；shfw 段 33 条（聚合页 + 32 分类），总条目仍 138 条。
+    (6) 复核：173 个文件、139 个网页、4.42 MB；站内引用 3,867 条失效 0；标签配平 0 异常；
+        meta 均 ≥16 条、canonical 与 og:url 全一致且与路径相符；sitemap 138 条无重复无漏收；
+        重复标题 0 组；无入链页面 0 个；CSS/JS 检查全通过。
+    (7) 改动前备份：D:\天衍网站导航_v3.111_发布包_20261217_4\_改动前备份_出行页.zip
+        （含 chuxing.html、index.html、shfw\index.html、sitemap.xml 四个文件）。

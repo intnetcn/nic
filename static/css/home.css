@@ -1,5 +1,5 @@
-﻿
-body, div, dl, dt, dd, ul, ol, li, h1, h2, h3, h4, h5, h6, p , form, fieldset, legend, input, button, textarea, th, td {
+@charset "utf-8";
+body, div, dl, dt, dd, ul, ol, li, h1, h2, h3, h4, h5, h6, p , form, fieldset, legend, input, button, textarea, th, td{
 	margin:0;
 	padding:0;    
 }
@@ -18,8 +18,8 @@ em,i{
 }
 body {
     background:#fff url(../images/bg.png) repeat-x;
-    color:#333;
-	font:14px/1.7 Tahoma, Geneva, "\5B8B\4F53";
+    color:#000;
+	font:15px/1.7 "Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",Tahoma,Geneva,"\5B8B\4F53",sans-serif;
 }
 .clearfix:after {
 	clear:both;
@@ -34,13 +34,12 @@ body {
 	clear:both;
 }
 button,input,textarea{
-    font-family:Tahoma, Geneva, "\5B8B\4F53";
-    font-size:12px;
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",Tahoma,Geneva,"\5B8B\4F53",sans-serif;
+    font-size:13px;
 }
 button {
 	cursor:pointer;
     outline:none;
-    blr:expression(this.hideFocus=true);
 }
 textarea {    
 	overflow:auto;
@@ -53,7 +52,7 @@ input:focus{
 }
 /*link*/
 a{
-	color:#333;
+	color:#000;
 	text-decoration:none;
 }
 .green{
@@ -66,7 +65,7 @@ a{
     color:#36c;
 }
 .gray{
-    color:#454545;
+    color:#333;
 }
 a:hover,
 .green:hover,
@@ -86,7 +85,7 @@ a i{
     border:0;
     color:#fff;
     font-weight:bold;
-    font-size:14px;
+    font-size:15px;
     cursor:pointer;
 }
 .btn:hover{
@@ -103,15 +102,9 @@ a i{
 .topOther .setHome a i,
 .topOther .skinBtn a i,
 .topOther .skinlist a,
-.joke .ico,
-.mailArea .ico,
 .searchTab .current,
 .searchMain .key,
 .tool li i,
-.sideTab ul,
-.sideTab .current,
-.sideTab #last i,
-.sideTab #frist i,
 #topsite em,
 #topsite .tsbox .arrow,
 .searchTab .more i{
@@ -119,7 +112,6 @@ a i{
     background-repeat:no-repeat;
 }
 .tool,
-.sideTab,
 .catList{
     background-image:url(../images/side_bg.png);
     background-repeat:repeat-y;
@@ -138,7 +130,7 @@ a i{
     overflow:hidden;
 }
 .header{
-    font-size:12px;
+    font-size:13px;
 }
 .topLink,
 .topLink li{
@@ -147,8 +139,12 @@ a i{
 }
 .topLink a{
     margin-right:12px;
-    color:#454545;
+    color:#4682B4;
 }
+/* 顶栏链接颜色：全部 #4682B4（钢蓝）。普通项在 .topLink a，首页项在 li:first-child a。
+   想换色只改这几处 color 值即可；顶栏 7 个链接现在同色，如需首页单独强调再改 first-child 那条。 */
+.topLink li:first-child a{ color:#4682B4; }
+.topLink li:first-child a:hover{ background:none; color:#390; text-decoration:underline; }
 .topLink a:hover{
     background:none;
     color:#390;
@@ -244,130 +240,37 @@ a i{
 .weather{
     float:left;
     height:50px;
-    width:328px;
-}
-.someFn{
-    float:left;
-    width:145px;
-    height:48px;
-    padding:2px 20px 0;
-    border-style:solid;
-    border-width:0 1px;
-    border-color:#ebebeb;
-    _overflow:hidden;
-}
-.joke{
-    position:relative;
-    padding-left:20px;
-    height:21px;
-    line-height:21px;
-    overflow:hidden;
-    _zoom:1;
-}
-.joke .ico{
-    background-position:-380px -70px;
-    cursor:pointer;
-    height:14px;
-    width:13px;
-    position:absolute;
-    left:0;
-    top:3px;
-}
-.joke a:hover{
-    background:none;
-    text-decoration:underline;
-    color:#390;
-}
-.mailArea{
-    padding-left:20px;
-    position:relative;
-    _zoom:1;
-    z-index:101;
-}
-.mailArea li{
-    overflow:hidden;
-    padding:0 0 1px;
-    _zoom:1;
-}
-.mailArea input{
-    width:114px;
-    display:block;
-    border:1px solid #ccc;
-    padding:0 2px;
-    height:18px;
-    line-height:18px;
-    color:#ccc;
-}
-.mailArea .pwd{
-    width:74px;
-    float:left;
-    margin-right:2px;
-}
-.mailArea .btn{
-    font-size:12px;
-    height:18x;
-    float:left;
-    line-height:18px;
-    font-weight:normal;
-    width:38px;
-    height:19px;
-}
-.mailArea select{
-    width:120px;
-}
-.mailArea .ico{
-    background-position:-400px -70px;
-    position:absolute;
-    left:0;
-    top:5px;
-    width:13px;
-    height:13px;
-}
-.mailArea ul{
-    border:1px solid #fff;
-    padding:4px 2px;
-    width:120px;
-    height:20px;
-    overflow:hidden;
-    _zoom:1;
-}
-.mailArea .hide{
-    display:none;
-}
-.mailArea .hover{
-    background:#fff;
-    border-color:#aad69e;
-    position:absolute;
-    height:auto;
-    left:20px;
-    top:0;
-}
-.mailArea .hover .hide{
-    display:block;
-}
-.something{
-    float:left;
-    padding-left:20px;
-    line-height:24px;
-    width:156px;
-}
-.something a:hover{
-    text-decoration:underline;
-    background:none;
-    color:#390;
+    width:660px;
+    border-left:1px solid #ebebeb;
+    padding-left:22px;
+    padding-top:2px;
 }
 /* footer */
 .footer{
     text-align:center;
-    font-size:12px;
+    font-size:13px;
     padding:12px 0;
-    color:#666;
+    color:#333;
+}
+/* 页脚站内快捷链接（查询/电视/电影/游戏/社区/开源） */
+.footer .footQuick{
+    padding-bottom:6px;
+}
+.footer .footQuick a{
+    display:inline-block;
+    margin:0 9px;
+    color:#4682B4;
+}
+.footer .footQuick a:hover{
+    color:#390;
+    text-decoration:underline;
 }
 .footer a{
-    color:#666;
+    color:#333;
 }
 .footer a:hover{
-    color:#fff;
+    color:#390;
+    text-decoration:underline;
 }
 /*search*/
 .search{
@@ -381,14 +284,13 @@ a i{
 .sForm{
     float:left;
     width:616px;
-    _width:620px;
     margin-right:15px;
 }
 .sKey{
     overflow:hidden;
     padding-top:6px;
     zoom:1;
-    font-size:12px;
+    font-size:13px;
     line-height:30px;
 }
 .sKey a{
@@ -414,17 +316,29 @@ a i{
 }
 .searchTab li{
     cursor:pointer;
-    color:#454545;
+    color:#000;
     float:left;
     height:31px;
-    width:50px;
+    line-height:31px;
+    width:auto;
+    padding:0 7px;
+    font-size:12px;
+    white-space:nowrap;
     text-align:center;
 }
+.searchTab li .hIco{
+    width:13px;
+    height:13px;
+    vertical-align:-2px;
+    margin-right:3px;
+    border:0;
+}
 .searchTab .current{
-    background-position:0 -32px;
+    background:#36a603;
     color:#fff;
     font-weight:bold;
-    width:51px;
+    width:auto;
+    border-radius:2px;
 }
 .searchTab .more{
     float:left;
@@ -492,7 +406,7 @@ a i{
     padding:0 5px;
     height:28px;
     line-height:28px;
-    font-size:14px;
+    font-size:15px;
     width:380px;
 }
 .searchMain .btn{
@@ -501,34 +415,9 @@ a i{
     width:67px;
     text-align:center;
 }
-.suggest{
-    background:#fff;
-    border:1px solid #dadada;
-    position:absolute;
-    width:388px;
-    z-index:10;
-    left:154px;
-    top:67px;
-}
-.suggest li{
-    color:#000;
-    cursor:default;
-    height:21px;
-    line-height:21px;
-    padding:1px 5px;
-}
-.suggest .hover{
-    background:#36c;
-    color:#fff;
-}
-.suggest .close{
-    padding:0 5px;
-    text-align:right;
-}
 /*body*/
 .main{
     overflow:hidden;
-    _zoom:1;
     width:760px;
     float:right;
 }
@@ -537,7 +426,6 @@ a i{
     float:left;
 }
 .tool,
-.sideTab,
 .catList,
 .botList{
     border:1px solid #aad69e;
@@ -573,8 +461,8 @@ a i{
 .tool .sub{
     position:absolute;
     right:10px;
-    font-size:12px;
-    color:#666;
+    font-size:13px;
+    color:#333;
     top:0;
 }
 .tool a:hover{
@@ -606,81 +494,8 @@ a i{
 .tool .tuan i{
     background-position:-300px -70px;
 }
-.sideTab{
-    margin:10px 0;
-}
-.sideTab .rb{
-    background-position:0 -9px;
-}
-.sideTab ul{
-    background-position:-160px -32px;
-    height:31px;
-}
-.sideTab li{
-    cursor:pointer;
-    float:left;
-    width:53px;
-    text-align:center;
-    line-height:31px;
-    overflow:hidden;
-    border-left:1px solid #aad69e;
-}
-.sideTab #frist{
-    border-left:none;
-}
-.sideTab #last,
-.sideTab #frist{
-    position:relative;
-}
-.sideTab #last i,
-.sideTab #frist i{
-    position:absolute;
-    width:3px;
-    height:31px;
-    overflow:hidden;
-    top:0;
-}
-.sideTab #frist i{
-    background-position:-66px -32px;
-    left:0;
-}
-.sideTab #last i{
-    background-position:-69px -32px;
-    right:0;
-}
-.sideTab .current{
-    background-position:-80px -32px;
-    width:56px;
-    font-weight:bold;
-}
-.sideTab #frist.current i{
-    background-position:-60px -32px;
-}
-.sideTab #last.current i{
-    background-position:-63px -32px;
-}
-.sideTab .tbox{
-    padding:8px;
-    font-size:12px;
-    height:49px;
-}
-.plane .int_b, 
-.plane .int {
-    font-size:12px;
-    width:65px;
-    height:16px;
-    line-height:16px;
-}
-.plane .first{
-    margin-bottom:5px;
-}
-.tbox .imp{
-    color:#390;
-}
-.sideTab,
 .catList{
     background-position:-436px 0;
-    _background-position:-435px 0;
 }
 .catList{
     position:relative;
@@ -698,14 +513,13 @@ a i{
 }
 .catList h2{
     color:#390;
-    font-size:14px;
+    font-size:15px;
     clear:both;
     padding:8px 14px 3px;
 }
 .catList ul{
     overflow:hidden;
     padding-left:14px;
-    _zoom:1;
 }
 .catList li{
     float:left;
@@ -728,31 +542,48 @@ a i{
     text-align:center;
 }
 .topSite ul{
-    height:92px;
+    height:auto;
     margin:0 18px;
-    padding-top:4px;
+    padding:4px 0 6px;
 }
 .topSite .section1{
     height:63px;
     padding-top:0;
 }
 .topSite .section2{
+    height:auto;
+    padding-bottom:8px;
     border-style:dashed;
     border-color:#bfe0b6;
     border-width:1px 0;
+}
+.topSite .section3{
+    height:auto;
+    padding-bottom:8px;
 }
 .topSite .section{
     padding-bottom:5px;
 }
 #topsite{
     height:29px;
-    _overflow:hidden;
+    display:-webkit-box;
+    display:-webkit-flex;
+    display:flex;
+    -webkit-flex-wrap:nowrap;
+    flex-wrap:nowrap;
 }
 #topsite li{
     position:relative;
+    float:none;
+    width:auto;
+    -webkit-box-flex:1;
+    -webkit-flex:1 1 0;
+    flex:1 1 0;
+    min-width:0;
+    white-space:nowrap;
 }
 #topsite em{
-    cursor:pointer;
+    cursor:default;
     display:inline-block;
     height:16px;
     margin-left:5px;
@@ -761,16 +592,16 @@ a i{
     width:16px;
 }
 #topsite .baidu{
-    background-position:-60px -64px;
+    background-position:-60px -65px;
+}
+#topsite .taobao{
+    background-position:-140px -65px;
 }
 #topsite .sina{
     background-position:-80px -66px;
 }
 #topsite .sohu{
     background-position:-120px -66px;
-}
-#topsite .taobao{
-    background-position:-140px -64px;
 }
 #topsite .qq{
     background-position:-100px -65px;
@@ -813,7 +644,7 @@ a i{
 }
 .hotKey a{
     margin:0 8px;
-    font-size:12px;
+    font-size:13px;
 }
 .hotKey a,
 .botList strong a{
@@ -872,14 +703,14 @@ a i{
 }
 .siteList dd .m a{
     margin:0;
-    font-size:12px;
+    font-size:13px;
 }
 .siteList dd a{
     margin:0 13px;
 }
 .botList{
     margin-top:10px;
-    font-size:12px;
+    font-size:13px;
     padding:5px 0 5px 15px;
 }
 .botList li{
@@ -899,4 +730,82 @@ a i{
 .botList span{
     position:absolute;
     right:0;
+}
+
+/* 更多箭头（文字） */
+.searchTab .more i{
+    position:static;
+    display:inline-block;
+    width:auto;
+    height:auto;
+    background:none;
+    font-style:normal;
+    font-size:11px;
+    color:#666;
+    margin-left:1px;
+}
+/* ---------- 团购 / 彩票 图标：Bootstrap Icons v1.11.3（MIT）bag-fill / people-fill，内联 data-URI ---------- */
+.tool .tuan i{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%234fb62a' d='M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4z'/%3E%3C/svg%3E");
+    background-position:0 0;
+    background-size:16px 16px;
+    background-repeat:no-repeat;
+}
+.tool .cp i{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%234fb62a' d='M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5.784 6A2.24 2.24 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.3 6.3 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1zM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5'/%3E%3C/svg%3E");
+    background-position:0 0;
+    background-size:16px 16px;
+    background-repeat:no-repeat;
+}
+/* 背景音乐开关（右下角浮动按钮，仅首页有 audio） */
+.bgmBtn{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    z-index:999;
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:#4fb62a;
+    color:#fff;
+    display:-webkit-box;
+    display:flex;
+    -webkit-box-align:center;
+    align-items:center;
+    -webkit-box-pack:center;
+    justify-content:center;
+    cursor:pointer;
+    user-select:none;
+    opacity:.85;
+    box-shadow:0 3px 10px rgba(0,0,0,.18);
+    transition:background-color .2s,opacity .2s,transform .2s;
+}
+.bgmBtn:hover{
+    background:#46a124;
+    opacity:1;
+    transform:scale(1.06);
+}
+.bgmBtn:focus{
+    outline:2px solid #aad69e;
+    outline-offset:2px;
+}
+.bgmBtn svg{
+    display:block;
+}
+.bgmBtn .icOff{
+    display:none;
+}
+.bgmBtn.paused .icOn{
+    display:none;
+}
+.bgmBtn.paused .icOff{
+    display:block;
+}
+@media screen and (max-width:420px){
+    .bgmBtn{
+        right:14px;
+        bottom:14px;
+        width:40px;
+        height:40px;
+    }
 }

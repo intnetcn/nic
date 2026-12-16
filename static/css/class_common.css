@@ -1,3 +1,4 @@
+@charset "utf-8";
 body, div, dl, dt, dd, ul, ol, li, h1, h2, h3, h4, h5, h6, p , form, fieldset, legend, input, button, textarea, th, td {
 	margin:0;
 	padding:0;    
@@ -17,8 +18,8 @@ em,i{
 }
 body {
     background:#fff url(../images/bg.png) repeat-x;
-    color:#333;
-	font:14px/1.7 Tahoma, Geneva, "\5B8B\4F53";
+    color:#000;
+	font:15px/1.7 "Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",Tahoma,Geneva,"\5B8B\4F53",sans-serif;
 }
 .clearfix:after {
 	clear:both;
@@ -33,13 +34,12 @@ body {
 	clear:both;
 }
 button,input,textarea{
-    font-family:Tahoma, Geneva, "\5B8B\4F53";
-    font-size:12px;
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",Tahoma,Geneva,"\5B8B\4F53",sans-serif;
+    font-size:13px;
 }
 button {
 	cursor:pointer;
     outline:none;
-    blr:expression(this.hideFocus=true);
 }
 textarea {    
 	overflow:auto;
@@ -47,9 +47,9 @@ textarea {
 input {
 	vertical-align:middle;
 }
-/*������ɫ*/
+/*链接颜色*/
 a{
-	color:#333;
+	color:#000;
 	text-decoration:none;
 }
 .green{
@@ -62,7 +62,7 @@ a{
     color:#36c;
 }
 .gray{
-    color:#454545;
+    color:#333;
 }
 a:hover,
 .green:hover,
@@ -82,7 +82,7 @@ a i{
     border:0;
     color:#fff;
     font-weight:bold;
-    font-size:14px;
+    font-size:15px;
     cursor:pointer;
 }
 .btn:hover{
@@ -115,7 +115,7 @@ a i{
     overflow:hidden;
 }
 .header{
-    font-size:12px;
+    font-size:13px;
 }
 .topLink,
 .topLink li{
@@ -124,8 +124,12 @@ a i{
 }
 .topLink a{
     margin-right:12px;
-    color:#454545;
+    color:#4682B4;
 }
+/* 顶栏链接颜色：全部 #4682B4（钢蓝）。普通项在 .topLink a，首页项在 li:first-child a。
+   想换色只改这几处 color 值即可；顶栏 7 个链接现在同色，如需首页单独强调再改 first-child 那条。 */
+.topLink li:first-child a{ color:#4682B4; }
+.topLink li:first-child a:hover{ background:none; color:#390; text-decoration:underline; }
 .topLink a:hover{
     background:none;
     color:#390;
@@ -201,8 +205,7 @@ a i{
 .search{
     float:right;
     padding-top:20px;
-    width:573px;
-    _width:577px;
+    width:610px;
 }
 .searchMain{
     height:32px;
@@ -234,7 +237,7 @@ a i{
     padding:0 5px;
     height:32px;
     line-height:28px;
-    font-size:14px;
+    font-size:15px;
     width:380px;
 }
 .searchMain .btn{
@@ -247,7 +250,7 @@ a i{
     padding:8px 0 0 111px;
 }
 .userGuide{
-    font-size:12px;
+    font-size:13px;
     padding-bottom:5px;
     position:relative;
 }
@@ -277,15 +280,36 @@ a i{
 .userGuide .more .a1:hover i{
     background-position:-20px -100px;
 }
+/* 面包屑导航 */
+.uNav{
+    color:#333;
+}
+.uNav span{
+    color:#000;
+}
+
 /* footer */
 .footer{
     text-align:center;
-    font-size:12px;
+    font-size:13px;
     padding:12px 0;
-    color:#666;
+    color:#333;
+}
+/* 页脚站内快捷链接（查询/电视/电影/游戏/社区/开源） */
+.footer .footQuick{
+    padding-bottom:6px;
+}
+.footer .footQuick a{
+    display:inline-block;
+    margin:0 9px;
+    color:#4682B4;
+}
+.footer .footQuick a:hover{
+    color:#390;
+    text-decoration:underline;
 }
 .footer .goBack{
-    color:#666;
+    color:#333;
     display:inline-block;
     position:relative;
     padding-left:20px;
@@ -324,18 +348,12 @@ a i{
     overflow: hidden;
     position: fixed;
     width: 47px;
-    _position: absolute;
-    _top: expression(documentElement.scrollTop+documentElement.clientHeight-this.clientHeight-60);
 }
-* html{ 
-    background:url(static/css/null) no-repeat fixed; 
-} /* avoid floatImage Shake for IE6 */
 
 .main{
     border-style:solid;
     border-color:#aad69e;
     border-width:1px 1px 2px;
-    _zoom:1;
     z-index:9;
     position:relative;
 }
@@ -347,7 +365,7 @@ a i{
     height:31px;
     line-height:31px;
     padding:0 12px;
-    font-size:14px;
+    font-size:15px;
     color:#390;
     margin-top:-1px;
     position:relative;
@@ -366,13 +384,19 @@ a i{
     border-width:0 1px 1px 0;
 }
 .list li a{
+    display:inline-block;
     margin-left:12px;
+    max-width:calc(100% - 12px);
+    vertical-align:middle;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
 }
 .list .last{
     border-right:0;
     width:196px;
 }
-/* ���в��� */
+/* 两列布局 */
 .col2 .main{
     float:left;
     width:750px;
@@ -386,7 +410,6 @@ a i{
     border-style:solid;
     border-color:#aad69e;
     border-width:1px 1px 2px;
-    _zoom:1;
     z-index:9;
     position:relative;
 }
@@ -422,10 +445,7 @@ a i{
     width:101px;
     text-align:center;
     cursor:pointer;
-    color:#333;
-}
-.labelTab .current{
-    
+    color:#000;
 }
 .sideBox{
     border:1px solid #aad69e;
@@ -436,13 +456,13 @@ a i{
     height:31px;
     line-height:31px;
     padding:0 12px;
-    font-size:14px;
+    font-size:15px;
     color:#390;
 }
 .sideList{
     line-height:28px;
     padding:4px 0 4px 8px;
-    font-size:12px;
+    font-size:13px;
 }
 .imgList{
     margin-bottom:-1px;
@@ -480,7 +500,7 @@ a i{
 .sidePIcList .til{
     display:block;
     text-align:center;
-    font-size:12px;
+    font-size:13px;
 }
 .sidePIcList .til:hover,
 .specList a:hover{
@@ -499,12 +519,75 @@ a i{
     height:24px;
     line-height:24px;
     overflow:hidden;
-    font-size:12px;
+    font-size:13px;
 }
 .specList a{
     color:#390;
 }
 .specList i{
-    font-family:"����";
+    font-family:inherit;
 }
 
+
+/* 更多下拉 */
+.searchType .moreSear{
+    display:inline-block;
+    position:relative;
+    z-index:20;
+    margin-left:6px;
+    text-align:center;
+    cursor:pointer;
+}
+.searchType .moreSear i{
+    font-style:normal;
+    font-size:11px;
+    color:#666;
+    margin-left:2px;
+}
+.searchType .moreSear .moreLink{
+    position:absolute;
+    display:none;
+    left:-26px;
+    top:20px;
+    width:61px;
+    padding:1px;
+    z-index:20;
+    background:#fff;
+    border:1px solid #aaa;
+    box-shadow:2px 2px #dee5db;
+    text-align:center;
+}
+.searchType .moreSear:hover .moreLink{
+    display:block;
+}
+.searchType .moreSear .moreLink a{
+    display:block;
+    height:23px;
+    line-height:23px;
+}
+.searchType .moreSear .moreLink a:hover{
+    background:none;
+    color:#390;
+    text-decoration:underline;
+}
+/* 内页搜索引擎小图标 */
+.searchType{
+    font-size:12px;
+}
+.searchType label{
+    white-space:nowrap;
+    margin-right:3px;
+    cursor:pointer;
+}
+.searchType label input{
+    vertical-align:-1px;
+    margin:0 1px 0 0;
+}
+.searchType label .sIco{
+    width:12px;
+    height:12px;
+    vertical-align:-2px;
+    margin:0 2px 0 0;
+    border:0;
+    background:none;
+}

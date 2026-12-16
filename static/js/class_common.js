@@ -1,9 +1,19 @@
-/* ·ÖÀàÒ³ÃæÒıÈëjQuery¿â
- * ´ËÎÄ¼şÎª·ÖÀàÃæÒ³ÃæµÄ¹«ÓÃº¯Êı
- * Ê±¼ä 2011-12-15
+/* åˆ†ç±»é¡µé¢å¼•å…¥jQueryåº“
+ * æ­¤æ–‡ä»¶ä¸ºåˆ†ç±»é¢é¡µé¢çš„å…¬ç”¨å‡½æ•°
+ * æ—¶é—´ 2011-12-15
  */
+/* é™æ€èµ„æºæ ¹ï¼šæŒ‰æœ¬ JS çš„åŠ è½½åœ°å€è‡ªåŠ¨æ¨ç®—ï¼Œå…¼å®¹æ ¹ç›®å½•é¡µä¸ä»»æ„æ·±åº¦çš„å†…é¡µ */
+var PAGE_STATIC = (function(){
+    var s = (document.currentScript && document.currentScript.src) || '';
+    if(!s){
+        var a = document.getElementsByTagName('script');
+        s = (a.length && a[a.length - 1].src) || '';
+    }
+    s = s.replace(/js\/[^\/]*$/, '');
+    return s || 'static/';
+})();
 $(function(){  
-    //ËÑË÷ÇĞ»»
+    //æœç´¢åˆ‡æ¢
     Page.SearchForm({
         tab : $('#JsearchTab').find('input'),
         form : {
@@ -14,7 +24,7 @@ $(function(){
         },
         data : Page.Soso
     });
-    //ÉèÎªÊ×Ò³
+    //è®¾ä¸ºé¦–é¡µ
     var setHomeObj = $('#setHome1').get(0);
     $('#setHome1').click(function(){
         Page.SetHome(setHomeObj,window.location.href);
@@ -28,7 +38,7 @@ $(function(){
         $("#JgoTop").hide();
     }
 });
-//ËÑË÷±íµ¥
+//æœç´¢è¡¨å•
 var Page = {};
 Page.SearchForm = function(opt){
     if(!opt) opt={};
@@ -49,7 +59,7 @@ Page.SearchForm = function(opt){
         form.action = d.action;
         label.href = d.url;
         label.getElementsByTagName('img')[0].src = d.img[0];
-        label.getElementsByTagName('img')[0].art = d.img[1];
+        label.getElementsByTagName('img')[0].alt = d.img[1];
         key.name = d.name;
         btn.value = d.btn;
         if(parCache.length>0){
@@ -69,7 +79,7 @@ Page.SearchForm = function(opt){
             parCache.push(_hPara);
         }
     }
-    //³õÊ¼»¯
+    //åˆå§‹åŒ–
     for(var i=0;i<tLen;i++){
         var chk = tArr[i].getAttribute('checked');
         if(chk){
@@ -90,35 +100,77 @@ Page.SearchForm = function(opt){
         }
     }
 };
-//Êı¾İÅäÖÃ Data
-Page.bing = {
+//æ•°æ®é…ç½® Data
+Page.Soso = {
     bing: {
-        action: "https://cn.bing.com/",
-        name: "w",
-        btn: "\u641c\u641c",
-        img: ["static/images/sogou/sogou.png", "\u641c\u641c"],
-        url: 'https://cn.bing.com/search?q=',
+        action: "https://cn.bing.com/search",
+        name: "q",
+        url: "https://cn.bing.com/",
+        img: [PAGE_STATIC + "images/bing/bing.png", "\u5fc5\u5e94"],
+        btn: "\u641c\u7d22",
         params: {
+            setlang: "zh-hans"
         }
     },
-    bing: {
-        action: "https://www.bing.com/",
-        name: "query",
-        url: "https://www.bing.com/search?q=",
-        img: ["static/images/sogou/sogou.png","\u641c\u7d22"],
+    so360: {
+        action: "https://www.so.com/s",
+        name: "q",
+        url: "https://www.so.com/",
+        img: [PAGE_STATIC + "images/so360/so360.png", "360"],
         btn: "\u641c\u7d22",
         params: {
         }
     },
-	
+    toutiao: {
+        action: "https://so.toutiao.com/search",
+        name: "keyword",
+        url: "https://so.toutiao.com/",
+        img: [PAGE_STATIC + "images/toutiao/toutiao.png", "\u5934\u6761"],
+        btn: "\u641c\u7d22",
+        params: {
         }
     },
-    
+    baidu: {
+        action: "https://www.baidu.com/s",
+        name: "wd",
+        url: "https://www.baidu.com/",
+        img: [PAGE_STATIC + "images/baidu/baidu.png", "\u767e\u5ea6"],
+        btn: "\u641c\u7d22",
+        params: {
+        }
+    },
+    sogou: {
+        action: "https://www.sogou.com/web",
+        name: "query",
+        url: "https://www.sogou.com/",
+        img: [PAGE_STATIC + "images/sogou/sogou.png", "\u641c\u72d7"],
+        btn: "\u641c\u7d22",
+        params: {
+        }
+    },
+    google: {
+        action: "https://www.google.com/search",
+        name: "q",
+        url: "https://www.google.com/",
+        img: [PAGE_STATIC + "images/google/google.png", "Google"],
+        btn: "\u641c\u7d22",
+        params: {
+            hl: "zh-CN"
+        }
+    },
+    yandex: {
+        action: "https://yandex.com/search/",
+        name: "text",
+        url: "https://yandex.com/",
+        img: [PAGE_STATIC + "images/yandex/yandex.png", "Yandex"],
+        btn: "\u641c\u7d22",
+        params: {
+        }
     }
 }
 Page.SetHome = function(obj,hostname){
     if(!$.browser.msie){
-        alert("ÄúµÄä¯ÀÀÆ÷²»Ö§³Ö×Ô¶¯ÉèÖÃÖ÷Ò³£¬ÇëÊ¹ÓÃä¯ÀÀÆ÷²Ëµ¥ÊÖ¶¯ÉèÖÃ¡£")
+        alert("\u60a8\u7684\u6d4f\u89c8\u5668\u4e0d\u652f\u6301\u81ea\u52a8\u8bbe\u7f6e\u4e3b\u9875\uff0c\u8bf7\u4f7f\u7528\u6d4f\u89c8\u5668\u83dc\u5355\u624b\u52a8\u8bbe\u7f6e\u3002")
         return;
     }
     var host = hostname;

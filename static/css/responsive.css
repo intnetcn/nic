@@ -1,0 +1,563 @@
+@charset "utf-8";
+/* ===========================================================
+   小清新网址导航 - 自适应样式（电脑 / 平板 / 手机）
+   加载顺序：排在 home.css / class_common.css 之后，只做覆盖
+   断点：1080（桌面窄屏，保留两栏）/ 760（单栏）/ 420（小屏手机）
+   =========================================================== */
+
+/* ---------- ≤1080px：窄桌面 / 小笔记本，两栏不变 ---------- */
+@media screen and (max-width:1080px){
+    body{
+        -webkit-text-size-adjust:100%;
+    }
+    /* chongzhi.html 这类老页面：固定宽容器收进视口 */
+    #content{
+        width:auto !important;
+        max-width:100%;
+        -webkit-box-sizing:border-box;
+        box-sizing:border-box;
+    }
+    #content iframe{
+        max-width:100%;
+    }
+    .header,
+    .footer,
+    .row{
+        width:auto;
+        max-width:990px;
+        padding-left:10px;
+        padding-right:10px;
+        -webkit-box-sizing:border-box;
+        box-sizing:border-box;
+    }
+    /* 页头：天气跟着变窄，不再撑破 */
+    .weather{
+        width:auto;
+        max-width:100%;
+        overflow:hidden;
+    }
+    .weather iframe{
+        width:100%;
+        display:block;
+    }
+    /* 搜索条：整体拉满，页签/表单各自一行 */
+    .search{
+        float:none;
+        width:auto;
+        height:auto;
+        min-height:76px;
+        padding-bottom:8px;
+        -webkit-box-sizing:border-box;
+        box-sizing:border-box;
+    }
+    .sForm{
+        float:none;
+        width:auto;
+        margin-right:0;
+    }
+    .searchTab{
+        display:-webkit-box;
+        display:-webkit-flex;
+        display:flex;
+        -webkit-box-align:center;
+        -webkit-align-items:center;
+        align-items:center;
+        -webkit-flex-wrap:wrap;
+        flex-wrap:wrap;
+        height:auto;
+        padding:6px 0 2px;
+    }
+    .searchTab ul{
+        float:none;
+        display:-webkit-box;
+        display:-webkit-flex;
+        display:flex;
+        -webkit-flex-wrap:wrap;
+        flex-wrap:wrap;
+    }
+    .searchTab li{
+        float:none;
+        width:50px;
+    }
+    .searchTab .current{
+        width:51px;
+    }
+    .searchTab .more{
+        float:none;
+        position:relative;
+        width:51px;
+    }
+    .searchMain{
+        height:auto;
+        padding-left:0;
+    }
+    #JsearchForm{
+        display:-webkit-box;
+        display:-webkit-flex;
+        display:flex;
+        -webkit-box-align:center;
+        -webkit-align-items:center;
+        align-items:center;
+    }
+    .searchMain .searchLogo{
+        float:none;
+        -webkit-box-flex:0;
+        -webkit-flex:0 0 auto;
+        flex:0 0 auto;
+        width:100px;
+    }
+    .searchMain .key{
+        float:none;
+        -webkit-box-flex:1;
+        -webkit-flex:1 1 auto;
+        flex:1 1 auto;
+        width:auto;
+        min-width:80px;
+        /* 输入框改用纯色边框，避免雪碧图被拉伸 */
+        background:none;
+        background-color:#fff;
+        border:1px solid #c3e2bb;
+        height:30px;
+        -webkit-box-sizing:border-box;
+        box-sizing:border-box;
+    }
+    .searchMain .sKeyInput{
+        width:100%;
+        height:28px;
+        line-height:28px;
+        -webkit-box-sizing:border-box;
+        box-sizing:border-box;
+    }
+    .searchMain .btn{
+        float:none;
+        -webkit-box-flex:0;
+        -webkit-flex:0 0 auto;
+        flex:0 0 auto;
+    }
+    /* 首页：左栏 220 固定，右栏吃剩余宽度（仅在有 .side 的行生效） */
+    .row > .side{
+        float:left;
+        width:220px;
+    }
+    .row > .side + .main{
+        float:none;
+        width:auto;
+        margin-left:232px;
+        overflow:visible;
+    }
+    .row > .main{
+        float:none;
+        width:auto;
+    }
+    .topSite ul{
+        display:-webkit-box;
+        display:-webkit-flex;
+        display:flex;
+        -webkit-flex-wrap:wrap;
+        flex-wrap:wrap;
+        height:auto;
+        padding-bottom:6px;
+    }
+    .topSite #topsite{
+        height:auto;
+    }
+    .topSite .section1{
+        height:auto;
+    }
+    .topSite li{
+        float:none;
+        width:16.66%;
+    }
+    .siteList dd{
+        height:auto;
+        overflow:visible;
+        line-height:26px;
+        padding:3px 10px;
+        text-align:left;
+    }
+    .siteList dd strong{
+        position:static;
+        display:inline-block;
+        padding:0;
+        margin-right:4px;
+        text-align:left;
+    }
+    .siteList dd .m{
+        position:static;
+        display:inline;
+        text-align:left;
+    }
+    .siteList dd a{
+        margin:0 8px 0 0;
+    }
+    .catList{
+        height:auto;
+        padding-bottom:12px;
+    }
+    .catList li{
+        width:20%;
+    }
+    /* 子页：两栏改一栏 */
+    .col2 .main{
+        float:none;
+        width:auto;
+    }
+    .col2 .side{
+        float:none;
+        width:auto;
+        margin-top:10px;
+    }
+    .head{
+        height:auto;
+        overflow:hidden;
+    }
+    .logo{
+        float:none;
+        padding:14px 0 0;
+    }
+    .logo img{
+        max-width:100%;
+        height:auto;
+    }
+    .search{
+        padding-top:10px;
+    }
+    .searchType{
+        padding-left:0;
+    }
+    .list li,
+    .box .list li,
+    .imgList li{
+        width:33.33%;
+        -webkit-box-sizing:border-box;
+        box-sizing:border-box;
+    }
+    .list .last,
+    .box .list .last,
+    .imgList .last{
+        width:33.33%;
+    }
+    .imgList li{
+        height:auto;
+        padding:12px 0;
+    }
+    .imgList img{
+        max-width:90%;
+        margin:0 auto;
+    }
+    #JgoTop{
+        display:none!important;
+    }
+}
+
+/* ---------- ≤760px：平板 / 大屏手机，全部单栏 ---------- */
+@media screen and (max-width:760px){
+    /* 顶部工具条允许换行 */
+    .top{
+        height:auto;
+        overflow:visible;
+        padding:2px 0;
+    }
+    .topLink,
+    .topLink li{
+        float:left;
+    }
+    .topLink a{
+        margin-right:10px;
+        white-space:nowrap;
+    }
+    .topOther{
+        float:none;
+        clear:both;
+        padding-top:2px;
+    }
+    .topOther li{
+        padding-left:0;
+        padding-right:10px;
+    }
+    /* 首页左栏：横排到上方 */
+    .side{
+        float:none;
+        width:auto;
+        margin-bottom:10px;
+    }
+    .main{
+        margin-left:0;
+    }
+    .tool ul{
+        overflow:hidden;
+    }
+    .tool li{
+        float:left;
+        width:50%;
+        height:32px;
+        line-height:32px;
+        -webkit-box-sizing:border-box;
+        box-sizing:border-box;
+    }
+    .tool a{
+        margin-left:32px;
+    }
+    .tool .sub{
+        right:6px;
+        font-size:11px;
+    }
+    .catList li{
+        width:25%;
+    }
+    /* 日历 / 天气换行 */
+    .calendar{
+        float:none;
+        border-right:0;
+        width:auto;
+        height:auto;
+        margin:6px 0 0;
+        padding:0;
+        display:-webkit-box;
+        display:-webkit-flex;
+        display:flex;
+    }
+    .calendar span{
+        display:inline-block;
+        height:auto;
+        line-height:1.7;
+        margin-right:12px;
+    }
+    .weather{
+        float:none;
+        border-left:0;
+        width:auto;
+        margin-top:6px;
+        padding:6px 0 0;
+    }
+    /* 搜索区：收起引擎大 logo，输入框吃满 */
+    .searchMain .searchLogo{
+        display:none;
+    }
+    /* 手机端顺序：搜索 → 站点 → 分类 */
+    .row{
+        display:-webkit-box;
+        display:-webkit-flex;
+        display:flex;
+        -webkit-box-orient:vertical;
+        -webkit-box-direction:normal;
+        -webkit-flex-direction:column;
+        flex-direction:column;
+        -webkit-box-align:stretch;
+        -webkit-align-items:stretch;
+        align-items:stretch;
+    }
+    .row > *{
+        width:100%;
+        -webkit-box-sizing:border-box;
+        box-sizing:border-box;
+    }
+    .row > .main{
+        -webkit-box-ordinal-group:0;
+        -webkit-order:-1;
+        order:-1;
+        margin-bottom:10px;
+    }
+    .row > .side{
+        width:auto;
+        -webkit-flex:0 0 auto;
+        flex:0 0 auto;
+    }
+    .row > .side + .main{
+        margin-left:0;
+    }
+    .searchType{
+        line-height:2.2;
+    }
+    .searchType label{
+        margin-right:6px;
+        white-space:normal;
+    }
+    .searchType .moreSear{
+        margin-left:6px;
+    }
+    /* 站点网格 */
+    .topSite ul{
+        margin:0 8px;
+    }
+    .siteList dt{
+        padding:0 10px;
+    }
+    .siteList dd{
+        padding:4px 10px;
+        line-height:24px;
+    }
+    .siteList dd strong{
+        display:block;
+        margin:0 0 2px;
+    }
+    .siteList dd a{
+        display:inline-block;
+        margin:0 8px 0 0;
+    }
+    /* 子页列表两列 */
+    .list li,
+    .box .list li,
+    .imgList li{
+        width:50%;
+    }
+    .list .last,
+    .box .list .last,
+    .imgList .last{
+        width:50%;
+    }
+    .list li a{
+        display:block;
+        margin-left:8px;
+        overflow:hidden;
+        white-space:nowrap;
+        -o-text-overflow:ellipsis;
+        text-overflow:ellipsis;
+    }
+    .list li,
+    .box .list li,
+    .imgList li{
+        overflow:hidden;
+    }
+    /* 图片不撑破容器 */
+    .row img,
+    .header img,
+    .footer img{
+        max-width:100%;
+        height:auto;
+    }
+    .footer{
+        padding:10px 0;
+        line-height:1.8;
+    }
+}
+
+/* ---------- ≤620px：站点直达改为 3 列 2 行 ---------- */
+@media screen and (max-width:620px){
+    #topsite{
+        height:auto;
+        -webkit-flex-wrap:wrap;
+        flex-wrap:wrap;
+    }
+    #topsite li{
+        width:auto;
+        -webkit-flex:1 1 33.3333%;
+        flex:1 1 33.3333%;
+    }
+}
+
+/* ---------- ≤420px：小屏手机 ---------- */
+@media screen and (max-width:420px){
+    .logo img{
+        width:150px;
+        height:auto;
+    }
+    .topLink a{
+        margin-right:8px;
+        font-size:12px;
+    }
+    .searchTab li{
+        width:42px;
+        padding:0;
+        font-size:12px;
+    }
+    .searchTab .current{
+        width:43px;
+    }
+    .searchTab .more{
+        width:42px;
+    }
+    .searchMain .btn{
+        width:58px;
+        font-size:12px;
+    }
+    .topSite li{
+        width:auto;
+        -webkit-flex:1 1 50%;
+        flex:1 1 50%;
+    }
+    #topsite li{
+        width:auto;
+        -webkit-flex:1 1 50%;
+        flex:1 1 50%;
+    }
+    /* 天气宽度固定 660，小屏只能露出一天，干脆收起 */
+    .weather{
+        display:none;
+    }
+    .catList li{
+        width:25%;
+    }
+    .siteList dd strong{
+        display:inline-block;
+        margin:0 6px 0 0;
+    }
+    .siteList dd a{
+        margin:0 6px 0 0;
+        font-size:12px;
+    }
+}
+
+/* ---------- 独立单页：tmall.html / chongzhi.html ---------- */
+@media screen and (max-width:1080px){
+    /* tmall.html：天猫知名商家 */
+    .buju{
+        width:auto !important;
+        max-width:980px;
+        -webkit-box-sizing:border-box;
+        box-sizing:border-box;
+    }
+    .buju div[style]{
+        width:auto !important;
+    }
+    .head,
+    .body,
+    .name,
+    .name ul{
+        width:auto !important;
+    }
+    .body{
+        height:auto !important;
+    }
+    .search{
+        width:auto !important;
+        float:none !important;
+        margin-top:10px;
+    }
+    .input{
+        width:60% !important;
+        max-width:450px;
+        -webkit-box-sizing:border-box;
+        box-sizing:border-box;
+    }
+    .list{
+        float:none !important;
+        width:auto !important;
+        display:inline-block;
+        padding:0 10px;
+    }
+    .name{
+        float:none !important;
+    }
+    .name ul li{
+        width:33.33% !important;
+    }
+}
+
+@media screen and (max-width:760px){
+    .searchType{
+        padding-left:0;
+        padding-top:4px;
+    }
+    .searchType label .sIco{
+        width:12px;
+        height:12px;
+        margin:0 2px 0 0;
+    }
+}
+/* 页脚站内快捷链接：窄屏收窄间距，保证一行放得下 */
+@media screen and (max-width:760px){
+    .footer .footQuick a{
+        margin:0 5px;
+    }
+}
