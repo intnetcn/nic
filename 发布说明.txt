@@ -651,3 +651,15 @@ static\images\        logo、分类图标、搜索引擎标志
         重复标题 0 组；无入链页面 0 个；CSS/JS 检查全通过。
     (7) 改动前备份：D:\天衍网站导航_v3.111_发布包_20261217_4\_改动前备份_出行页.zip
         （含 chuxing.html、index.html、shfw\index.html、sitemap.xml 四个文件）。
+
+44. 【调整】页脚站内快捷链接加图标 2026-12-17
+    (1) 首页 home.css 与内页 class_common.css 各追加一组 .footer .footQuick a::before 规则：
+        「查询 / 电视 / 电影 / 游戏 / 社区 / 开源」六个链接各配一枚 13×13 线性图标
+        （放大镜、电视、胶片、游戏手柄、对话气泡、代码括号）。
+        图标用内联 SVG + mask 绘制，background-color:currentColor，颜色随文字（#4682B4，悬停 #390）变化，
+        不新增任何图片文件，离线与线上表现一致。
+    (2) responsive.css 追加窄屏收窄：≤480px 图标 12px、链接间距 3px；≤420px 图标 11px、字号 12px、间距 2px。
+        实测 390px 视口下 bodyScroll = 390，页脚一行排完，无横向溢出、不折行。
+    (3) 全站 138 个 HTML 的静态资源版本号 ?v=20261219 → ?v=20261220，避免浏览器用旧样式缓存。
+    (4) 复核：首页（home.css）与分类页（class_common.css）页脚六个图标均正常显示，
+        图标与文字对齐（vertical-align:-2px），悬停变色同步；CSS 大括号配平，UTF-8 无 BOM。

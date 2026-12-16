@@ -561,3 +561,26 @@
         margin:0 5px;
     }
 }
+/* ---- 窄屏下页脚快捷链接与图标收窄：保证一行放得下，不压边、不折行 ---- */
+@media (max-width:480px){
+    .footer .footQuick a{
+        margin:0 3px;
+    }
+    .footer .footQuick a::before{
+        width:12px;
+        height:12px;
+        margin:0 3px 0 0;
+    }
+}
+@media (max-width:420px){
+    .footer .footQuick a{
+        margin:0 2px;
+        font-size:12px;
+    }
+    .footer .footQuick a::before{
+        width:11px;
+        height:11px;
+        margin:0 2px 0 0;
+        vertical-align:-1px;
+    }
+}
