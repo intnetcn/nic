@@ -584,3 +584,16 @@
         vertical-align:-1px;
     }
 }
+/* ---- 窄屏下页尾三行站内速查（工具酷站/政事机构/常用软件）允许折行，行高自动，不再叠字 ---- */
+@media (max-width:1080px){
+    .botList li{
+        height:auto;
+        min-height:27px;
+        padding:2px 0;
+    }
+    .botList span{
+        position:static;
+        display:inline-block;
+        margin-right:0;
+    }
+}

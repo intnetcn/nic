@@ -663,3 +663,11 @@ static\images\        logo、分类图标、搜索引擎标志
     (3) 全站 138 个 HTML 的静态资源版本号 ?v=20261219 → ?v=20261220，避免浏览器用旧样式缓存。
     (4) 复核：首页（home.css）与分类页（class_common.css）页脚六个图标均正常显示，
         图标与文字对齐（vertical-align:-2px），悬停变色同步；CSS 大括号配平，UTF-8 无 BOM。
+45. 【修复】窄窗口/浏览器放大时页尾「工具酷站 / 政事机构 / 常用软件」三行叠字 2026-12-17
+    (1) 现象：首页底部 .botList 三行站内速查，窗口宽度不足（或浏览器放大到 125% 以上）时
+        每条链接折行，但 .botList li 固定 height:27px、line-height:27px，第二行起压到下一行上，出现文字重叠。
+    (2) 修复：responsive.css 追加 @media (max-width:1080px) 规则 —— .botList li 改 height:auto、
+        min-height:27px、上下 padding:2px；.botList span（「更多 »」）由绝对定位改 static inline-block，
+        折行时随文字排到行末，不再压住首行内容。
+    (3) 复核：690px 宽度下三行各自折成两行、行距正常、无重叠；1280px 宽度下与原来一致（单行不变）。
+    (4) 全站版本号 ?v=20261220 → ?v=20261221（138 个 HTML），README 同步。
