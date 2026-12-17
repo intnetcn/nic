@@ -662,7 +662,8 @@ a i{
 }
 .siteList dt{   
     background:#f1faed;
-    height:30px;
+    height:auto;
+    min-height:30px;
     line-height:29px;
     padding:0 15px;
     margin-bottom:3px;
