@@ -575,6 +575,7 @@ a i{
     font-size:12px;
 }
 .searchType label{
+    display:inline-block;
     white-space:nowrap;
     margin-right:3px;
     cursor:pointer;
