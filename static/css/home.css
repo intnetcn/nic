@@ -855,3 +855,44 @@ a i{
     -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%206%203.5%2012%209%2018M15%206l5.5%206L15%2018%22%2F%3E%3C%2Fsvg%3E");
             mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%206%203.5%2012%209%2018M15%206l5.5%206L15%2018%22%2F%3E%3C%2Fsvg%3E");
 }
+/* ---------- 两栏等高：左侧栏底部与右栏（.main）底部齐平（仅首页，≥1081px） ----------
+   首页 .row.clearfix 里同时装着 .side、.main 和下面整行的「工具酷站」块，
+   所以不能用 flex（会把三块并排），改用两列栅格：侧栏+右栏挤在第一行、
+   底部整行横跨两列；栅格行高取两者较大值，侧栏被拉高后由 .catList 吃掉多余高度。 */
+@media screen and (min-width:1081px){
+    .row.clearfix{
+        display:grid;
+        grid-template-columns:220px 1fr;
+        column-gap:10px;
+    }
+    /* 栅格容器不需要清除浮动，去掉 .clearfix 的伪元素，免得它单独占一个栅格单元 */
+    .row.clearfix::after{
+        content:none;
+    }
+    .row.clearfix > .side{
+        grid-column:1;
+        grid-row:1;
+        float:none;
+        display:-webkit-box;
+        display:-webkit-flex;
+        display:flex;
+        -webkit-box-orient:vertical;
+        -webkit-box-direction:normal;
+        -webkit-flex-direction:column;
+        flex-direction:column;
+    }
+    .row.clearfix > .main{
+        grid-column:2;
+        grid-row:1;
+        float:none;
+    }
+    .row.clearfix > .row{
+        grid-column:1 / -1;
+        grid-row:2;
+    }
+    .row.clearfix > .side > .catList{
+        -webkit-box-flex:1;
+        -webkit-flex:1 1 auto;
+        flex:1 1 auto;
+    }
+}
