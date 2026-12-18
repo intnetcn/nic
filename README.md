@@ -29,7 +29,7 @@
 - **目录化地址**：每个分类是 `拼音/index.html`，站内跳转一律走根绝对路径（如 `/shfw/mall/`），页面在两三层目录下也不会 404。
 - **静态资源按深度引用**：根目录 `static/`、一层 `../static/`、两层 `../../static/`；`class_common.js` 会按自身加载地址自动推算静态根，搜索框图标在任意深度都能显示。
 - **SEO 基线**：每页 head 固定 16 条 `meta`（description / keywords / og / twitter），`canonical` 与 `og:url` 逐页相等且与真实路径一致，全部写成 `https://www.41.cx/...` 的目录型地址。
-- **站点地图**：`sitemap.xml` 逐页收录（185 条 loc，对应 140 个页面与其目录地址），`robots.txt` 放行全站并指向 `https://www.41.cx/sitemap.xml`。
+- **站点地图**：`sitemap.xml` 逐页收录（138 条 loc，对应 139 个页面中的可索引页；`liuyan/` 声明 `noindex` 故不收录），`robots.txt` 放行全站并指向 `https://www.41.cx/sitemap.xml`。
 - **编码与结构**：UTF-8 无 BOM、CRLF 换行；标签开闭配平；分类页网格每行 5 条，行末条目用 `class="last"` 去掉右边框。
 - **站点图标**：根目录 `favicon.ico`（兼容旧浏览器自动请求），`static/images/logo/favicon-32.png`（标签页，只取 logo 上方山形、去文字）、`favicon-180.png`（iOS 主屏，完整 logo 白底）；页面 head 里三条 `link` 按目录深度写相对路径。
 - **搜索页签图标**：内页统一用 `<img class="sIco">` 引用 `static/images/<引擎>/ico.png`（显示 12×12），`class_common.css` 给 `.searchType label` 加了 `display:inline-block`，窄屏下图标与文字整体换行、不会中间断裂。
