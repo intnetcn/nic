@@ -499,7 +499,8 @@ a i{
 }
 .catList{
     position:relative;
-    height:805px;
+    height:auto;
+    padding-bottom:8px;
 }
 .catList .rt{
     background-position:0 -6px;
