@@ -1,0 +1,49 @@
+# ============================================================
+# 元吉网 · Apache / LiteSpeed 配置（含 301 统一域名）
+# 生效条件：41.cx 与 www.41.cx 都解析到本目录所在主机
+# 若主机是 Nginx，本文件会被忽略，请改用服务器 server 块或 DNS 转发
+# ============================================================
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1) 裸域 41.cx → https://www.41.cx ，保留路径与查询串，只跳一次
+  RewriteCond %{HTTP_HOST} ^41\.cx$ [NC]
+  RewriteRule ^(.*)$ https://www.41.cx/$1 [R=301,L]
+
+  # 2) http 的 www → https 的 www
+  RewriteCond %{HTTP_HOST} ^www\.41\.cx$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^(.*)$ https://www.41.cx/$1 [R=301,L]
+</IfModule>
+
+# 关闭目录列表
+<IfModule mod_autoindex.c>
+  Options -Indexes
+</IfModule>
+
+# 静态资源缓存：样式/脚本/图片一年，HTML 不缓存（改版即时可见）
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css                "access plus 1 year"
+  ExpiresByType application/javascript  "access plus 1 year"
+  ExpiresByType image/png               "access plus 1 year"
+  ExpiresByType image/jpeg              "access plus 1 year"
+  ExpiresByType image/gif               "access plus 1 year"
+  ExpiresByType image/svg+xml           "access plus 1 year"
+  ExpiresByType image/x-icon            "access plus 1 year"
+  ExpiresByType audio/mpeg              "access plus 1 month"
+  ExpiresByType text/html               "access plus 0 seconds"
+</IfModule>
+
+# 正确的 MIME
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType image/webp  .webp
+</IfModule>
+
+# 默认首页
+<IfModule mod_dir.c>
+  DirectoryIndex index.html
+</IfModule>

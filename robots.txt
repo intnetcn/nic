@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /feedback/data/
-Disallow: /feedback/api.php
 
-Sitemap: https://49.net.cn/sitemap.xml
+Sitemap: https://www.41.cx/sitemap.xml

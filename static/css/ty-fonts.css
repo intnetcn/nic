@@ -1,0 +1,148 @@
+@charset "utf-8";
+/* =====================================================================
+   元吉网 · 字体与排版优化层
+   日期：2026-12-19
+   用法：必须排在 home.css / class_common.css / responsive.css 之后加载。
+   原则：只覆盖字体族、字号、字重、字距、行高、文字颜色与下划线细节，
+        不改动任何盒子宽高、边框、背景，所以不会挤乱现有布局。
+   换整体字体：只改下面 :root 里的 --ty-font-sans，一处生效全站。
+   ===================================================================== */
+
+:root{
+    /* 西文与数字优先走系统 UI 字体（比 Tahoma 利落很多），
+       中文按优先级取第一个「装了的」：MiSans（小米）→ HarmonyOS Sans（鸿蒙）
+       → 苹方（苹果）→ 冬青黑 → 思源黑体 / Noto → 微软雅黑 UI → 微软雅黑 */
+    --ty-font-sans: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, Roboto,
+                    "MiSans", "HarmonyOS Sans SC", "HarmonyOS Sans",
+                    "PingFang SC", "Hiragino Sans GB",
+                    "Source Han Sans SC", "Noto Sans CJK SC", "Noto Sans SC",
+                    "Microsoft YaHei UI", "Microsoft YaHei", "微软雅黑", sans-serif;
+
+    --ty-text:      #1f2329;   /* 正文：纯黑 #000 在屏幕上偏硬，改中性深墨 */
+    --ty-text-sub:  #4e5969;   /* 次级说明 / 页脚 */
+}
+
+/* ---------- 1. 基础字形 ---------- */
+html{
+    -webkit-text-size-adjust:100%;
+       -moz-text-size-adjust:100%;
+            text-size-adjust:100%;
+}
+
+body{
+    font-family:var(--ty-font-sans,
+        system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, Roboto,
+        "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB",
+        "Source Han Sans SC", "Noto Sans CJK SC", "Noto Sans SC",
+        "Microsoft YaHei UI", "Microsoft YaHei", "微软雅黑", sans-serif);
+    font-size:15px;
+    line-height:1.75;
+    color:var(--ty-text, #1f2329);
+    /* 关键：让字形边缘走灰度抗锯齿，中文小字不再毛糙（macOS / 高分屏效果最明显） */
+    -webkit-font-smoothing:antialiased;
+       -moz-osx-font-smoothing:grayscale;
+    text-rendering:optimizeLegibility;
+    font-kerning:normal;
+    font-feature-settings:"kern" 1, "liga" 1;
+}
+
+/* 表单控件统一跟随正文字体，不再各写一套字体族 */
+button,
+input,
+select,
+textarea{
+    font-family:inherit;
+    letter-spacing:inherit;
+    -webkit-font-smoothing:inherit;
+    -moz-osx-font-smoothing:inherit;
+}
+input::placeholder,
+textarea::placeholder{
+    color:#9aa4b2;
+    opacity:1;
+}
+
+/* ---------- 2. 链接文字与下划线 ---------- */
+a{
+    color:var(--ty-text, #1f2329);
+}
+/* 悬停下划线离字脚远一点、细一点，看起来更干净 */
+a:hover{
+    text-underline-offset:.22em;
+    text-decoration-thickness:1px;
+}
+/* 选中文字用主题薄荷绿高亮 */
+::selection{
+    background:#9edfc8;
+    color:#0b2a05;
+}
+
+/* ---------- 3. 加粗与栏目标题 ---------- */
+/* 中文 700 在雅黑里会「糊成一坨」，统一降到 600 观感更清爽 */
+b,
+strong{
+    font-weight:600;
+}
+/* 栏目标题 / 侧栏标题：字号 +1、字重 600、微字距，绿色标题更有呼吸感 */
+.title,
+.catList h2{
+    font-size:16px;
+    font-weight:600;
+    letter-spacing:.04em;
+}
+.siteList dt strong{
+    font-weight:600;
+    letter-spacing:.02em;
+}
+
+/* ---------- 4. 数字与细节 ---------- */
+/* 日历、日期类数字用等宽数字，变化时不左右抖 */
+.calendar span{
+    font-variant-numeric:tabular-nums;
+}
+
+.footer{
+    color:var(--ty-text-sub, #4e5969);
+}
+.footer p{
+    line-height:1.9;
+}
+
+/* ---------- 5. 小屏微调 ---------- */
+@media screen and (max-width:760px){
+    body{
+        line-height:1.7;
+    }
+}
+
+/* =====================================================================
+   可选：接入自托管中文 Web 字体（默认关闭，不用就别动）
+   ---------------------------------------------------------------------
+   做法：把字体文件放到 static/fonts/ 下，再取消下面注释。
+   推荐字体（都可免费商用）：
+     MiSans（小米） / HarmonyOS Sans（华为） / 思源黑体 Source Han Sans
+   注意：整套中文字体 woff2 一般 3~8MB，会明显拖慢首屏，
+        建议只留 Regular(400) + Medium(500/600) 两个字重，
+        并用 fonttools 按站点字符集做子集化（通常能压到 200~400KB）：
+     pyftsubset MiSans-Regular.ttf --text-file=chars.txt ^
+        --flavor=woff2 --output-file=MiSans-Regular.subset.woff2
+
+@font-face{
+    font-family:"TY Sans";
+    font-weight:400;
+    font-style:normal;
+    font-display:swap;
+    src:url("../fonts/MiSans-Regular.subset.woff2") format("woff2");
+}
+@font-face{
+    font-family:"TY Sans";
+    font-weight:600;
+    font-style:normal;
+    font-display:swap;
+    src:url("../fonts/MiSans-Medium.subset.woff2") format("woff2");
+}
+:root{
+    --ty-font-sans:"TY Sans", system-ui, -apple-system, "Segoe UI", Arial,
+                    "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+}
+   --------------------------------------------------------------------- */

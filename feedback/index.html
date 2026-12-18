@@ -3,107 +3,153 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="留言板：提交使用建议、报告失效链接或推荐优质网站，帮助我们持续完善网址导航内容。">
-<meta name="keywords" content="留言板,意见反馈,网址导航,天衍网站导航,反馈建议">
-<meta name="author" content="http://49.net.cn/">
-<meta name="copyright" content="天衍网站导航">
-<meta name="robots" content="index, follow">
-<meta property="og:title" content="留言板 - 天衍网站导航">
-<meta property="og:description" content="留言板：提交使用建议、报告失效链接或推荐优质网站，帮助我们持续完善网址导航内容。">
+<meta name="description" content="意见反馈板（纯静态本地版）：记录使用建议、失效链接、站点推荐，数据保存在本机浏览器，支持搜索、筛选与导入导出。">
+<meta name="keywords" content="意见反馈,留言板,静态留言板,本地反馈,网址导航,元吉网">
+<meta name="author" content="https://www.41.cx/">
+<meta name="copyright" content="元吉网">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="意见反馈 - 元吉网">
+<meta property="og:description" content="意见反馈板（纯静态本地版）：记录使用建议、失效链接、站点推荐，数据保存在本机浏览器。">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://49.net.cn/feedback/">
-<meta property="og:image" content="https://49.net.cn/static/images/logo/default.png">
+<meta property="og:url" content="https://www.41.cx/feedback/">
+<meta property="og:image" content="https://www.41.cx/static/images/logo/default.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="留言板 - 天衍网站导航">
-<meta name="twitter:description" content="留言板：提交使用建议、报告失效链接或推荐优质网站，帮助我们持续完善网址导航内容。">
+<meta name="twitter:title" content="意见反馈 - 元吉网">
+<meta name="twitter:description" content="意见反馈板（纯静态本地版）：记录使用建议、失效链接、站点推荐，数据保存在本机浏览器。">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<link rel="canonical" href="https://49.net.cn/feedback/" />
-<title>留言板 - 天衍网站导航</title>
+<link rel="canonical" href="https://www.41.cx/feedback/" />
+<title>意见反馈 - 元吉网</title>
 <link href="../static/css/class_common.css?v=20261217" type="text/css" rel="stylesheet" />
 <link href="../static/css/responsive.css?v=20261217" type="text/css" rel="stylesheet" />
 <style>
-/* ===== 留言板：基础 ===== */
-.board{background:#fff;border:2px solid #aad69e;padding:0 0 18px;margin-bottom:14px;}
-.boardHead{background:#f2faee;border-bottom:1px solid #d8ecd1;padding:12px 18px 10px;}
-.boardHead h2{font-size:16px;color:#3f8f22;font-weight:bold;margin:0;}
-.boardHead .boardTip{font-size:12px;color:#8a9a86;margin:5px 0 0;line-height:1.7;}
-.boardHead .boardTip b{color:#d9534f;font-weight:normal;}
+/* ===== 意见反馈板（本地版 · 纯静态） ===== */
+.board{background:#fff;border:2px solid #058357;border-radius:8px;box-shadow:0 1px 4px rgba(5,131,87,.14);overflow:hidden;padding:0 0 14px;margin-bottom:14px;}
+.boardHead{background:#169a6c;border-bottom:1px solid #04724c;padding:12px 18px 10px;}
+.boardHead h2{font-size:16px;color:#fff;font-weight:bold;margin:0;}
+.boardHead h2 span{font-size:12px;font-weight:normal;color:rgba(255,255,255,.72);margin-left:8px;}
+.boardHead .boardTip{font-size:12px;color:rgba(255,255,255,.82);margin:6px 0 0;line-height:1.75;}
+.boardHead .boardTip b{color:#ffe0a8;font-weight:600;}
+.boardHead .boardTip a{color:#d8f3e9;text-decoration:underline;}
+
+/* ===== 本地存储提示 ===== */
+.storeWarn{display:none;margin:10px 18px 0;border:1px solid #efd9a6;background:#fdf8ea;color:#a1791f;font-size:12px;line-height:1.75;padding:8px 12px;border-radius:6px;}
+.storeWarn.show{display:block;}
 
 /* ===== 表单 ===== */
-.msgForm{padding:16px 18px 4px;}
+.msgForm{padding:16px 18px 2px;}
 .formRow{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px;}
 .formRow .field{display:flex;flex-direction:column;flex:1 1 180px;min-width:0;}
+.formRow .field.narrow{flex:0 0 130px;}
+.formRow .field.mid{flex:1 1 210px;}
 .formRow .field.full{flex:1 1 100%;}
-.field label{font-size:12px;color:#5f7a58;margin-bottom:5px;}
+.field label{font-size:12px;color:#55655c;margin-bottom:5px;}
 .field label em{color:#d9534f;font-style:normal;margin-left:2px;}
+.field label .opt{color:#8d9a93;}
 .field input[type=text],
 .field input[type=email],
+.field select,
 .field textarea{
-  width:100%;box-sizing:border-box;border:1px solid #cfe6c6;border-radius:3px;
-  padding:8px 10px;font-size:13px;color:#333;background:#fcfefb;
+  width:100%;box-sizing:border-box;border:1px solid #c6e9da;border-radius:6px;
+  padding:8px 10px;font-size:13px;color:#1f2329;background:#ffffff;
   font-family:"Microsoft YaHei","微软雅黑",Arial,sans-serif;outline:none;
 }
-.field input[type=text]:focus,.field input[type=email]:focus,.field textarea:focus{
-  border-color:#4fb62a;background:#fff;box-shadow:0 0 0 3px rgba(79,182,42,.12);
-}
+.field select{height:35px;padding:6px 8px;}
+.field input[type=text]:focus,
+.field input[type=email]:focus,
+.field select:focus,
+.field textarea:focus{border-color:#169a6c;background:#fff;box-shadow:0 0 0 3px rgba(22,154,108,.14);}
 .field textarea{min-height:96px;resize:vertical;line-height:1.7;}
-.field .hintRow{display:flex;justify-content:space-between;margin-top:5px;font-size:12px;color:#9aa896;}
+.field .hintRow{display:flex;justify-content:space-between;margin-top:5px;font-size:12px;color:#8d9a93;}
 .field .hintRow .counter.warn{color:#d9534f;}
 .formBar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0 0 12px;}
-.formBar .verify{display:flex;align-items:center;gap:8px;font-size:13px;color:#5f7a58;}
-.formBar .verify input{width:76px;box-sizing:border-box;border:1px solid #cfe6c6;border-radius:3px;padding:7px 8px;font-size:13px;background:#fcfefb;outline:none;}
-.formBar .verify input:focus{border-color:#4fb62a;background:#fff;}
-.formBar .verify .code{background:#eef8e8;border:1px dashed #b8dcac;border-radius:3px;padding:5px 10px;color:#3f8f22;letter-spacing:2px;font-weight:bold;}
+.formNote{font-size:12px;color:#8d9a93;}
+
 .btnMain,.btnGhost{
-  border:0;border-radius:3px;cursor:pointer;font-size:13px;
+  border:0;border-radius:6px;cursor:pointer;font-size:13px;
   font-family:"Microsoft YaHei","微软雅黑",Arial,sans-serif;
   padding:9px 22px;transition:background .15s ease,color .15s ease;
 }
-.btnMain{background:#4fb62a;color:#fff;}
-.btnMain:hover{background:#43991f;}
-.btnMain:active{background:#3a8519;}
-.btnGhost{background:#f3f7f1;color:#5f7a58;border:1px solid #d8e4d2;padding:7px 14px;}
-.btnGhost:hover{background:#e9f3e4;color:#3f8f22;}
-.btnMini{border:0;background:none;color:#a8b3a3;font-size:12px;cursor:pointer;padding:2px 4px;font-family:inherit;}
+.btnMain{background:#169a6c;color:#fff;}
+.btnMain:hover{background:#058357;}
+.btnMain:active{background:#04724c;}
+.btnGhost{background:#f2faf6;color:#55655c;border:1px solid #c6e9da;padding:7px 14px;}
+.btnGhost:hover{background:#e8f7f0;color:#04724c;}
+.btnMini{border:0;background:none;color:#8d9a93;font-size:12px;cursor:pointer;padding:2px 4px;font-family:inherit;}
 .btnMini:hover{color:#d9534f;}
 
+/* ===== 工具栏 ===== */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 18px;padding:12px 0;border-top:1px solid #e2f1eb;}
+.toolbar .fSearch{flex:1 1 220px;min-width:0;}
+.toolbar input[type=search]{
+  width:100%;box-sizing:border-box;border:1px solid #c6e9da;border-radius:6px;
+  padding:7px 10px;font-size:13px;color:#1f2329;background:#f9fdfb;outline:none;
+  font-family:"Microsoft YaHei","微软雅黑",Arial,sans-serif;
+}
+.toolbar input[type=search]:focus{border-color:#169a6c;background:#fff;}
+.toolbar select{
+  border:1px solid #c6e9da;border-radius:6px;padding:6px 8px;font-size:13px;
+  color:#55655c;background:#f9fdfb;outline:none;height:33px;
+  font-family:"Microsoft YaHei","微软雅黑",Arial,sans-serif;
+}
+
 /* ===== 列表 ===== */
-.listHead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid #eaf3e5;margin:0 18px;padding:12px 0 8px;}
-.listHead .count{font-size:13px;color:#5f7a58;}
-.listHead .count b{color:#4fb62a;font-weight:bold;}
-.listHead .tools{display:flex;gap:8px;}
+.listHead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid #e2f1eb;margin:0 18px;padding:10px 0 8px;}
+.listHead .count{font-size:13px;color:#55655c;}
+.listHead .count b{color:#169a6c;font-weight:bold;}
+.listHead .tools{display:flex;flex-wrap:wrap;gap:8px;}
 .msgList{margin:0 18px;max-height:620px;overflow-y:auto;padding-right:2px;}
 .msgList::-webkit-scrollbar{width:6px;}
-.msgList::-webkit-scrollbar-thumb{background:#d5e6cd;border-radius:3px;}
-.msg{display:flex;gap:10px;padding:12px 0;border-bottom:1px dashed #e6efe1;}
+.msgList::-webkit-scrollbar-thumb{background:#cfe9df;border-radius:6px;}
+.msg{display:flex;gap:10px;padding:12px 0;border-bottom:1px dashed #e2f1eb;}
 .msg:last-child{border-bottom:0;}
 .msg .avatar{
   flex:0 0 34px;width:34px;height:34px;border-radius:50%;
-  background:linear-gradient(135deg,#6ec94b,#3f9a25);color:#fff;
+  background:linear-gradient(135deg,#169a6c,#04724c);color:#fff;
   display:flex;align-items:center;justify-content:center;
   font-size:14px;font-weight:bold;user-select:none;
 }
+.msg .avatar.k0{background:linear-gradient(135deg,#169a6c,#04724c);}
+.msg .avatar.k1{background:linear-gradient(135deg,#e28b88,#c0504d);}
+.msg .avatar.k2{background:linear-gradient(135deg,#7db4e3,#2a6fa8);}
+.msg .avatar.k3{background:linear-gradient(135deg,#dcc978,#a8922a);}
 .msg .body{flex:1 1 auto;min-width:0;}
 .msg .meta{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
-.msg .meta .name{font-size:13px;color:#36691f;font-weight:bold;}
-.msg .meta .time{font-size:12px;color:#a8b3a3;}
+.msg .meta .name{font-size:13px;color:#04724c;font-weight:bold;}
+.msg .meta .time{font-size:12px;color:#8d9a93;}
 .msg .meta .del{margin-left:auto;}
-.msg .text{font-size:13px;color:#444;line-height:1.8;margin-top:5px;white-space:pre-wrap;word-break:break-word;}
-.msg .text code{background:#f2f6ef;padding:1px 4px;border-radius:2px;}
+
+.tag{display:inline-block;padding:0 5px;border:1px solid;border-radius:2px;font-size:11px;line-height:1.6;}
+.tag-k0{color:#04724c;border-color:#cbe6bd;background:#f2faf6;}
+.tag-k1{color:#c0504d;border-color:#f0cfcd;background:#fdf2f1;}
+.tag-k2{color:#2a6fa8;border-color:#c6dcf0;background:#f0f7fd;}
+.tag-k3{color:#8a7b2a;border-color:#e8e0bd;background:#fbf8ec;}
+
+.msg .pageRef{display:block;font-size:12px;color:#8d9a93;margin-top:4px;}
+.msg .pageRef code{background:#f1f8f5;padding:1px 5px;border-radius:3px;color:#04724c;}
+.msg .text{display:block;font-size:13px;color:#1f2329;line-height:1.8;margin-top:5px;white-space:pre-wrap;word-break:break-word;}
+.msg .text a{color:#2a6fa8;text-decoration:none;border-bottom:1px dotted #9cc3e0;}
 
 /* ===== 空状态 ===== */
 .empty{
-  border:1px dashed #cfe6c6;border-radius:4px;background:#fbfdfa;
+  border:1px dashed #c6e9da;border-radius:4px;background:#f9fdfb;
   margin:8px 18px 4px;padding:34px 16px;text-align:center;
 }
-.empty .ico{display:flex;justify-content:center;color:#cfe3c6;}
-.empty p{font-size:13px;color:#97a692;margin:10px 0 0;}
-.userGuide .more a.plain{padding-left:0;}
+.empty .ico{display:flex;justify-content:center;color:#b7e2d2;}
+.empty p{font-size:13px;color:#8d9a93;margin:10px 0 0;}
+
+/* ===== 分页 / 底部操作 ===== */
+.pager{margin:14px 18px 4px;text-align:center;font-size:12px;color:#55655c;}
+.pager a{display:inline-block;margin:0 6px;padding:3px 10px;border:1px solid #c6e9da;border-radius:6px;color:#04724c;text-decoration:none;background:#f2faf6;}
+.pager a:hover{background:#169a6c;color:#fff;border-color:#169a6c;}
+.pager span{margin:0 8px;}
+.boardFoot{margin:8px 18px 0;padding-top:10px;border-top:1px solid #e2f1eb;text-align:right;}
+.boardFoot .btnMini.danger{color:#c0504d;font-size:12px;}
+.boardFoot .btnMini.danger:hover{color:#d9534f;text-decoration:underline;}
 
 /* ===== 提示条 ===== */
 .toast{
   position:fixed;left:50%;top:26px;transform:translate(-50%,-16px);
-  background:rgba(52,72,45,.94);color:#fff;font-size:13px;
+  background:rgba(20,38,29,.94);color:#fff;font-size:13px;
   padding:9px 18px;border-radius:4px;opacity:0;pointer-events:none;
   transition:opacity .22s ease,transform .22s ease;z-index:99;
 }
@@ -113,26 +159,30 @@
 /* ===== 响应式 ===== */
 @media screen and (max-width:760px){
   .msgForm{padding:14px 12px 0;}
-  .listHead,.msgList,.empty{margin-left:12px;margin-right:12px;}
+  .toolbar,.listHead,.msgList,.empty,.pager,.boardFoot{margin-left:12px;margin-right:12px;}
   .formRow .field{flex:1 1 100%;}
+  .formRow .field.narrow{flex:1 1 100%;}
+  .formRow .field.mid{flex:1 1 100%;}
   .formBar{gap:8px;}
   .formBar .btnMain{width:100%;}
+  .formNote{display:block;text-align:center;width:100%;}
   .board{border-width:1px;}
   .msg .avatar{flex:0 0 30px;width:30px;height:30px;font-size:13px;}
+  .listHead .tools{width:100%;}
+  .listHead .tools .btnGhost{flex:1 1 auto;}
 }
-.pager{margin:16px 0 6px;text-align:center;font-size:12px;color:#666;}
-.pager a{display:inline-block;margin:0 6px;padding:3px 10px;border:1px solid #aad69e;border-radius:3px;color:#390;text-decoration:none;background:#f2faee;}
-.pager a:hover{background:#4fb62a;color:#fff;border-color:#4fb62a;}
-.pager span{margin:0 8px;}
 </style>
 <link rel="icon" href="../favicon.ico" sizes="any" />
-<link rel="icon" type="image/png" sizes="32x32" href="../static/images/logo/favicon-32.png?v=20261217" />
-<link rel="apple-touch-icon" sizes="180x180" href="../static/images/logo/favicon-180.png?v=20261217" /></head>
+<link rel="icon" type="image/png" sizes="32x32" href="../static/images/logo/favicon-32.png?v=20261219c" />
+<link rel="apple-touch-icon" sizes="180x180" href="../static/images/logo/favicon-180.png?v=20261219c" />
+<link href="../static/css/ty-fonts.css?v=20261219b" type="text/css" rel="stylesheet" />
+<link href="../static/css/ty-theme.css?v=20261219b" type="text/css" rel="stylesheet" />
+</head>
 
 <body>
 <div class="header">
  <div class="top">
-  <ul class="topLink"><li><a href="/"><strong>首页</strong></a></li><li><a href="http://www.zcze.com/">真诚泽恩</a></li><li><a href="http://www.net.wang/">上网导航</a></li><li><a href="http://www.469.org/">速录集</a></li><li><a href="http://www.zc.biz/">轻导航</a></li><li><a href="http://www.xuw.net/">旭网</a></li><li><a href="http://49.net.cn/">天衍网</a></li>
+  <ul class="topLink"><li><a href="/"><strong>首页</strong></a></li><li><a href="http://www.zcze.com/">真诚泽恩</a></li><li><a href="http://www.net.wang/">上网导航</a></li><li><a href="http://www.469.org/">速录集</a></li><li><a href="http://www.zc.biz/">轻导航</a></li><li><a href="http://www.xuw.net/">旭网</a></li><li><a href="https://www.41.cx/">元吉网</a></li>
   </ul>
   <ul class="topOther"><li class="setHome"><a href="../" target="_self"><i></i>返回首页</a></li>
   </ul>
@@ -140,7 +190,7 @@
 <!--/.top-->
 
  <div class="head">
-  <h1 class="logo"><a href="../" target="_self"><img src="../static/images/logo/default.png?v=20261217" alt="天衍网站导航" /></a>
+  <h1 class="logo"><a href="../" target="_self"><img src="../static/images/logo/default.png?v=20261217" alt="元吉网" /></a>
   </h1>
   <div class="search">
    <div class="searchMain">
@@ -161,8 +211,8 @@
 
 <div class="row">
  <div class="userGuide">
-  <p class="uNav">您当前的位置：<a href="../" class="green" target="_self">导航首页</a> &raquo; <span>留言板</span> </p>
-  <span class="more"><a href="../" class="plain" target="_self">返回首页</a></span>
+  <p class="uNav">您当前的位置：<a href="../" class="green" target="_self">导航首页</a> &raquo; <span>意见反馈</span> </p>
+  <span class="more"><a href="/liuyan/" class="plain" target="_self">留言板</a></span>
  </div>
 </div>
 <!--/.row-->
@@ -172,31 +222,48 @@
   <div class="board">
 
    <div class="boardHead">
-    <h2>留言板</h2>
+    <h2>意见反馈<span>本地版 · 纯静态，无需服务器</span></h2>
     <p class="boardTip">
-     <span>说说想加的网站、失效的链接，或者这个导航用着别扭的地方，都会看。</span><br />
-     <span id="tipMode">留言提交后以一行一条的纯文本存进本站的文本数据库，站长能看到。<b>邮箱只有站长看得到，不会公开显示</b>；请勿在此留密码等隐私信息。</span>
+     <span>想加的网站、失效的链接、分类放错的地方，或者用着别扭的细节，都可以记在这里。</span><br />
+     <span id="tipMode">这一版不连后端：反馈<b>只存在你当前浏览器的本地存储里</b>，不会上传，别人也看不到。换浏览器、换设备或清理缓存后会丢失，重要内容请用「导出 JSON / TXT」备份；想随手留句话可以走 <a href="/liuyan/">留言板</a>。</span>
     </p>
    </div>
 
+   <div class="storeWarn" id="storeWarn">当前浏览器不允许本地存储（可能是无痕模式或隐私设置），反馈只在本次打开期间有效，关掉页面就没了。建议记完立即「导出 JSON」保存。</div>
+
    <!-- ===== 表单 ===== -->
-   <form class="msgForm" id="msgForm" autocomplete="off" action="api.php" method="post">
-    <input type="text" name="hp" id="fHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0;" />
+   <form class="msgForm" id="msgForm" autocomplete="off" novalidate>
     <div class="formRow">
      <div class="field">
       <label for="fName"><span>昵称</span><em>*</em></label>
       <input type="text" id="fName" maxlength="20" placeholder="怎么称呼你" />
      </div>
      <div class="field">
-      <label for="fMail"><span>邮箱</span><span style="color:#a8b3a3">（选填，不公开显示）</span></label>
+      <label for="fMail"><span>邮箱</span><span class="opt">（选填，仅本机可见）</span></label>
       <input type="email" id="fMail" maxlength="60" placeholder="name@example.com" />
+     </div>
+     <div class="field narrow">
+      <label for="fKind">反馈类型</label>
+      <select id="fKind">
+       <option value="建议">建议</option>
+       <option value="报错">报错</option>
+       <option value="推荐">推荐</option>
+       <option value="失效链接">失效链接</option>
+      </select>
+     </div>
+    </div>
+
+    <div class="formRow">
+     <div class="field mid">
+      <label for="fPage"><span>相关页面</span><span class="opt">（选填）</span></label>
+      <input type="text" id="fPage" maxlength="80" placeholder="如 /difang/beijing/ 或 首页 → 生活服务" />
      </div>
     </div>
 
     <div class="formRow">
      <div class="field full">
-      <label for="fText"><span>留言内容</span><em>*</em></label>
-      <textarea id="fText" maxlength="500" placeholder="例如：想加个「站长工具」分类；「某某网」打不开了……"></textarea>
+      <label for="fText"><span>反馈内容</span><em>*</em></label>
+      <textarea id="fText" maxlength="500" placeholder="例如：想加个「站长工具」分类；「某某网」打不开了；「某某站」应该放到娱乐休闲……（Ctrl + Enter 快速提交）"></textarea>
       <div class="hintRow">
        <span class="tipText">支持换行，最多 500 字</span>
        <span class="counter" id="fCount">0 / 500</span>
@@ -205,22 +272,34 @@
     </div>
 
     <div class="formBar">
-     <div class="verify">
-      <span class="code" id="vCode">3 + 5 =</span>
-      <label for="fCode" style="margin:0;font-size:13px;color:#5f7a58;">答案</label>
-      <input type="text" id="fCode" inputmode="numeric" maxlength="3" placeholder="?" />
-      <button type="button" class="btnMini" id="vRefresh" title="换一题">换一题</button>
-     </div>
-     <button type="submit" class="btnMain" id="btnSend">提交留言</button>
+     <button type="submit" class="btnMain" id="btnSend">提交反馈</button>
+     <span class="formNote">只写入本机存储，不提交到任何服务器</span>
     </div>
    </form>
 
+   <!-- ===== 检索 ===== -->
+   <div class="toolbar">
+    <div class="fSearch"><input type="search" id="fSearch" placeholder="搜索昵称、页面或内容" /></div>
+    <select id="fFilter" aria-label="按类型筛选">
+     <option value="">全部类型</option>
+     <option value="建议">建议</option>
+     <option value="报错">报错</option>
+     <option value="推荐">推荐</option>
+     <option value="失效链接">失效链接</option>
+    </select>
+    <select id="fSort" aria-label="排序方式">
+     <option value="new">最新在前</option>
+     <option value="old">最早在前</option>
+    </select>
+   </div>
+
    <!-- ===== 列表 ===== -->
    <div class="listHead">
-    <span class="count">共 <b id="msgCount">0</b> 条留言</span>
+    <span class="count">共 <b id="msgCount">0</b> 条 · 本机占用 <b id="msgSize">0.0</b> KB</span>
     <span class="tools">
-     <button type="button" class="btnGhost" id="btnExport">导出文本</button>
-     <button type="button" class="btnGhost" id="btnClear">刷新列表</button>
+     <button type="button" class="btnGhost" id="btnImport">导入</button>
+     <button type="button" class="btnGhost" id="btnExportJson">导出 JSON</button>
+     <button type="button" class="btnGhost" id="btnExportTxt">导出 TXT</button>
     </span>
    </div>
 
@@ -233,9 +312,16 @@
       <path d="M9 11h.01M12 11h.01M15 11h.01"/>
      </svg>
     </div>
-    <p>还没有留言，写下第一条吧</p>
+    <p id="emptyText">还没有反馈，写下第一条吧</p>
    </div>
 
+   <div id="msgPager" class="pager"></div>
+
+   <div class="boardFoot">
+    <button type="button" class="btnMini danger" id="btnClearAll">清空本机全部反馈</button>
+   </div>
+
+   <input type="file" id="fImport" accept=".json,application/json" style="display:none" />
   </div>
  </div>
 </div>
@@ -307,240 +393,461 @@
 </script>
 
 <script type="text/javascript">
+/* =========================================================
+   意见反馈板：数据全部放在 localStorage，不依赖任何后端
+   存储结构：{ v:1, items:[{id,name,mail,kind,page,text,time}] }
+   ========================================================= */
 (function(){
-    /* 后端：同目录 api.php（PHP 5.6 + 文件存储，无数据库） */
-    var API = 'api.php';
-    var page = 1, total = 0, pages = 1, cap = null, toastTimer = null;
+    'use strict';
+
+    var KEY      = 'tynav_feedback_v1';
+    var PER_PAGE = 10;
+    var KINDS    = ['建议', '报错', '推荐', '失效链接'];
+    var CLS      = { '建议': 'k0', '报错': 'k1', '推荐': 'k2', '失效链接': 'k3' };
 
     var $ = function(id){ return document.getElementById(id); };
-    var listEl = $('msgList'), emptyEl = $('emptyBox'), countEl = $('msgCount');
-    var nameEl = $('fName'), mailEl = $('fMail'), textEl = $('fText'), codeEl = $('fCode');
-    var countLab = $('fCount'), vCodeEl = $('vCode');
+    var listEl   = $('msgList'),  emptyEl = $('emptyBox'), pagerEl = $('msgPager');
+    var countEl  = $('msgCount'), sizeEl  = $('msgSize'),  toastEl = $('toast');
+    var nameEl   = $('fName'),    mailEl  = $('fMail'),    textEl  = $('fText');
+    var kindEl   = $('fKind'),    pageEl  = $('fPage'),    countLab = $('fCount');
+    var searchEl = $('fSearch'),  filterEl = $('fFilter'), sortEl = $('fSort');
+    var formEl   = $('msgForm'),  warnEl   = $('storeWarn');
+    var emptyTxt = $('emptyText');
 
-    /* ---------- 工具 ---------- */
+    var items    = [];        /* 内存里的反馈，唯一数据源 */
+    var storeOK  = true;      /* 本地存储是否可写 */
+    var page     = 1;
+    var toastTimer = null;
+
+    /* ---------------- 通用工具 ---------------- */
+    function str(v){
+        if(v === null || v === undefined) return '';
+        return String(v).replace(/^\s+|\s+$/g, '');
+    }
+    function num(v){
+        var n = parseInt(v, 10);
+        return isNaN(n) ? 0 : n;
+    }
+    function uid(){
+        return 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    }
     function esc(s){
         return String(s).replace(/[&<>"']/g, function(c){
-            return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+    function linkify(s){
+        return s.replace(/(https?:\/\/[^\s<]+)/g, function(u){
+            return '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + u + '</a>';
         });
     }
     function pad(n){ return n < 10 ? '0' + n : '' + n; }
     function fmtTime(ts){
-        var ms = ts * 1000, d = new Date(ms), diff = Date.now() - ms, s;
+        var d = new Date(ts), diff = Date.now() - ts;
         if(diff < 0) diff = 0;
         if(diff < 60000) return '刚刚';
         if(diff < 3600000) return Math.floor(diff / 60000) + ' 分钟前';
         if(diff < 86400000) return Math.floor(diff / 3600000) + ' 小时前';
         if(diff < 604800000) return Math.floor(diff / 86400000) + ' 天前';
-        s = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-        return s + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+               ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    }
+    function fullTime(ts){
+        var d = new Date(ts);
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+               ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
     }
     function toast(msg, isErr){
-        var t = $('toast');
-        if(!t) return;
-        t.textContent = msg;
-        t.className = 'toast show' + (isErr ? ' err' : '');
+        if(!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.className = 'toast show' + (isErr ? ' err' : '');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function(){ t.className = 'toast'; }, 2600);
+        toastTimer = setTimeout(function(){ toastEl.className = 'toast'; }, 2600);
     }
-    function req(url, data, cb){
-        var xhr = new XMLHttpRequest();
-        var key, body = null, parts = [];
-        if(data){
-            for(key in data){
-                if(data.hasOwnProperty(key)){
-                    parts.push(encodeURIComponent(key) + '=' + encodeURIComponent(data[key]));
-                }
-            }
-            body = parts.join('&');
+
+    /* ---------------- 数据读写 ---------------- */
+    function normalize(o){
+        if(!o || typeof o !== 'object') return null;
+        var text = str(o.text || o.c || o.content);
+        if(!text) return null;
+        var kind = str(o.kind || o.k || o.type), okKind = false;
+        for(var i = 0; i < KINDS.length; i++){
+            if(KINDS[i] === kind){ okKind = true; break; }
         }
-        xhr.open(body === null ? 'GET' : 'POST', url, true);
-        if(body !== null){
-            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
-        }
-        xhr.onreadystatechange = function(){
-            if(xhr.readyState !== 4) return;
-            var res = null;
-            try{ res = JSON.parse(xhr.responseText); }catch(e){ res = null; }
-            if(!res){
-                cb({ ok:false, msg:'接口无响应，确认主机已开 PHP（feedback/api.php）' });
-                return;
-            }
-            cb(res);
+        if(!okKind) kind = '建议';
+        var time = num(o.time || o.t || o.ts) || Date.now();
+        if(time < 100000000000) time = time * 1000;   /* 兼容秒级时间戳 */
+        return {
+            id:   str(o.id) || uid(),
+            name: (str(o.name || o.n) || '匿名').slice(0, 20),
+            mail: str(o.mail || o.m).slice(0, 60),
+            kind: kind,
+            page: str(o.page || o.p || o.url).slice(0, 80),
+            text: text.slice(0, 500),
+            time: time
         };
-        xhr.send(body);
     }
-
-    /* ---------- 验证码 ---------- */
-    function newCode(){
-        if(vCodeEl) vCodeEl.textContent = '…';
-        if(codeEl) codeEl.value = '';
-        req(API + '?action=cap&_=' + new Date().getTime(), null, function(res){
-            if(res && res.ok && res.q){
-                cap = res;
-                if(vCodeEl) vCodeEl.textContent = res.q;
-            }else{
-                cap = null;
-                if(vCodeEl) vCodeEl.textContent = '?';
-                toast((res && res.msg) || '验证码加载失败', true);
-            }
-        });
+    function payload(){
+        return JSON.stringify({ v: 1, items: items });
     }
-
-    /* ---------- 列表 ---------- */
-    function renderPager(){
-        var box = $('msgPager');
-        if(!box){
-            box = document.createElement('div');
-            box.id = 'msgPager';
-            box.className = 'pager';
-            if(listEl && listEl.parentNode){
-                listEl.parentNode.insertBefore(box, listEl.nextSibling);
-            }
+    function loadStore(){
+        var raw = null;
+        try{ raw = window.localStorage.getItem(KEY); }
+        catch(e){ storeOK = false; return; }
+        if(!raw) return;
+        var data = null;
+        try{ data = JSON.parse(raw); }catch(e){ data = null; }
+        if(!data) return;
+        var arr = Object.prototype.toString.call(data) === '[object Array]' ? data : (data.items || []);
+        for(var i = 0; i < arr.length; i++){
+            var m = normalize(arr[i]);
+            if(m) items.push(m);
         }
-        if(!box) return;
-        if(pages <= 1){ box.innerHTML = ''; return; }
+    }
+    function persist(){
+        var s = payload();
+        try{
+            window.localStorage.setItem(KEY, s);
+            storeOK = true;
+            if(warnEl) warnEl.className = 'storeWarn';
+        }catch(e){
+            storeOK = false;
+            if(warnEl) warnEl.className = 'storeWarn show';
+        }
+        updateStats(s);
+    }
+    function byteLen(s){
+        var n = 0;
+        for(var i = 0; i < s.length; i++){
+            var c = s.charCodeAt(i);
+            n += c < 0x80 ? 1 : (c < 0x800 ? 2 : 3);
+        }
+        return n;
+    }
+    function updateStats(s){
+        if(countEl) countEl.textContent = items.length;
+        if(sizeEl) sizeEl.textContent = (byteLen(s || payload()) / 1024).toFixed(1);
+    }
+
+    /* ---------------- 渲染 ---------------- */
+    function byNewest(a, b){ return b.time - a.time; }
+    function byOldest(a, b){ return a.time - b.time; }
+
+    function filtered(){
+        var kw = str(searchEl && searchEl.value).toLowerCase();
+        var kind = filterEl ? filterEl.value : '';
+        var out = [], i, m;
+        for(i = 0; i < items.length; i++){
+            m = items[i];
+            if(kind && m.kind !== kind) continue;
+            if(kw && (m.name + ' ' + m.page + ' ' + m.text).toLowerCase().indexOf(kw) < 0) continue;
+            out.push(m);
+        }
+        out.sort((sortEl && sortEl.value === 'old') ? byOldest : byNewest);
+        return out;
+    }
+
+    function renderPager(pages, total){
+        if(!pagerEl) return;
+        if(pages <= 1){
+            pagerEl.innerHTML = total ? '<span>共 ' + total + ' 条</span>' : '';
+            return;
+        }
         var html = '';
         if(page > 1) html += '<a href="javascript:;" data-p="' + (page - 1) + '">上一页</a>';
-        html += '<span>' + page + ' / ' + pages + '</span>';
+        html += '<span>' + page + ' / ' + pages + ' · 共 ' + total + ' 条</span>';
         if(page < pages) html += '<a href="javascript:;" data-p="' + (page + 1) + '">下一页</a>';
-        box.innerHTML = html;
+        pagerEl.innerHTML = html;
     }
 
-    function loadList(p, quiet){
-        page = p || 1;
-        req(API + '?action=list&p=' + page + '&_=' + new Date().getTime(), null, function(res){
-            if(!res || !res.ok){
-                if(!quiet) toast((res && res.msg) || '读取留言失败', true);
-                return;
+    function render(){
+        if(!listEl) return;
+        var all = filtered();
+        var pages = Math.max(1, Math.ceil(all.length / PER_PAGE));
+        if(page > pages) page = pages;
+        if(page < 1) page = 1;
+        var slice = all.slice((page - 1) * PER_PAGE, (page - 1) * PER_PAGE + PER_PAGE);
+
+        if(!slice.length){
+            listEl.innerHTML = '';
+            listEl.style.display = 'none';
+            if(emptyEl) emptyEl.style.display = 'block';
+            if(emptyTxt){
+                emptyTxt.innerHTML = items.length
+                    ? '没有符合筛选条件的反馈'
+                    : '还没有反馈，写下第一条吧';
             }
-            total = res.total || 0;
-            pages = res.pages || 1;
-            page = res.page || 1;
-            if(countEl) countEl.textContent = total;
-            var arr = res.items || [];
-            if(!arr.length){
-                if(listEl){ listEl.innerHTML = ''; listEl.style.display = 'none'; }
-                if(emptyEl) emptyEl.style.display = 'block';
-                renderPager();
-                return;
-            }
-            if(listEl) listEl.style.display = 'block';
+        }else{
             if(emptyEl) emptyEl.style.display = 'none';
-            var html = '', i, m, initial;
-            for(i = 0; i < arr.length; i++){
-                m = arr[i];
+            listEl.style.display = 'block';
+            var html = '', i, m, initial, cls, ref;
+            for(i = 0; i < slice.length; i++){
+                m = slice[i];
+                cls = CLS[m.kind] || 'k0';
                 initial = (m.name || '?').charAt(0).toUpperCase();
+                ref = m.page ? '<span class="pageRef">相关页面：<code>' + esc(m.page) + '</code></span>' : '';
                 html += '<div class="msg">' +
-                    '<span class="avatar">' + esc(initial) + '</span>' +
+                    '<span class="avatar ' + cls + '">' + esc(initial) + '</span>' +
                     '<span class="body">' +
                         '<span class="meta">' +
                             '<span class="name">' + esc(m.name) + '</span>' +
-                            '<span class="time" title="' + esc(m.timeText) + '">' + esc(fmtTime(m.time)) + '</span>' +
+                            '<span class="tag tag-' + cls + '">' + esc(m.kind) + '</span>' +
+                            '<span class="time" title="' + esc(fullTime(m.time)) + '">' + esc(fmtTime(m.time)) + '</span>' +
+                            '<button type="button" class="btnMini del" data-del="' + esc(m.id) + '" title="删除这条反馈">删除</button>' +
                         '</span>' +
-                        '<span class="text">' + esc(m.text) + '</span>' +
+                        ref +
+                        '<span class="text">' + linkify(esc(m.text)) + '</span>' +
                     '</span>' +
                 '</div>';
             }
-            if(listEl) listEl.innerHTML = html;
-            renderPager();
-        });
+            listEl.innerHTML = html;
+        }
+        renderPager(pages, all.length);
+        updateStats();
     }
 
-    /* ---------- 提交 ---------- */
-    if($('msgForm')){
-        $('msgForm').onsubmit = function(ev){
+    /* ---------------- 提交 ---------------- */
+    function submitForm(){
+        var name = str(nameEl && nameEl.value);
+        var mail = str(mailEl && mailEl.value);
+        var text = str(textEl && textEl.value);
+        var kind = kindEl ? kindEl.value : '建议';
+        var pageRef = str(pageEl && pageEl.value);
+
+        if(!name){ toast('昵称不能为空', true); nameEl.focus(); return; }
+        if(name.length > 20){ toast('昵称最多 20 字', true); nameEl.focus(); return; }
+        if(mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){ toast('邮箱格式不对', true); mailEl.focus(); return; }
+        if(text.length < 2){ toast('反馈内容太短', true); textEl.focus(); return; }
+        if(text.length > 500){ toast('反馈最多 500 字', true); textEl.focus(); return; }
+
+        items.push({
+            id: uid(), name: name, mail: mail, kind: kind,
+            page: pageRef.slice(0, 80), text: text, time: Date.now()
+        });
+        persist();
+
+        textEl.value = '';
+        if(mailEl) mailEl.value = '';
+        if(pageEl) pageEl.value = '';
+        if(countLab) countLab.textContent = '0 / 500';
+        if(searchEl) searchEl.value = '';
+        if(filterEl) filterEl.value = '';
+        if(sortEl) sortEl.value = 'new';
+        page = 1;
+        render();
+        toast(storeOK ? '反馈已记下（只在本机可见）' : '反馈已加入列表，但本机存储不可用，请立即导出');
+    }
+
+    if(formEl){
+        formEl.onsubmit = function(ev){
             if(ev && ev.preventDefault) ev.preventDefault();
-            var name = (nameEl.value || '').replace(/^\s+|\s+$/g, '');
-            var mail = (mailEl.value || '').replace(/^\s+|\s+$/g, '');
-            var text = (textEl.value || '').replace(/^\s+|\s+$/g, '');
-            var code = (codeEl.value || '').replace(/^\s+|\s+$/g, '');
-
-            if(!name){ toast('昵称不能为空', true); nameEl.focus(); return false; }
-            if(name.length > 20){ toast('昵称最多 20 字', true); nameEl.focus(); return false; }
-            if(mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){ toast('邮箱格式不对', true); mailEl.focus(); return false; }
-            if(text.length < 2){ toast('留言内容太短', true); textEl.focus(); return false; }
-            if(text.length > 500){ toast('留言最多 500 字', true); textEl.focus(); return false; }
-            if(!code){ toast('请填写验证码', true); codeEl.focus(); return false; }
-            if(!cap){ toast('验证码过期了，点「换一题」', true); newCode(); return false; }
-
-            var btn = $('btnSend');
-            var oldLabel = btn ? btn.innerHTML : '';
-            if(btn){ btn.disabled = true; btn.innerHTML = '发送中…'; }
-
-            req(API, {
-                action: 'post',
-                name: name,
-                mail: mail,
-                text: text,
-                code: code,
-                sig: cap.sig,
-                t: cap.t,
-                hp: ($('fHp') ? $('fHp').value : '')
-            }, function(res){
-                if(btn){ btn.disabled = false; btn.innerHTML = oldLabel; }
-                if(res && res.ok){
-                    toast('留言已收到，谢谢');
-                    textEl.value = '';
-                    mailEl.value = '';
-                    if(countLab) countLab.textContent = '0 / 500';
-                    loadList(1);
-                    newCode();
-                }else{
-                    toast((res && res.msg) || '提交失败', true);
-                    newCode();
-                }
-            });
+            submitForm();
             return false;
         };
     }
 
-    /* ---------- 导出（服务端生成 txt） ---------- */
-    if($('btnExport')){
-        $('btnExport').onclick = function(){
-            if(total <= 0){ toast('还没有留言可导出', true); return; }
-            var ifr = document.createElement('iframe');
-            ifr.style.display = 'none';
-            ifr.src = API + '?action=export&_=' + new Date().getTime();
-            document.body.appendChild(ifr);
-            setTimeout(function(){
-                try{ document.body.removeChild(ifr); }catch(e){}
-            }, 15000);
-            toast('正在导出 ' + total + ' 条');
-        };
-    }
-
-    /* ---------- 刷新 ---------- */
-    if($('btnClear')){
-        $('btnClear').onclick = function(){
-            loadList(page);
-            toast('已刷新');
-        };
-    }
-
-    /* ---------- 字数统计 / 分页点击 / 初始化 ---------- */
+    /* ---------------- 交互绑定 ---------------- */
     if(textEl && countLab){
         textEl.oninput = function(){
-            countLab.textContent = textEl.value.length + ' / 500';
+            var n = textEl.value.length;
+            countLab.textContent = n + ' / 500';
+            countLab.className = n > 500 ? 'counter warn' : 'counter';
+        };
+        textEl.onkeydown = function(e){
+            e = e || window.event;
+            if((e.ctrlKey || e.metaKey) && e.keyCode === 13){
+                if(e.preventDefault) e.preventDefault();
+                submitForm();
+            }
         };
     }
-    document.addEventListener("click", function(e){
-        var t = e.target || e.srcElement;
-        var pAttr = t && t.getAttribute ? t.getAttribute('data-p') : null;
-        if(pAttr){
-            loadList(parseInt(pAttr, 10));
-            if(window.scrollTo){
-                var top = listEl ? listEl.offsetTop : 0;
-                window.scrollTo(0, top > 120 ? top - 120 : 0);
-            }
-            return false;
-        }
-        return true;
-    }, false);
 
-    if($('vRefresh')) $('vRefresh').onclick = newCode;
-    loadList(1);
-    newCode();
-    setInterval(function(){ loadList(page, true); }, 120000);
+    if(listEl){
+        listEl.onclick = function(e){
+            var t = e.target || e.srcElement;
+            var id = t && t.getAttribute ? t.getAttribute('data-del') : null;
+            if(!id) return;
+            if(!window.confirm('确定删除这条反馈？删除后无法恢复。')) return;
+            for(var i = 0; i < items.length; i++){
+                if(items[i].id === id){ items.splice(i, 1); break; }
+            }
+            persist();
+            render();
+            toast('已删除');
+        };
+    }
+
+    if(pagerEl){
+        pagerEl.onclick = function(e){
+            var t = e.target || e.srcElement;
+            var p = t && t.getAttribute ? t.getAttribute('data-p') : null;
+            if(!p) return;
+            page = parseInt(p, 10) || 1;
+            render();
+            var top = listEl ? listEl.offsetTop : 0;
+            if(window.scrollTo) window.scrollTo(0, top > 140 ? top - 140 : 0);
+            return false;
+        };
+    }
+
+    function bindFilter(el){
+        if(!el) return;
+        el.oninput = function(){ page = 1; render(); };
+        el.onchange = function(){ page = 1; render(); };
+    }
+    bindFilter(searchEl);
+    bindFilter(filterEl);
+    bindFilter(sortEl);
+
+    /* ---------------- 导出 / 导入 ---------------- */
+    function stamp(){
+        var d = new Date();
+        return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes());
+    }
+    function download(name, content, mime){
+        try{
+            var blob = new Blob([content], { type: mime });
+            if(window.navigator && window.navigator.msSaveBlob){
+                window.navigator.msSaveBlob(blob, name);
+                return;
+            }
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = name;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(function(){
+                try{ document.body.removeChild(a); }catch(e){}
+                URL.revokeObjectURL(url);
+            }, 0);
+        }catch(e){
+            toast('导出失败，浏览器不支持下载', true);
+        }
+    }
+
+    if($('btnExportJson')){
+        $('btnExportJson').onclick = function(){
+            if(!items.length){ toast('还没有反馈可导出', true); return; }
+            var data = {
+                site: '元吉网',
+                type: 'feedback',
+                version: 1,
+                exported: fullTime(Date.now()),
+                total: items.length,
+                items: items
+            };
+            download('意见反馈-' + stamp() + '.json', JSON.stringify(data, null, 2), 'application/json;charset=utf-8');
+            toast('已导出 ' + items.length + ' 条 JSON');
+        };
+    }
+
+    if($('btnExportTxt')){
+        $('btnExportTxt').onclick = function(){
+            if(!items.length){ toast('还没有反馈可导出', true); return; }
+            var arr = filtered();
+            var lines = [];
+            lines.push('元吉网 · 意见反馈导出');
+            lines.push('导出时间：' + fullTime(Date.now()));
+            lines.push('条数：' + arr.length + (arr.length !== items.length ? '（已按当前筛选条件过滤，本机共 ' + items.length + ' 条）' : ''));
+            lines.push('========================================');
+            lines.push('');
+            for(var i = 0; i < arr.length; i++){
+                var m = arr[i];
+                lines.push('[' + (i + 1) + '] ' + fullTime(m.time) + '　' + m.name + '（' + m.kind + '）');
+                if(m.mail) lines.push('    邮箱：' + m.mail);
+                if(m.page) lines.push('    相关页面：' + m.page);
+                lines.push('    ' + m.text.replace(/\r?\n/g, '\n    '));
+                lines.push('');
+            }
+            download('意见反馈-' + stamp() + '.txt', '\ufeff' + lines.join('\r\n'), 'text/plain;charset=utf-8');
+            toast('已导出 ' + arr.length + ' 条 TXT');
+        };
+    }
+
+    if($('btnImport')){
+        $('btnImport').onclick = function(){ $('fImport').click(); };
+    }
+    if($('fImport')){
+        $('fImport').onchange = function(){
+            var file = this.files && this.files[0];
+            if(!file) return;
+            var reader = new FileReader();
+            reader.onload = function(){
+                var data = null;
+                try{ data = JSON.parse(String(reader.result)); }catch(e){ data = null; }
+                if(!data){ toast('这不是有效的 JSON 文件', true); return; }
+                var arr = Object.prototype.toString.call(data) === '[object Array]' ? data : (data.items || []);
+                if(!arr || !arr.length){ toast('文件里没有可导入的反馈', true); return; }
+
+                var added = 0, i, j, m, dup;
+                for(i = 0; i < arr.length; i++){
+                    m = normalize(arr[i]);
+                    if(!m) continue;
+                    dup = false;
+                    for(j = 0; j < items.length; j++){
+                        if(items[j].id === m.id){ dup = true; break; }
+                    }
+                    if(dup) continue;
+                    items.push(m);
+                    added++;
+                }
+                if(!added){ toast('没有新增（这些反馈都已经在列表里）', true); return; }
+                persist();
+                page = 1;
+                render();
+                toast('已导入 ' + added + ' 条');
+            };
+            reader.onerror = function(){ toast('读取文件失败', true); };
+            reader.readAsText(file, 'utf-8');
+            this.value = '';
+        };
+    }
+
+    if($('btnClearAll')){
+        $('btnClearAll').onclick = function(){
+            if(!items.length){ toast('本来就是空的', true); return; }
+            if(!window.confirm('要清空本机全部 ' + items.length + ' 条反馈吗？此操作不可恢复，建议先导出备份。')) return;
+            if(!window.confirm('再确认一次：清空后无法找回，继续？')) return;
+            items = [];
+            page = 1;
+            persist();
+            render();
+            toast('已清空');
+        };
+    }
+
+    /* ---------------- 跨标签页同步 ---------------- */
+    if(window.addEventListener){
+        window.addEventListener('storage', function(e){
+            if(!e || e.key !== KEY) return;
+            items = [];
+            loadStore();
+            render();
+            toast('其他标签页有更新，列表已同步');
+        }, false);
+    }
+
+    /* ---------------- 返回顶部 ---------------- */
+    if($('JgoTop')){
+        $('JgoTop').onclick = function(){
+            if(window.scrollTo) window.scrollTo(0, 0);
+            return false;
+        };
+    }
+
+    /* ---------------- 初始化 ---------------- */
+    (function(){
+        try{
+            window.localStorage.setItem('__fb_probe', '1');
+            window.localStorage.removeItem('__fb_probe');
+        }catch(e){
+            storeOK = false;
+            if(warnEl) warnEl.className = 'storeWarn show';
+        }
+    })();
+    loadStore();
+    render();
 })();
 </script>
 

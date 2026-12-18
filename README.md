@@ -1,8 +1,8 @@
-# 天衍网站导航
+# 元吉网
 
 一个自用的小清新网址导航站：纯静态 HTML，无框架、无构建步骤、无外站脚本，双击就能在本地打开，也能直接丢到任意静态主机或 GitHub Pages 上跑。
 
-**线上地址：<https://www.xuw.net>**
+**线上地址：<https://www.41.cx>**
 
 **当前版本：v3.112**（2026-12-17 合并打包）
 
@@ -20,16 +20,16 @@
 | 应用开发 | `yykf/` | 10 个分类（开源、工具、软件下载、AI、设计、IT、IDC…）+ 聚合页 |
 | 娱乐休闲 | `xxyl/` | 31 页，两三层嵌套（影视、游戏、小说、社区、图库…） |
 | 地方网站 | `difang/` | 35 个省级地方页 + 聚合页 |
-| 留言板 | `feedback/` | 前端页面 + `api.php`（PHP 5.6，文本数据库，不用 MySQL） |
-| 留言板（本地版） | `liuyan/` | 纯静态单文件留言板：数据存浏览器 localStorage，支持搜索、筛选、导出导入，无需 PHP |
-| 静态资源 | `static/` | 3 个样式表、4 个脚本、图标与图片（含 favicon-32 / favicon-180） |
+| 意见反馈 | `feedback/` | 纯前端 localStorage 反馈板：四类（建议/报错/推荐/失效链接）+ 相关页面字段、搜索筛选排序、导出 JSON/TXT、导入去重，无后端 |
+| 留言板 | `liuyan/` | 纯静态单文件留言板：数据存浏览器 localStorage，支持搜索、筛选、导出导入，无需 PHP |
+| 静态资源 | `static/` | 5 个样式表（含 ty-fonts / ty-theme 主题层）、4 个脚本、图标与图片（含 favicon-32 / favicon-180） |
 
 ## 技术要点
 
 - **目录化地址**：每个分类是 `拼音/index.html`，站内跳转一律走根绝对路径（如 `/shfw/mall/`），页面在两三层目录下也不会 404。
 - **静态资源按深度引用**：根目录 `static/`、一层 `../static/`、两层 `../../static/`；`class_common.js` 会按自身加载地址自动推算静态根，搜索框图标在任意深度都能显示。
-- **SEO 基线**：每页 head 固定 16 条 `meta`（description / keywords / og / twitter），`canonical` 与 `og:url` 逐页相等且与真实路径一致，全部写成 `https://49.net.cn/...` 的目录型地址。
-- **站点地图**：`sitemap.xml` 138 条（139 个页面里，留言板数据目录下的 403 占位页不收录），`robots.txt` 放行全站、屏蔽 `feedback/data/` 与 `feedback/api.php`。
+- **SEO 基线**：每页 head 固定 16 条 `meta`（description / keywords / og / twitter），`canonical` 与 `og:url` 逐页相等且与真实路径一致，全部写成 `https://www.41.cx/...` 的目录型地址。
+- **站点地图**：`sitemap.xml` 逐页收录（185 条 loc，对应 140 个页面与其目录地址），`robots.txt` 放行全站并指向 `https://www.41.cx/sitemap.xml`。
 - **编码与结构**：UTF-8 无 BOM、CRLF 换行；标签开闭配平；分类页网格每行 5 条，行末条目用 `class="last"` 去掉右边框。
 - **站点图标**：根目录 `favicon.ico`（兼容旧浏览器自动请求），`static/images/logo/favicon-32.png`（标签页，只取 logo 上方山形、去文字）、`favicon-180.png`（iOS 主屏，完整 logo 白底）；页面 head 里三条 `link` 按目录深度写相对路径。
 - **搜索页签图标**：内页统一用 `<img class="sIco">` 引用 `static/images/<引擎>/ico.png`（显示 12×12），`class_common.css` 给 `.searchType label` 加了 `display:inline-block`，窄屏下图标与文字整体换行、不会中间断裂。
@@ -39,11 +39,11 @@
 
 **方式一：GitHub Pages（当前使用）**
 
-仓库根目录就是站点根目录，`main` 分支直接发布，`CNAME` 绑定自定义域名 `49.net.cn`。推送到 `main` 后 GitHub 自动重新构建。
+仓库根目录就是站点根目录，`main` 分支直接发布，`CNAME` 绑定自定义域名 `www.41.cx`。推送到 `main` 后 GitHub 自动重新构建。
 
 **方式二：普通静态主机**
 
-把仓库内容（不含 `.git`、`README.md`）上传到网站根目录，保持 `difang/ shfw/ gdfl/ yykf/ xxyl/ feedback/ static/` 的层级不变，默认文档设为 `index.html`。`feedback/` 需要 PHP 5.6+ 和 `feedback/data/` 写权限，其余为纯静态。
+把仓库内容（不含 `.git`、`README.md`）上传到网站根目录，保持 `difang/ shfw/ gdfl/ yykf/ xxyl/ feedback/ liuyan/ static/` 的层级不变，默认文档设为 `index.html`。全站为纯静态（无 PHP、无数据库），静态主机、对象存储、Pages 均可直接托管。
 
 ## 更新流程
 

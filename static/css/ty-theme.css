@@ -1,0 +1,284 @@
+@charset "utf-8";
+/* =====================================================================
+   元吉网 · 2ck 主题皮肤（仿 www.2ck.cn / antidote 模板）
+   日期：2026-12-19
+   原则：只换颜色、圆角、阴影、悬停反馈；不改任何宽高、内外边距、
+        边框粗细与元素位置，所以页面结构与栅格完全不变。
+   加载顺序：必须排在 home.css / class_common.css / responsive.css /
+            ty-fonts.css 之后。
+   调色板（取自 2ck.cn 的 templates/antidote/css/style.css）：
+        #169a6c 主绿（卡头、按钮、当前页签）
+        #058357 深绿（卡片描边、小标题）
+        #04724c 墨绿（浅底上的标题字、分隔线）
+        #f0faf5 薄荷淡化底（卡片内容区，长表格更耐看）
+        #d8f3e9 薄荷原色（分类条 / 次级底）
+        #9edfc8 浅薄荷（悬停、强调、虚线）
+        #ff7f00 橙（搜索按钮、顶栏悬停）
+        #222    墨黑（顶栏、正文重色）
+   想整体换主色：只改下面 :root 的 6 个变量即可。
+   ===================================================================== */
+
+:root{
+    --c-brand:   #169a6c;
+    --c-brand-d: #058357;
+    --c-brand-t: #04724c;
+    --c-mint:    #f0faf5;   /* 卡片内容区（薄荷淡化版，长表格更耐看） */
+    --c-mint-2:  #9edfc8;
+    --c-mint-b:  #d8f3e9;   /* 分类条/次级底 */
+    --c-orange:  #ff7f00;
+    --c-ink:     #222222;
+    --c-line:    #c6e9da;   /* 卡内网格线 */
+    --c-page:    #f7f9f8;   /* 页面底色 */
+}
+
+/* ---------- 1. 页面底色：去掉原来的顶部绿条 ---------- */
+/* 底色画到 html 上，再用「顶部 25px 墨黑条」给顶栏做满幅底色：
+   .top 本身只有 #wrap 的宽度，直接给它上色会变成一条悬空的黑色圆角条。 */
+html{
+    background-color:var(--c-page);
+    background-image:linear-gradient(var(--c-ink),var(--c-ink));
+    background-repeat:no-repeat;
+    background-position:0 0;
+    background-size:100% 25px;
+}
+body{
+    background-color:transparent;
+    background-image:none;
+}
+
+/* ---------- 2. 顶栏：墨黑条（2ck 的 .header 同色） ---------- */
+.top{
+    background-color:transparent;
+    border-radius:0;
+}
+.topLink a,
+.topLink li:first-child a{
+    color:var(--c-mint-2);
+}
+.topLink a:hover,
+.topLink li:first-child a:hover{
+    background:var(--c-orange);
+    color:#fff;
+    text-decoration:none;
+}
+.topOther .setHome a{
+    color:#cfe0d8;
+}
+.topOther .setHome a:hover{
+    background:var(--c-orange);
+    color:#fff;
+    text-decoration:none;
+}
+/* 顶栏小图标是深绿雪碧图，在深底上反白更清楚 */
+.topOther .setHome a i{
+    filter:brightness(0) invert(1);
+    opacity:.8;
+}
+
+/* ---------- 3. 搜索区：白卡 + 绿描边输入框 + 橙色主按钮 ---------- */
+.search{
+    background-color:#fff;
+    border-color:#dfe7e3;
+    border-radius:8px;
+    box-shadow:0 2px 8px rgba(5,131,87,.07);
+}
+.searchMain .key{
+    background-image:none;
+    background-color:#fff;
+    box-shadow:inset 0 0 0 1px #bcdccd;
+    border-radius:6px 0 0 6px;
+}
+.searchMain .key:focus-within{
+    box-shadow:inset 0 0 0 1px var(--c-brand);
+}
+.searchMain .btn{
+    background:var(--c-orange);
+    border-radius:0 6px 6px 0;
+}
+.searchMain .btn:hover{
+    background:#e97100;
+}
+.btn{
+    background:var(--c-brand);
+    border-radius:4px;
+}
+.btn:hover{
+    background:var(--c-brand-d);
+}
+.searchTab li{
+    color:#333;
+}
+.searchTab .current{
+    background:var(--c-brand);
+    border-radius:4px;
+}
+.searchTab .moreLink,
+.searchType .moreSear .moreLink{
+    border-color:#dfe7e3;
+    box-shadow:0 2px 6px rgba(5,131,87,.12);
+    border-radius:4px;
+}
+.searchType .moreSear i{
+    color:#8a9a93;
+}
+/* ≤1080px 时 responsive.css 已把输入框切成「实心 1px 边框」，这里同步配色 */
+@media screen and (max-width:1080px){
+    .searchMain .key{
+        border-color:var(--c-line);
+        box-shadow:none;
+    }
+}
+
+/* ---------- 4. 卡片：薄荷底 + 品牌绿描边 + 8px 圆角（2ck 的 .card） ---------- */
+.topSite,
+.siteList,
+.botList,
+.tool,
+.catList{
+    background-color:var(--c-mint);
+    border-color:var(--c-brand);
+    border-radius:8px;
+    box-shadow:0 1px 4px rgba(5,131,87,.14);
+}
+/* 子页整页卡片（首页的 .main 没有 .title 子元素，用 :has 区分，避免把首页右栏整块染色） */
+.main{
+    border-color:var(--c-brand);
+    border-radius:8px;
+}
+.main:has(> .title){
+    background-color:var(--c-mint);
+    box-shadow:0 1px 4px rgba(5,131,87,.14);
+}
+.main,
+.siteList,
+.botList,
+.tool,
+.catList{
+    overflow:hidden;
+}
+
+/* ---------- 5. 卡头：实心主绿 + 白字（2ck 的 .card-head） ---------- */
+.title{
+    background-color:var(--c-brand);
+    border-color:var(--c-brand-t);
+    color:#fff;
+}
+.main > .title:first-of-type{
+    border-radius:7px 7px 0 0;
+}
+/* 侧栏分类小标题：2ck 卡体内的墨绿小标题 */
+.catList h2{
+    background:transparent;
+    color:var(--c-brand-t);
+}
+.siteList dt{
+    background-color:var(--c-mint-b);
+    border-radius:4px;
+}
+.siteList dt strong{
+    color:var(--c-brand-t);
+}
+.siteList dt a{
+    color:#2b3b34;
+}
+
+/* ---------- 6. 卡内网格线 ---------- */
+.list li{
+    border-color:var(--c-line);
+}
+
+/* ---------- 7. 侧栏：去掉旧的 side_bg 渐变与圆角切片 ---------- */
+.tool,
+.catList{
+    background-image:none;
+}
+.tool .rt,
+.tool .rb,
+.catList .rt,
+.catList .rb{
+    background-image:none;
+}
+/* home_js.js 的 Ylmf.M.Hover 会动态加 .hover，故 :hover 与 .hover 都要留 */
+.tool li:hover,
+.tool li.hover{
+    background-color:var(--c-mint-2);
+}
+
+/* ---------- 8. 链接文字与悬停：薄荷块 + 墨色字（2ck 的 item:hover） ---------- */
+.green{
+    color:var(--c-brand);
+}
+.botList strong a,
+.siteList dd strong a,
+.tool a{
+    color:var(--c-brand-t);
+}
+a:hover,
+.green:hover{
+    background-color:var(--c-mint-2);
+    color:#14261d;
+    text-decoration:none;
+}
+/* 原样式里写了 background:none 的悬停，逐个拉回同一套薄荷块 */
+.userGuide .more a:hover,
+.footer a:hover,
+.footer .footQuick a:hover,
+.footer .goBack:hover,
+.tool a:hover,
+.searchTab .moreLink a:hover,
+.botList strong a:hover,
+.siteList dd strong a:hover{
+    background-color:var(--c-mint-2);
+    color:#14261d;
+    text-decoration:none;
+}
+/* logo、搜索大 logo 不参与悬停底色 */
+.logo a:hover,
+.searchMain .searchLogo:hover{
+    background:none;
+}
+
+/* ---------- 9. 页脚与浮动按钮 ---------- */
+.footer{
+    color:#5d6f66;
+}
+.footer a{
+    color:#4e5969;
+}
+.footer .footQuick a{
+    color:var(--c-brand);
+}
+.bgmBtn{
+    background:var(--c-brand);
+}
+.bgmBtn:hover{
+    background:var(--c-brand-d);
+}
+.bgmBtn:focus{
+    outline-color:var(--c-mint-2);
+}
+::selection{
+    background:var(--c-mint-2);
+    color:#0b2a1e;
+}
+
+/* ---------- 10. 留言板页（feedback/liuyan）：避免外层 .main 与内层 .board 双层卡框 ---------- */
+.main:has(> .board){
+    background-color:transparent;
+    border-color:transparent;
+    box-shadow:none;
+}
+
+/* ---------- 11. 窄屏：顶栏改为自适应高度的实心黑条 ----------
+   ≤760px 时 .top 是 height:auto 的浮动容器，25px 的满幅色带盖不住它，
+   所以这一段撤掉色带、让 .top 自己上色并用 flow-root 包住内部浮动。 */
+@media screen and (max-width:760px){
+    html{
+        background-image:none;
+    }
+    .top{
+        display:flow-root;
+        background-color:var(--c-ink);
+        border-radius:0 0 8px 8px;
+    }
+}

@@ -4,34 +4,34 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="description" content="纯静态留言板：不连服务器、不用数据库，留言保存在本机浏览器，支持搜索、筛选和导出导入。">
-<meta name="keywords" content="留言板,静态留言板,本地留言板,天衍网站导航,留言">
-<meta name="author" content="http://49.net.cn/">
-<meta name="copyright" content="天衍网站导航">
+<meta name="keywords" content="留言板,静态留言板,本地留言板,元吉网,留言">
+<meta name="author" content="https://www.41.cx/">
+<meta name="copyright" content="元吉网">
 <meta name="robots" content="noindex, nofollow">
-<meta property="og:title" content="留言板 - 天衍网站导航">
+<meta property="og:title" content="留言板 - 元吉网">
 <meta property="og:description" content="纯静态留言板：不连服务器、不用数据库，留言保存在本机浏览器，支持搜索、筛选和导出导入。">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://49.net.cn/liuyan/">
-<meta property="og:image" content="https://49.net.cn/static/images/logo/default.png">
+<meta property="og:url" content="https://www.41.cx/liuyan/">
+<meta property="og:image" content="https://www.41.cx/static/images/logo/default.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="留言板 - 天衍网站导航">
+<meta name="twitter:title" content="留言板 - 元吉网">
 <meta name="twitter:description" content="纯静态留言板：不连服务器、不用数据库，留言保存在本机浏览器，支持搜索、筛选和导出导入。">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<title>留言板 - 天衍网站导航</title>
+<title>留言板 - 元吉网</title>
 <link href="../static/css/class_common.css?v=20261217" type="text/css" rel="stylesheet" />
 <link href="../static/css/responsive.css?v=20261217" type="text/css" rel="stylesheet" />
 <style>
 /* ===== 留言板（本地版 · 纯静态） ===== */
-.board{background:#fff;border:2px solid #aad69e;padding:0 0 14px;margin-bottom:14px;}
-.boardHead{background:#f2faee;border-bottom:1px solid #d8ecd1;padding:12px 18px 10px;}
-.boardHead h2{font-size:16px;color:#3f8f22;font-weight:bold;margin:0;}
-.boardHead h2 span{font-size:12px;font-weight:normal;color:#93a58d;margin-left:8px;}
-.boardHead .boardTip{font-size:12px;color:#8a9a86;margin:6px 0 0;line-height:1.75;}
-.boardHead .boardTip b{color:#d9534f;font-weight:normal;}
-.boardHead .boardTip a{color:#4fb62a;text-decoration:underline;}
+.board{background:#fff;border:2px solid #058357;border-radius:8px;box-shadow:0 1px 4px rgba(5,131,87,.14);overflow:hidden;padding:0 0 14px;margin-bottom:14px;}
+.boardHead{background:#169a6c;border-bottom:1px solid #04724c;padding:12px 18px 10px;}
+.boardHead h2{font-size:16px;color:#fff;font-weight:bold;margin:0;}
+.boardHead h2 span{font-size:12px;font-weight:normal;color:rgba(255,255,255,.72);margin-left:8px;}
+.boardHead .boardTip{font-size:12px;color:rgba(255,255,255,.82);margin:6px 0 0;line-height:1.75;}
+.boardHead .boardTip b{color:#ffe0a8;font-weight:600;}
+.boardHead .boardTip a{color:#d8f3e9;text-decoration:underline;}
 
 /* ===== 本地存储提示 ===== */
-.storeWarn{display:none;margin:10px 18px 0;border:1px solid #efd9a6;background:#fdf8ea;color:#a1791f;font-size:12px;line-height:1.75;padding:8px 12px;border-radius:3px;}
+.storeWarn{display:none;margin:10px 18px 0;border:1px solid #efd9a6;background:#fdf8ea;color:#a1791f;font-size:12px;line-height:1.75;padding:8px 12px;border-radius:6px;}
 .storeWarn.show{display:block;}
 
 /* ===== 表单 ===== */
@@ -40,112 +40,112 @@
 .formRow .field{display:flex;flex-direction:column;flex:1 1 180px;min-width:0;}
 .formRow .field.narrow{flex:0 0 118px;}
 .formRow .field.full{flex:1 1 100%;}
-.field label{font-size:12px;color:#5f7a58;margin-bottom:5px;}
+.field label{font-size:12px;color:#55655c;margin-bottom:5px;}
 .field label em{color:#d9534f;font-style:normal;margin-left:2px;}
-.field label .opt{color:#a8b3a3;}
+.field label .opt{color:#8d9a93;}
 .field input[type=text],
 .field input[type=email],
 .field select,
 .field textarea{
-  width:100%;box-sizing:border-box;border:1px solid #cfe6c6;border-radius:3px;
-  padding:8px 10px;font-size:13px;color:#333;background:#fcfefb;
+  width:100%;box-sizing:border-box;border:1px solid #c6e9da;border-radius:6px;
+  padding:8px 10px;font-size:13px;color:#1f2329;background:#ffffff;
   font-family:"Microsoft YaHei","微软雅黑",Arial,sans-serif;outline:none;
 }
 .field select{height:35px;padding:6px 8px;}
 .field input[type=text]:focus,
 .field input[type=email]:focus,
 .field select:focus,
-.field textarea:focus{border-color:#4fb62a;background:#fff;box-shadow:0 0 0 3px rgba(79,182,42,.12);}
+.field textarea:focus{border-color:#169a6c;background:#fff;box-shadow:0 0 0 3px rgba(22,154,108,.14);}
 .field textarea{min-height:96px;resize:vertical;line-height:1.7;}
-.field .hintRow{display:flex;justify-content:space-between;margin-top:5px;font-size:12px;color:#9aa896;}
+.field .hintRow{display:flex;justify-content:space-between;margin-top:5px;font-size:12px;color:#8d9a93;}
 .field .hintRow .counter.warn{color:#d9534f;}
 .formBar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0 0 12px;}
-.formNote{font-size:12px;color:#a8b3a3;}
+.formNote{font-size:12px;color:#8d9a93;}
 
 .btnMain,.btnGhost{
-  border:0;border-radius:3px;cursor:pointer;font-size:13px;
+  border:0;border-radius:6px;cursor:pointer;font-size:13px;
   font-family:"Microsoft YaHei","微软雅黑",Arial,sans-serif;
   padding:9px 22px;transition:background .15s ease,color .15s ease;
 }
-.btnMain{background:#4fb62a;color:#fff;}
-.btnMain:hover{background:#43991f;}
-.btnMain:active{background:#3a8519;}
-.btnGhost{background:#f3f7f1;color:#5f7a58;border:1px solid #d8e4d2;padding:7px 14px;}
-.btnGhost:hover{background:#e9f3e4;color:#3f8f22;}
-.btnMini{border:0;background:none;color:#a8b3a3;font-size:12px;cursor:pointer;padding:2px 4px;font-family:inherit;}
+.btnMain{background:#169a6c;color:#fff;}
+.btnMain:hover{background:#058357;}
+.btnMain:active{background:#04724c;}
+.btnGhost{background:#f2faf6;color:#55655c;border:1px solid #c6e9da;padding:7px 14px;}
+.btnGhost:hover{background:#e8f7f0;color:#04724c;}
+.btnMini{border:0;background:none;color:#8d9a93;font-size:12px;cursor:pointer;padding:2px 4px;font-family:inherit;}
 .btnMini:hover{color:#d9534f;}
 
 /* ===== 工具栏 ===== */
-.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 18px;padding:12px 0;border-top:1px solid #eaf3e5;}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 18px;padding:12px 0;border-top:1px solid #e2f1eb;}
 .toolbar .fSearch{flex:1 1 220px;min-width:0;}
 .toolbar input[type=search]{
-  width:100%;box-sizing:border-box;border:1px solid #d8e4d2;border-radius:3px;
-  padding:7px 10px;font-size:13px;color:#333;background:#fbfdfa;outline:none;
+  width:100%;box-sizing:border-box;border:1px solid #c6e9da;border-radius:6px;
+  padding:7px 10px;font-size:13px;color:#1f2329;background:#f9fdfb;outline:none;
   font-family:"Microsoft YaHei","微软雅黑",Arial,sans-serif;
 }
-.toolbar input[type=search]:focus{border-color:#4fb62a;background:#fff;}
+.toolbar input[type=search]:focus{border-color:#169a6c;background:#fff;}
 .toolbar select{
-  border:1px solid #d8e4d2;border-radius:3px;padding:6px 8px;font-size:13px;
-  color:#5f7a58;background:#fbfdfa;outline:none;height:33px;
+  border:1px solid #c6e9da;border-radius:6px;padding:6px 8px;font-size:13px;
+  color:#55655c;background:#f9fdfb;outline:none;height:33px;
   font-family:"Microsoft YaHei","微软雅黑",Arial,sans-serif;
 }
 
 /* ===== 列表 ===== */
-.listHead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid #eaf3e5;margin:0 18px;padding:10px 0 8px;}
-.listHead .count{font-size:13px;color:#5f7a58;}
-.listHead .count b{color:#4fb62a;font-weight:bold;}
+.listHead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid #e2f1eb;margin:0 18px;padding:10px 0 8px;}
+.listHead .count{font-size:13px;color:#55655c;}
+.listHead .count b{color:#169a6c;font-weight:bold;}
 .listHead .tools{display:flex;flex-wrap:wrap;gap:8px;}
 .msgList{margin:0 18px;max-height:620px;overflow-y:auto;padding-right:2px;}
 .msgList::-webkit-scrollbar{width:6px;}
-.msgList::-webkit-scrollbar-thumb{background:#d5e6cd;border-radius:3px;}
-.msg{display:flex;gap:10px;padding:12px 0;border-bottom:1px dashed #e6efe1;}
+.msgList::-webkit-scrollbar-thumb{background:#cfe9df;border-radius:6px;}
+.msg{display:flex;gap:10px;padding:12px 0;border-bottom:1px dashed #e2f1eb;}
 .msg:last-child{border-bottom:0;}
 .msg .avatar{
   flex:0 0 34px;width:34px;height:34px;border-radius:50%;
-  background:linear-gradient(135deg,#6ec94b,#3f9a25);color:#fff;
+  background:linear-gradient(135deg,#169a6c,#04724c);color:#fff;
   display:flex;align-items:center;justify-content:center;
   font-size:14px;font-weight:bold;user-select:none;
 }
-.msg .avatar.k0{background:linear-gradient(135deg,#6ec94b,#3f9a25);}
+.msg .avatar.k0{background:linear-gradient(135deg,#169a6c,#04724c);}
 .msg .avatar.k1{background:linear-gradient(135deg,#e28b88,#c0504d);}
 .msg .avatar.k2{background:linear-gradient(135deg,#7db4e3,#2a6fa8);}
 .msg .avatar.k3{background:linear-gradient(135deg,#dcc978,#a8922a);}
 .msg .body{flex:1 1 auto;min-width:0;}
 .msg .meta{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
-.msg .meta .name{font-size:13px;color:#36691f;font-weight:bold;}
-.msg .meta .time{font-size:12px;color:#a8b3a3;}
+.msg .meta .name{font-size:13px;color:#04724c;font-weight:bold;}
+.msg .meta .time{font-size:12px;color:#8d9a93;}
 .msg .meta .del{margin-left:auto;}
 
 .tag{display:inline-block;padding:0 5px;border:1px solid;border-radius:2px;font-size:11px;line-height:1.6;}
-.tag-k0{color:#3f8f22;border-color:#cbe6bd;background:#f2faee;}
+.tag-k0{color:#04724c;border-color:#cbe6bd;background:#f2faf6;}
 .tag-k1{color:#c0504d;border-color:#f0cfcd;background:#fdf2f1;}
 .tag-k2{color:#2a6fa8;border-color:#c6dcf0;background:#f0f7fd;}
 .tag-k3{color:#8a7b2a;border-color:#e8e0bd;background:#fbf8ec;}
 
-.msg .text{display:block;font-size:13px;color:#444;line-height:1.8;margin-top:5px;white-space:pre-wrap;word-break:break-word;}
+.msg .text{display:block;font-size:13px;color:#1f2329;line-height:1.8;margin-top:5px;white-space:pre-wrap;word-break:break-word;}
 .msg .text a{color:#2a6fa8;text-decoration:none;border-bottom:1px dotted #9cc3e0;}
 
 /* ===== 空状态 ===== */
 .empty{
-  border:1px dashed #cfe6c6;border-radius:4px;background:#fbfdfa;
+  border:1px dashed #c6e9da;border-radius:4px;background:#f9fdfb;
   margin:8px 18px 4px;padding:34px 16px;text-align:center;
 }
-.empty .ico{display:flex;justify-content:center;color:#cfe3c6;}
-.empty p{font-size:13px;color:#97a692;margin:10px 0 0;}
+.empty .ico{display:flex;justify-content:center;color:#b7e2d2;}
+.empty p{font-size:13px;color:#8d9a93;margin:10px 0 0;}
 
 /* ===== 分页 / 底部操作 ===== */
-.pager{margin:14px 18px 4px;text-align:center;font-size:12px;color:#8a9a86;}
-.pager a{display:inline-block;margin:0 6px;padding:3px 10px;border:1px solid #aad69e;border-radius:3px;color:#390;text-decoration:none;background:#f2faee;}
-.pager a:hover{background:#4fb62a;color:#fff;border-color:#4fb62a;}
+.pager{margin:14px 18px 4px;text-align:center;font-size:12px;color:#55655c;}
+.pager a{display:inline-block;margin:0 6px;padding:3px 10px;border:1px solid #c6e9da;border-radius:6px;color:#04724c;text-decoration:none;background:#f2faf6;}
+.pager a:hover{background:#169a6c;color:#fff;border-color:#169a6c;}
 .pager span{margin:0 8px;}
-.boardFoot{margin:8px 18px 0;padding-top:10px;border-top:1px solid #eaf3e5;text-align:right;}
+.boardFoot{margin:8px 18px 0;padding-top:10px;border-top:1px solid #e2f1eb;text-align:right;}
 .boardFoot .btnMini.danger{color:#c0504d;font-size:12px;}
 .boardFoot .btnMini.danger:hover{color:#d9534f;text-decoration:underline;}
 
 /* ===== 提示条 ===== */
 .toast{
   position:fixed;left:50%;top:26px;transform:translate(-50%,-16px);
-  background:rgba(52,72,45,.94);color:#fff;font-size:13px;
+  background:rgba(20,38,29,.94);color:#fff;font-size:13px;
   padding:9px 18px;border-radius:4px;opacity:0;pointer-events:none;
   transition:opacity .22s ease,transform .22s ease;z-index:99;
 }
@@ -168,13 +168,13 @@
 }
 </style>
 <link rel="icon" href="../favicon.ico" sizes="any" />
-<link rel="icon" type="image/png" sizes="32x32" href="../static/images/logo/favicon-32.png?v=20261217" />
-<link rel="apple-touch-icon" sizes="180x180" href="../static/images/logo/favicon-180.png?v=20261217" /></head>
+<link rel="icon" type="image/png" sizes="32x32" href="../static/images/logo/favicon-32.png?v=20261219c" />
+<link rel="apple-touch-icon" sizes="180x180" href="../static/images/logo/favicon-180.png?v=20261219c" /><link href="../static/css/ty-fonts.css?v=20261219b" type="text/css" rel="stylesheet" /><link href="../static/css/ty-theme.css?v=20261219b" type="text/css" rel="stylesheet" /></head>
 
 <body>
 <div class="header">
  <div class="top">
-  <ul class="topLink"><li><a href="/"><strong>首页</strong></a></li><li><a href="http://www.zcze.com/">真诚泽恩</a></li><li><a href="http://www.net.wang/">上网导航</a></li><li><a href="http://www.469.org/">速录集</a></li><li><a href="http://www.zc.biz/">轻导航</a></li><li><a href="http://www.xuw.net/">旭网</a></li><li><a href="http://49.net.cn/">天衍网</a></li>
+  <ul class="topLink"><li><a href="/"><strong>首页</strong></a></li><li><a href="http://www.zcze.com/">真诚泽恩</a></li><li><a href="http://www.net.wang/">上网导航</a></li><li><a href="http://www.469.org/">速录集</a></li><li><a href="http://www.zc.biz/">轻导航</a></li><li><a href="http://www.xuw.net/">旭网</a></li><li><a href="https://www.41.cx/">元吉网</a></li>
   </ul>
   <ul class="topOther"><li class="setHome"><a href="../" target="_self"><i></i>返回首页</a></li>
   </ul>
@@ -182,7 +182,7 @@
 <!--/.top-->
 
  <div class="head">
-  <h1 class="logo"><a href="../" target="_self"><img src="../static/images/logo/default.png?v=20261217" alt="天衍网站导航" /></a>
+  <h1 class="logo"><a href="../" target="_self"><img src="../static/images/logo/default.png?v=20261217" alt="元吉网" /></a>
   </h1>
   <div class="search">
    <div class="searchMain">
@@ -204,7 +204,7 @@
 <div class="row">
  <div class="userGuide">
   <p class="uNav">您当前的位置：<a href="../" class="green" target="_self">导航首页</a> &raquo; <span>留言板</span> </p>
-  <span class="more"><a href="/feedback/" class="plain" target="_self">在线留言板</a></span>
+  <span class="more"><a href="/feedback/" class="plain" target="_self">意见反馈板</a></span>
  </div>
 </div>
 <!--/.row-->
@@ -217,7 +217,7 @@
     <h2>留言板<span>本地版 · 纯静态，无需服务器</span></h2>
     <p class="boardTip">
      <span>想加的网站、失效的链接、用着别扭的地方，都可以写在这里。</span><br />
-     <span id="tipMode">这一版不连后端：留言<b>只存在你当前浏览器的本地存储里</b>，不会上传，别人也看不到。换浏览器、换设备或清理缓存后会丢失，重要内容请用「导出」备份；要真正发给站长，请走 <a href="/feedback/">在线留言板</a>。</span>
+     <span id="tipMode">这一版不连后端：留言<b>只存在你当前浏览器的本地存储里</b>，不会上传，别人也看不到。换浏览器、换设备或清理缓存后会丢失，重要内容请用「导出」备份；想按类型记「建议 / 报错 / 失效链接」可以走 <a href="/feedback/">意见反馈板</a>（同样是本地版）。</span>
     </p>
    </div>
 
@@ -707,7 +707,7 @@
         $('btnExportJson').onclick = function(){
             if(!items.length){ toast('还没有留言可导出', true); return; }
             var data = {
-                site: '天衍网站导航',
+                site: '元吉网',
                 type: 'guestbook',
                 version: 1,
                 exported: fullTime(Date.now()),
@@ -724,7 +724,7 @@
             if(!items.length){ toast('还没有留言可导出', true); return; }
             var arr = filtered();
             var lines = [];
-            lines.push('天衍网站导航 · 留言板导出');
+            lines.push('元吉网 · 留言板导出');
             lines.push('导出时间：' + fullTime(Date.now()));
             lines.push('条数：' + arr.length + (arr.length !== items.length ? '（已按当前筛选条件过滤，本机共 ' + items.length + ' 条）' : ''));
             lines.push('========================================');
