@@ -529,47 +529,6 @@ a i{
 }
 
 
-/* 更多下拉 */
-.searchType .moreSear{
-    display:inline-block;
-    position:relative;
-    z-index:20;
-    margin-left:6px;
-    text-align:center;
-    cursor:pointer;
-}
-.searchType .moreSear i{
-    font-style:normal;
-    font-size:11px;
-    color:#666;
-    margin-left:2px;
-}
-.searchType .moreSear .moreLink{
-    position:absolute;
-    display:none;
-    left:-26px;
-    top:20px;
-    width:61px;
-    padding:1px;
-    z-index:20;
-    background:#fff;
-    border:1px solid #aaa;
-    box-shadow:2px 2px #dee5db;
-    text-align:center;
-}
-.searchType .moreSear:hover .moreLink{
-    display:block;
-}
-.searchType .moreSear .moreLink a{
-    display:block;
-    height:23px;
-    line-height:23px;
-}
-.searchType .moreSear .moreLink a:hover{
-    background:none;
-    color:#390;
-    text-decoration:underline;
-}
 /* 内页搜索引擎小图标 */
 .searchType{
     font-size:12px;

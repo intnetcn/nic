@@ -82,11 +82,7 @@
     .searchTab .current{
         width:51px;
     }
-    .searchTab .more{
-        float:none;
-        position:relative;
-        width:51px;
-    }
+
     .searchMain{
         height:auto;
         padding-left:0;
@@ -373,9 +369,7 @@
         margin-right:6px;
         white-space:normal;
     }
-    .searchType .moreSear{
-        margin-left:6px;
-    }
+
     /* 站点网格 */
     .topSite ul{
         margin:0 8px;
@@ -464,9 +458,7 @@
     .searchTab .current{
         width:43px;
     }
-    .searchTab .more{
-        width:42px;
-    }
+
     .searchMain .btn{
         width:58px;
         font-size:12px;

@@ -112,15 +112,6 @@ body{
     background:var(--c-brand);
     border-radius:4px;
 }
-.searchTab .moreLink,
-.searchType .moreSear .moreLink{
-    border-color:#dfe7e3;
-    box-shadow:0 2px 6px rgba(5,131,87,.12);
-    border-radius:4px;
-}
-.searchType .moreSear i{
-    color:#8a9a93;
-}
 /* ≤1080px 时 responsive.css 已把输入框切成「实心 1px 边框」，这里同步配色 */
 @media screen and (max-width:1080px){
     .searchMain .key{
@@ -225,7 +216,6 @@ a:hover,
 .footer .footQuick a:hover,
 .footer .goBack:hover,
 .tool a:hover,
-.searchTab .moreLink a:hover,
 .botList strong a:hover,
 .siteList dd strong a:hover{
     background-color:var(--c-mint-2);

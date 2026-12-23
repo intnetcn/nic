@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<title>即将离开元吉网 - 元吉网</title>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/static/images/logo/favicon-32.png?v=20261219c" />
+<style>
+:root{
+  --c-brand:#169a6c;
+  --c-brand-d:#058357;
+  --c-brand-t:#04724c;
+  --c-mint:#f0faf5;
+  --c-mint-b:#d8f3e9;
+  --c-mint-2:#9edfc8;
+  --c-orange:#ff7f00;
+  --c-ink:#222222;
+  --c-line:#c6e9da;
+  --c-page:#f7f9f8;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--c-page);
+  color:var(--c-ink);
+  font:14px/1.7 "Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{text-decoration:none;color:inherit;}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 40px;}
+.hd{display:flex;align-items:center;gap:8px;margin-bottom:16px;}
+.hd .logo{font-size:18px;font-weight:700;color:var(--c-brand-t);letter-spacing:1px;}
+.hd .logo:before{content:"";display:inline-block;width:4px;height:16px;background:var(--c-brand);border-radius:2px;margin-right:8px;vertical-align:-2px;}
+.card{background:#fff;border:1px solid var(--c-mint-b);border-radius:10px;padding:22px 24px 24px;box-shadow:0 2px 10px rgba(5,131,87,.06);}
+.warn{background:#fff8e8;border:1px solid #ffe0b2;border-left:4px solid var(--c-orange);border-radius:6px;padding:12px 16px;margin-bottom:22px;}
+.warn strong{display:block;color:#a35a00;font-size:14px;margin-bottom:4px;}
+.warn p{margin:0;color:#8a6a3a;font-size:13px;}
+.lead{margin:0 0 10px;font-size:15px;}
+.lead b{color:var(--c-brand-t);}
+.url{
+  background:var(--c-mint);
+  border:1px solid var(--c-line);
+  border-radius:6px;
+  padding:10px 14px;
+  color:#12503c;
+  font-family:Consolas,Menlo,"Courier New",monospace;
+  font-size:13px;
+  word-break:break-all;
+  line-height:1.6;
+}
+.tip{margin:10px 0 0;color:#777;font-size:13px;}
+.tip.http{color:#c0392b;}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;}
+.btn{
+  display:inline-block;
+  padding:9px 22px;
+  border-radius:6px;
+  font-size:14px;
+  border:1px solid var(--c-mint-b);
+  background:#fff;
+  color:var(--c-brand-t);
+  cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.btn:hover{border-color:var(--c-mint-2);background:var(--c-mint);}
+.btn.primary{background:var(--c-brand);border-color:var(--c-brand);color:#fff;}
+.btn.primary:hover{background:var(--c-brand-d);border-color:var(--c-brand-d);color:#fff;}
+.foot{margin:24px 0 0;text-align:center;color:#9aa5a0;font-size:12px;}
+.foot a{color:var(--c-brand);}
+.bad{background:#fdf1f0;border:1px solid #f5c2c0;border-left:4px solid #c0392b;border-radius:6px;padding:12px 16px;color:#a12a20;font-size:13px;}
+@media (max-width:640px){
+  .wrap{padding:16px 12px 28px;}
+  .card{padding:16px 14px 18px;border-radius:8px;}
+  .url{font-size:12px;padding:8px 10px;}
+  .btns{gap:10px;}
+  .btn{flex:1 1 auto;text-align:center;padding:10px 14px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd"><a class="logo" href="/">元吉网</a></div>
+
+  <div class="card">
+    <div class="warn">
+      <strong>请注意保护个人隐私和财产安全</strong>
+      <p>目标站点不是元吉网的内容，其可用性、安全性与隐私政策由对方负责，请勿在陌生站点输入账号密码或支付信息。</p>
+    </div>
+
+    <p class="lead" id="goLead">您即将离开 <b>元吉网</b>，去往</p>
+    <div class="url" id="goUrl">—</div>
+    <p class="tip" id="goTip">请核对上方域名是否为你想要访问的站点。</p>
+    <p class="tip http" id="goHttp" style="display:none;">该站点使用明文 http 连接，传输内容可能被第三方看到。</p>
+
+    <div class="btns" id="goBtns">
+      <a class="btn primary" id="goNow" href="javascript:void(0);">立即跳转(3秒)</a>
+      <a class="btn" id="goBack" href="/">返回上一页</a>
+    </div>
+  </div>
+
+  <p class="foot">Copyright © <a href="/">元吉网</a></p>
+</div>
+
+<script>
+(function(){
+  var COUNT = 3;
+  var params = new URLSearchParams(location.search);
+  var raw = params.get('url') || '';
+  var target = null;
+  try {
+    target = raw ? new URL(decodeURIComponent(raw)) : null;
+  } catch (e) {
+    target = null;
+  }
+
+  var elUrl  = document.getElementById('goUrl');
+  var elTip  = document.getElementById('goTip');
+  var elHttp = document.getElementById('goHttp');
+  var elNow  = document.getElementById('goNow');
+  var elBack = document.getElementById('goBack');
+  var elBtns = document.getElementById('goBtns');
+  var elLead = document.getElementById('goLead');
+
+  function invalid(){
+    elLead.textContent = '目标地址无效';
+    elUrl.textContent = raw ? raw : '（缺少 url 参数）';
+    elUrl.className = 'bad';
+    elTip.textContent = '这个链接已经失效，请返回元吉网重新选择。';
+    elBtns.style.display = 'none';
+  }
+
+  if (!target || (target.protocol !== 'http:' && target.protocol !== 'https:')) {
+    invalid();
+    return;
+  }
+
+  var href = target.href;
+  elUrl.textContent = href;
+  if (target.protocol === 'http:') { elHttp.style.display = 'block'; }
+  elNow.setAttribute('href', href);
+  elNow.setAttribute('rel', 'noopener noreferrer');
+  elNow.setAttribute('target', '_self');
+
+  elBack.addEventListener('click', function(ev){
+    if (history.length > 1) {
+      ev.preventDefault();
+      history.back();
+    }
+  });
+
+  var left = COUNT;
+  elNow.textContent = '立即跳转(' + left + '秒)';
+  var timer = setInterval(function(){
+    left--;
+    if (left <= 0) {
+      clearInterval(timer);
+      elNow.textContent = '立即跳转';
+      location.replace(href);
+      return;
+    }
+    elNow.textContent = '立即跳转(' + left + '秒)';
+  }, 1000);
+})();
+</script>
+</body>
+</html>
