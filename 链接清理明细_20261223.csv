@@ -1,0 +1,527 @@
+﻿操作,页面,站点名,URL,判定
+删除,difang/anhui.html,,http://bbs.anhuinews.com/,HTTP 404 页面不存在
+删除,difang/anhui.html,,http://bbs.gd163.cn/,HTTP 404 页面不存在
+删除,difang/anhui.html,,http://ah.10086.cn/,HTTP 404 页面不存在
+删除,difang/anhui.html,,http://www.hefei.gov.cn/,HTTP 521（源站不可达）
+删除,difang/anhui.html,,http://www.dianping.com/hefei/food,HTTP 404 页面不存在
+删除,difang/beijing.html,,http://www.lihua.com/2008/,HTTP 404 页面不存在
+删除,difang/beijing.html,,http://www.ifindu.cn/,HTTP 404 页面不存在
+删除,difang/beijing.html,,http://data.ent.sina.com.cn/cinema/area.php?&dpc=1,HTTP 404 页面不存在
+删除,difang/chongqing.html,,http://chongqing.koubei.com/,HTTP 404 页面不存在
+删除,difang/gansu.html,,http://www.xbsb.com.cn/xbsbnews/,HTTP 404 页面不存在
+删除,difang/guangdong.html,,http://www.zs.gov.cn/main/index.htm,HTTP 404 页面不存在
+删除,difang/guangdong.html,,http://www.meizhou.gov.cn/,HTTP 521（源站不可达）
+删除,difang/guangxi.html,,http://www.gxsky.com/,HTTP 404 页面不存在
+删除,difang/guangxi.html,,http://bbs.gxsky.com/,HTTP 404 页面不存在
+删除,difang/guizhou.html,,http://www.gzu.edu.cn/,HTTP 404 页面不存在
+删除,difang/hebei.html,,http://www.hbsc.cn/,HTTP 404 页面不存在
+删除,difang/heilongjiang.html,,http://www.hrbtv.net/,DNS 解析失败
+删除,difang/heilongjiang.html,,http://www.dqdaily.com/,HTTP 410 页面不存在
+删除,difang/heilongjiang.html,,http://www.lzk.hl.cn/lzk/,HTTP 404 页面不存在
+删除,difang/henan.html,,http://www.hntv.ha.cn/,HTTP 404 页面不存在
+删除,difang/henan.html,,http://bbs.hnhw.com/,HTTP 404 页面不存在
+删除,difang/henan.html,,http://www.zhuangw.com/,HTTP 404 页面不存在
+删除,difang/hongkong.html,,http://www.hkatv.com/v3/index.html,HTTP 404 页面不存在
+删除,difang/hongkong.html,,"http://ditu.google.cn/maps?f=q&source=s_q&hl=zh-CN&geocode=&q=%E9%A6%99%E6%B8%AF&sll=39.904667,116.408198&sspn=1.390552,3.581543&brcurrent=3,0x31508e64e5c642c1:0x951daa7c349f366f,0%3B5,0,0&ie=UTF8&hq=&hnear=%E6%A3%A3%9",HTTP 404 页面不存在
+删除,difang/hongkong.html,,http://www.ust.hk/eng/index.htm,HTTP 404 页面不存在
+删除,difang/hubei.html,,http://www.jmbbs.com/,HTTP 521（源站不可达）
+删除,difang/hubei.html,,http://www.xgrb.cn/bbs/,HTTP 404 页面不存在
+删除,difang/hubei.html,,http://www.suizhoushi.com/,HTTP 521（源站不可达）
+删除,difang/hunan.html,,http://www.0738.cc/main.htm,HTTP 404 页面不存在
+删除,difang/hunan.html,,http://www.yueyang.gov.cn/main/index.shtml,HTTP 404 页面不存在
+删除,difang/hunan.html,,http://changsha.koubei.com/,HTTP 404 页面不存在
+删除,difang/jiangsu.html,,http://www.3sjtw.com/bbs/,DNS 解析失败
+删除,difang/jiangsu.html,,http://www.newuxi.com/,HTTP 404 页面不存在
+删除,difang/jiangsu.html,,http://www.njstation.com/,HTTP 404 页面不存在
+删除,difang/jiangsu.html,,http://www.seu.edu.cn/,HTTP 404 页面不存在
+删除,difang/jiangxi.html,,http://www.jxnu.edu.cn/,HTTP 404 页面不存在
+删除,difang/jiangxi.html,,http://www.07908.com/,DNS 解析失败
+删除,difang/liaoning.html,,http://pbbs.lnfisher.com/,HTTP 404 页面不存在
+删除,difang/liaoning.html,,http://www.dl.gov.cn/gov/,HTTP 404 页面不存在
+删除,difang/macao.html,,"http://ditu.google.cn/maps?f=q&source=s_q&hl=zh-CN&geocode=&q=%E6%BE%B3%E9%97%A8&sll=39.904667,116.408198&sspn=1.390552,3.581543&brcurrent=3,0x31508e64e5c642c1:0x951daa7c349f366f,0%3B5,0,0&ie=UTF8&hq=&hnear=%E6%BE%B3%E9%97%A8&ll=22.204094,113.542671&spn=0.104895,0.223846&t=h&z=13",HTTP 404 页面不存在
+删除,difang/shandong.html,,http://www.jnjj.com/,HTTP 404 页面不存在
+删除,difang/shandong.html,,http://www.sgnet.cc/sg/,HTTP 404 页面不存在
+删除,difang/shandong.html,,http://www.wfinfo.cn/,HTTP 404 页面不存在
+删除,difang/shanghai.html,,http://club.pchome.net/forum_1_15.html,HTTP 404 页面不存在
+删除,difang/shanghai.html,,http://www.shanghaidz.com/,HTTP 404 页面不存在
+删除,difang/shanghai.html,,http://www.dianping.com/shanghai/food,HTTP 404 页面不存在
+删除,difang/shanghai.html,,http://jxhd.smmail.cn/newjxhd/smmail/jsp/Portal/Index.jsp,HTTP 404 页面不存在
+删除,difang/shanxi.html,,http://www.snrtv.com/node_23246.htm,HTTP 404 页面不存在
+删除,difang/shanxi.html,,http://www.snrtv.com/node_23205.htm,HTTP 404 页面不存在
+删除,difang/shanxi2.html,,http://www.nuc.edu.cn/,DNS 解析失败
+删除,difang/sichuan.html,,http://www.sc518.com/bbs/,HTTP 404 页面不存在
+删除,difang/sichuan.html,,http://chengdu.koubei.com/,HTTP 404 页面不存在
+删除,difang/sichuan.html,,http://www.dianping.com/chengdu/food,HTTP 404 页面不存在
+删除,difang/taiwan.html,,http://www.mycard520.com.tw/,端口拒绝连接
+删除,difang/taiwan.html,,"http://ditu.google.cn/maps?f=q&source=s_q&hl=zh-CN&geocode=&q=%E5%8F%B0%E6%B9%BE&sll=39.904667,116.408198&sspn=1.390552,3.581543&brcurrent=3,0x31508e64e5c642c1:0x951daa7c349f366f,0%3B5,0,0&ie=UTF8&hq=&hnear=%E5%8F%B0%E6%B9%BE&t=h&z=8",HTTP 404 页面不存在
+删除,difang/tianjin.html,,http://www.kutj.com/bus/,HTTP 404 页面不存在
+删除,difang/tianjin.html,,http://www.zhaopin.com/jobseeker/index_tj.html,HTTP 404 页面不存在
+删除,difang/tianjin.html,,http://www.dianping.com/tianjin/food,HTTP 404 页面不存在
+删除,difang/xinjiang.html,,http://www.klmybbs.com/,端口拒绝连接
+删除,difang/yunnan.html,,http://www.ynzp.cn/,HTTP 404 页面不存在
+删除,difang/yunnan.html,,http://www.kmbus.com.cn/,HTTP 404 页面不存在
+删除,difang/zhejiang.html,,http://www.xc.zj.cn/,HTTP 404 页面不存在
+删除,gdfl/bank/index.html,,http://www.hsbank.com.cn/,端口拒绝连接
+删除,gdfl/bank/index.html,,http://bank.eastmoney.com/CardList.html,HTTP 404 页面不存在
+删除,gdfl/desktop/index.html,,http://desk.zol.com.cn,HTTP 404 页面不存在
+删除,gdfl/desktop/index.html,,http://www.zhuoku.com,HTTP 404 页面不存在
+删除,gdfl/desktop/index.html,,https://www.sucaitianxia.com/,端口拒绝连接
+删除,gdfl/gongyi/index.html,,http://www.baobeihuijia.com/,HTTP 521（源站不可达）
+删除,gdfl/gongyi/index.html,,http://gongyi.qq.com/zt2011/5yuan/,HTTP 404 页面不存在
+删除,gdfl/gongyi/index.html,,http://www.unicef.org/chinese/,HTTP 404 页面不存在
+删除,gdfl/guowai/index.html,,http://www.goo.ne.jp/,端口拒绝连接
+删除,gdfl/guowai/index.html,,http://www.goo.ne.jp/,端口拒绝连接
+删除,gdfl/guowai/index.html,,http://www.renmin-hotel.com/,端口拒绝连接
+删除,gdfl/guowai/index.html,,http://www.krchinese.com/,HTTP 410 页面不存在
+删除,gdfl/guowai/index.html,,http://www.sports.com/,DNS 解析失败
+删除,gdfl/guowai/index.html,,http://www.londonfashionweek.co.uk/,HTTP 404 页面不存在
+删除,gdfl/guowai/index.html,,http://www.dreamworks.com/,DNS 解析失败
+删除,gdfl/guowai/index.html,,http://www.nypost.com/,端口拒绝连接
+删除,gdfl/guowai/index.html,,http://www.discreet.com/,DNS 解析失败
+删除,gdfl/guowai/index.html,,http://www.hisoftware.com/,HTTP 410 页面不存在
+删除,gdfl/guowai/index.html,,http://www.sonicsoftware.com/index.ssp,HTTP 404 页面不存在
+删除,gdfl/guowai/index.html,,http://photodom.com/,HTTP 520（源站不可达）
+删除,gdfl/guowai/index.html,,"http://www.amd.com/us-en/CountryLanguage/0,,3,00.html?AMDWorldflg=1",HTTP 404 页面不存在
+删除,gdfl/hangye/index.html,,http://www.bidchance.com/,HTTP 521（源站不可达）
+删除,gdfl/hangye/index.html,,http://www.jgzj.net/bbs/,HTTP 404 页面不存在
+删除,gdfl/hangye/index.html,,https://www.steelcn.cn/,HTTP 404 页面不存在
+删除,gdfl/hangye/index.html,,https://www.septwolves.com/,端口拒绝连接
+删除,gdfl/hangye/index.html,,https://www.hla.com/,HTTP 404 页面不存在
+删除,gdfl/hangye/index.html,,http://www.ceconline.com/,端口拒绝连接
+删除,gdfl/hangye/index.html,,https://www.chinamedia360.com/,端口拒绝连接
+删除,gdfl/hangye/index.html,,https://www.epri.sgcc.com.cn/,端口拒绝连接
+删除,gdfl/jianfei/index.html,,https://www.xiachufang.com/,HTTP 404 页面不存在
+删除,gdfl/jianfei/index.html,,https://www.nsip.cn/,端口拒绝连接
+删除,gdfl/jianfei/index.html,,https://www.boohee.com/food/,HTTP 404 页面不存在
+删除,gdfl/jiaoyu/index.html,,http://www.xiaoxue123.com,HTTP 520（源站不可达）
+删除,gdfl/jiaoyu/index.html,,http://www.12999.com,HTTP 404 页面不存在
+删除,gdfl/jiaoyu/index.html,,http://www.kejian123.com,HTTP 404 页面不存在
+删除,gdfl/kaoshi/index.html,,http://www.lzk.hl.cn/lzk/index.htm,HTTP 404 页面不存在
+删除,gdfl/kaoshi/index.html,,http://www.pinggu.org/bbs,HTTP 404 页面不存在
+删除,gdfl/kaoshi/index.html,,http://www.medkaoyan.net/myforum,HTTP 404 页面不存在
+删除,gdfl/kaoshi/index.html,,https://bm.scs.gov.cn/,端口拒绝连接
+删除,gdfl/kaoshi/index.html,,http://www.ets.org/register.html,HTTP 404 页面不存在
+删除,gdfl/kaoshi/index.html,,http://www.533.com/,HTTP 404 页面不存在
+删除,gdfl/kaoshi/index.html,,http://www.neea.edu.cn/hwks/hwks.jsp,HTTP 404 页面不存在
+删除,gdfl/kaoshi/index.html,,http://www.neea.edu.cn/zsks/bec/bec.jsp?class_id=10_01,HTTP 404 页面不存在
+删除,gdfl/keji/index.html,,http://www.ufo-1.cn/,HTTP 404 页面不存在
+删除,gdfl/keji/index.html,,https://www.astronomy.com.cn/,HTTP 404 页面不存在
+删除,gdfl/lady/index.html,,https://www.nsip.cn/,端口拒绝连接
+删除,gdfl/lady/index.html,,https://www.boohee.com/food/,HTTP 404 页面不存在
+删除,gdfl/law/index.html,,http://www.gov.cn/flfg/index.htm,HTTP 404 页面不存在
+删除,gdfl/law/index.html,,https://www.chinacourt.org/,DNS 解析失败
+删除,gdfl/law/index.html,,http://www.chinalawedu.com/web/dxpl,HTTP 404 页面不存在
+删除,gdfl/law/index.html,,https://rmfyb.chinacourt.org/,DNS 解析失败
+删除,gdfl/law/index.html,,https://www.wanguoschool.com/,HTTP 404 页面不存在
+删除,gdfl/law/index.html,,https://www.bjcourt.gov.cn/,HTTP 521（源站不可达）
+删除,gdfl/liuxue/index.html,,http://edu.china.com/zh_cn/abroad/,HTTP 404 页面不存在
+删除,gdfl/liuxue/index.html,,http://www.taisha.org/,端口拒绝连接
+删除,gdfl/liuxue/index.html,,http://bbs.gter.net/bbs/,HTTP 404 页面不存在
+删除,gdfl/liuxue/index.html,,http://bbs.taisha.org/,端口拒绝连接
+删除,gdfl/quyi/index.html,,http://www.guodegang.org/bbs/index.php,HTTP 404 页面不存在
+删除,gdfl/quyi/index.html,,http://www.hnxq.net,HTTP 404 页面不存在
+删除,gdfl/quyi/index.html,,http://drama.anhuinews.com,HTTP 404 页面不存在
+删除,gdfl/quyi/index.html,,http://www.chinaopera.net,HTTP 404 页面不存在
+删除,gdfl/sheying/index.html,,http://www.dpnet.com.cn/,HTTP 404 页面不存在
+删除,gdfl/sheying/index.html,,http://photo.163.com/,HTTP 404 页面不存在
+删除,gdfl/shuma/index.html,,http://www.enet.com.cn/edigi/index.shtml,HTTP 404 页面不存在
+删除,gdfl/shuma/index.html,,http://bbs.dpnet.com.cn/bbs/,HTTP 404 页面不存在
+删除,gdfl/shuma/index.html,,http://www.enet.com.cn/edigi/index.shtml,HTTP 404 页面不存在
+删除,gdfl/shuma/index.html,,http://dc.pchome.net/,HTTP 521（源站不可达）
+删除,gdfl/tongxin/index.html,,https://www.iccsz.com/,端口拒绝连接
+删除,gdfl/tongxin/index.html,,http://www.ah.10086.cn/,HTTP 404 页面不存在
+删除,gdfl/tongxin/index.html,,http://www.on165.com/index.aspx,HTTP 404 页面不存在
+删除,gdfl/tongxin/index.html,,http://www.cttsh.com/,HTTP 404 页面不存在
+删除,gdfl/tongxin/index.html,,http://www.cttsx.com/,HTTP 404 页面不存在
+删除,gdfl/tongxin/index.html,,http://www.cttzj.com/,HTTP 404 页面不存在
+删除,gdfl/tongxin/index.html,,http://www.cttqh.com/,HTTP 404 页面不存在
+删除,gdfl/wenku/index.html,,http://www.so100.cn/,HTTP 404 页面不存在
+删除,gdfl/yingjian/index.html,,http://www.enet.com.cn/hardwares/,HTTP 404 页面不存在
+删除,gdfl/yingjian/index.html,,http://www.pchome.net/,HTTP 521（源站不可达）
+删除,gdfl/yingjian/index.html,,http://notebook.pchome.net/,HTTP 521（源站不可达）
+删除,gdfl/zhengfu/index.html,,http://www.mps.gov.cn,HTTP 521（源站不可达）
+删除,gdfl/zongjiao/index.html,,https://www.wutaishan.com/,HTTP 404 页面不存在
+删除,gdfl/zongjiao/index.html,,https://www.foxue.org/,端口拒绝连接
+删除,gdfl/zongjiao/index.html,,https://www.thetablet.co.uk/,HTTP 520（源站不可达）
+删除,gdfl/zongjiao/index.html,,https://www.putuoshan.com/,端口拒绝连接
+删除,shfw/baoxian/index.html,,http://db.auto.sohu.com/insurance.html,HTTP 404 页面不存在
+删除,shfw/baoxian/index.html,,http://house.focus.cn/common/modules/housemarket/housemarket3_grgjj.php,HTTP 404 页面不存在
+删除,shfw/caipiao/index.html,,https://www.ahflcp.com/,端口拒绝连接
+删除,shfw/caipiao/index.html,,https://www.jstc.com.cn/,端口拒绝连接
+删除,shfw/child/index.html,,http://www.tom61.com,DNS 解析失败
+删除,shfw/child/index.html,,http://www.61flash.com,端口拒绝连接
+删除,shfw/child/index.html,,http://www.baobao88.com,端口拒绝连接
+删除,shfw/child/index.html,,http://www.babytree.com/forum,HTTP 404 页面不存在
+删除,shfw/child/index.html,,https://baobao.baidu.com/,HTTP 404 页面不存在
+删除,shfw/child/index.html,,https://chinawch.org.cn/,端口拒绝连接
+删除,shfw/chongwu/index.html,,https://www.petlm.com/,HTTP 404 页面不存在
+删除,shfw/chongwu/index.html,,http://www.dog126.com/,HTTP 404 页面不存在
+删除,shfw/chongwu/index.html,,https://www.gougou.com/,端口拒绝连接
+删除,shfw/chongwu/index.html,,http://www.arowanahome.com/index.asp,DNS 解析失败
+删除,shfw/chongwu/index.html,,http://bbs.mychg.org/,DNS 解析失败
+删除,shfw/chongwu/index.html,,https://www.zhonghua.com/,HTTP 404 页面不存在
+删除,shfw/chongwu/index.html,,https://www.hmwang.com/,DNS 解析失败
+删除,shfw/chongwu/index.html,,http://www.chinapetho.com/home.asp,HTTP 404 页面不存在
+删除,shfw/chongwu/index.html,,http://www.guoxing-pet.com/,DNS 解析失败
+删除,shfw/chongwu/index.html,,https://www.ifaw.org/cn/,HTTP 404 页面不存在
+删除,shfw/chongwu/index.html,,http://www.insect-fans.com/bbs,HTTP 404 页面不存在
+删除,shfw/chuxing/index.html,,https://www.8684.cn/,DNS 解析失败
+删除,shfw/cool/index.html,,http://www.mumazha.com/,DNS 解析失败
+删除,shfw/cool/index.html,,https://www.baozoumanhua.com/,端口拒绝连接
+删除,shfw/cool/index.html,,https://kuaibao.qq.com/,DNS 解析失败
+删除,shfw/cool/index.html,,https://www.lengxiaohua.com/,HTTP 404 页面不存在
+删除,shfw/cool/index.html,,https://www.shizixiu.com/,端口拒绝连接
+删除,shfw/cool/index.html,,http://www.timetimetime.net/,DNS 解析失败
+删除,shfw/cool/index.html,,https://www.poocg.com/,DNS 解析失败
+删除,shfw/cool/index.html,,https://www.xiaorizi.com/,端口拒绝连接
+删除,shfw/daxue/index.html,,http://www.seu.edu.cn,HTTP 404 页面不存在
+删除,shfw/daxue/index.html,,http://www.gzu.edu.cn,HTTP 404 页面不存在
+删除,shfw/daxue/index.html,,http://bbs.sjtu.edu.cn,端口拒绝连接
+删除,shfw/english/index.html,,http://www.e-l-e.net.cn,HTTP 404 页面不存在
+删除,shfw/english/index.html,,http://www.taisha.org,端口拒绝连接
+删除,shfw/english/index.html,,http://bbs.gter.net/bbs/index.php,HTTP 404 页面不存在
+删除,shfw/fangchan/index.html,,http://www.ztsfc.net/,HTTP 404 页面不存在
+删除,shfw/fangchan/index.html,,http://www.youtx.com/,HTTP 404 页面不存在
+删除,shfw/fangchan/index.html,,http://soufun.com/house/tools.htm,DNS 解析失败
+删除,shfw/fangchan/index.html,,https://www.fang.com/calculator/,HTTP 404 页面不存在
+删除,shfw/fangchan/index.html,,http://www.swotbbs.com/,HTTP 404 页面不存在
+删除,shfw/fangchan/index.html,,https://www.steelcn.cn/,HTTP 404 页面不存在
+删除,shfw/fashion/index.html,,http://www.shelive.net/,HTTP 404 页面不存在
+删除,shfw/fashion/index.html,,https://www.zdface.com/,HTTP 404 页面不存在
+删除,shfw/gupiao/index.html,,http://stock.eastmoney.com/gpxuexiao.html,HTTP 404 页面不存在
+删除,shfw/gupiao/index.html,,http://www.cb.com.cn,HTTP 521（源站不可达）
+删除,shfw/gupiao/index.html,,http://quote.eastmoney.com/quote1_1.html,HTTP 404 页面不存在
+删除,shfw/gupiao/index.html,,http://quote.eastmoney.com/qihuo/listgn.html,HTTP 404 页面不存在
+删除,shfw/gupiao/index.html,,http://blog.sohu.com/business,HTTP 404 页面不存在
+删除,shfw/gupiao/index.html,,http://blog.sina.com.cn/yehong,HTTP 404 页面不存在
+删除,shfw/gupiao/index.html,,http://blog.sina.com.cn/chenqian,HTTP 404 页面不存在
+删除,shfw/gupiao/index.html,,http://www.safe.gov.cn/model_safe/index.html,HTTP 404 页面不存在
+删除,shfw/gupiao/index.html,,http://www.gw.com.cn/download/level2/index.html,HTTP 404 页面不存在
+删除,shfw/gupiao/index.html,,http://www.stockstar.com/service/download_tjxpda.asp,HTTP 404 页面不存在
+删除,shfw/jiaju/index.html,,http://www.jiazhuang6.com,HTTP 404 页面不存在
+删除,shfw/jiaju/index.html,,http://www.jiajuol.com,HTTP 404 页面不存在
+删除,shfw/jiaju/index.html,,http://www.zxdyw.com,HTTP 404 页面不存在
+删除,shfw/jiaju/index.html,,http://home.focus.cn/group/photoclass.php,HTTP 404 页面不存在
+删除,shfw/jiaju/index.html,,http://jiaju.sina.com.cn/design/gallery,HTTP 404 页面不存在
+删除,shfw/jiaju/index.html,,http://www.jiatx.com/tupian,HTTP 404 页面不存在
+删除,shfw/jiaju/index.html,,http://www.cnjiaju.com,HTTP 404 页面不存在
+删除,shfw/jiaju/index.html,,http://home.focus.cn/msglist/607,HTTP 404 页面不存在
+删除,shfw/jiaju/index.html,,http://home.focus.cn/group/calc/zxjsq_zong.php,HTTP 404 页面不存在
+删除,shfw/jiankang/index.html,,http://www.kanglu.com/,端口拒绝连接
+删除,shfw/jiankang/index.html,,http://www.iyangsheng.com/,HTTP 404 页面不存在
+删除,shfw/jiankang/index.html,,https://www.alijk.com/,HTTP 410 页面不存在
+删除,shfw/jiankang/index.html,,https://www.wiki8.com/,DNS 解析失败
+删除,shfw/jiankang/index.html,,http://www.sfda.gov.cn,DNS 解析失败
+删除,shfw/jijin/index.html,,http://fund.jrj.com.cn/fund,HTTP 404 页面不存在
+删除,shfw/jijin/index.html,,http://www.cnfund.cn,端口拒绝连接
+删除,shfw/jijin/index.html,,http://www.rtfund.com,端口拒绝连接
+删除,shfw/jijin/index.html,,http://www.mfcteda.com,HTTP 404 页面不存在
+删除,shfw/jijin/index.html,,http://www.ymfund.com,端口拒绝连接
+删除,shfw/jijin/index.html,,http://www.abchina.com/jijin/Fund,HTTP 404 页面不存在
+删除,shfw/jijin/index.html,,http://house.focus.cn/housemarket/housemarket3.php,HTTP 404 页面不存在
+删除,shfw/jijin/index.html,,http://goche.auto.sohu.com/calc_nu.html,HTTP 404 页面不存在
+删除,shfw/life/index.html,,http://www.dadou.com/,端口拒绝连接
+删除,shfw/life/index.html,,http://www.8684.cn/,DNS 解析失败
+删除,shfw/life/index.html,,http://www.chazidian.com/,HTTP 521（源站不可达）
+删除,shfw/life/index.html,,https://www.xiachufang.com/,HTTP 404 页面不存在
+删除,shfw/life/index.html,,https://www.beitaichufang.com/,DNS 解析失败
+删除,shfw/life/index.html,,http://www.dianping.com/promo/shanghai,HTTP 404 页面不存在
+删除,shfw/lvyou/index.html,,https://www.mapbar.com/,DNS 解析失败
+删除,shfw/map/index.html,,https://www.mapbar.com/,DNS 解析失败
+删除,shfw/map/index.html,,http://www.8684.cn,DNS 解析失败
+删除,shfw/meishi/index.html,,http://www.xiachufang.com/,HTTP 404 页面不存在
+删除,shfw/meishi/index.html,,http://www.beitaichufang.com/,DNS 解析失败
+删除,shfw/meishi/index.html,,http://www.beitaichufang.com/,DNS 解析失败
+删除,shfw/meishi/index.html,,https://www.meishitai.com/,DNS 解析失败
+删除,shfw/meitu/index.html,,https://www.sccnn.com/,端口拒绝连接
+删除,shfw/meitu/index.html,,https://www.sucaitianxia.com/,端口拒绝连接
+删除,shfw/nba/index.html,,https://theathletic.com/,端口拒绝连接
+删除,shfw/shouji/index.html,,https://www.moxiu.com/,端口拒绝连接
+删除,shfw/shouji/index.html,,http://www.enet.com.cn/emobile/,HTTP 404 页面不存在
+删除,shfw/shouji/index.html,,https://www.taf.net.cn/,端口拒绝连接
+删除,shfw/video/index.html,,https://www.yingshi.com/,端口拒绝连接
+删除,shfw/zhaopin/index.html,,http://www.nbrc.com.cn/nb,HTTP 404 页面不存在
+删除,shfw/zhaopin/index.html,,http://www.hbsc.cn,HTTP 404 页面不存在
+删除,shfw/zhaopin/index.html,,http://www.jiaoshi.com.cn,HTTP 404 页面不存在
+删除,xxyl/aihao/index.html,,https://www.xiachufang.com/,HTTP 404 页面不存在
+删除,xxyl/donman/index.html,,https://www.manhuadb.com/,端口拒绝连接
+删除,xxyl/donman/index.html,,https://www.manhuatai.com/,HTTP 404 页面不存在
+删除,xxyl/jiaoyou/index.html,,https://www.jimuapp.com/,端口拒绝连接
+删除,xxyl/movie/tv/index.html,,https://www.smg.cn/,HTTP 521（源站不可达）
+删除,xxyl/movie/tv/index.html,,https://www.sdtv.cn/,端口拒绝连接
+删除,xxyl/shequ/blog/index.html,,https://medium.com/,端口拒绝连接
+删除,xxyl/shequ/flarum/index.html,,https://s.mi.cn/,HTTP 404 页面不存在
+删除,xxyl/shequ/flarum/luntan/index.html,,https://www.hualongxiang.com/,HTTP 410 页面不存在
+删除,xxyl/shequ/index.html,,https://www.hualongxiang.com/,HTTP 410 页面不存在
+删除,xxyl/yinyue/index.html,,https://www.ear0.com/,HTTP 521（源站不可达）
+删除,xxyl/youxi/shouyo/index.html,,https://www.gamelook.com.cn/,端口拒绝连接
+删除,xxyl/youxi/wangyo/index.html,,https://ff.sdo.com/,HTTP 404 页面不存在
+删除,xxyl/youxi/wangyo/index.html,,https://mxd.sdo.com/,HTTP 404 页面不存在
+删除,xxyl/youxi/wangyo/index.html,,https://aion.sdo.com/,HTTP 404 页面不存在
+删除,xxyl/youxi/xiaoyox/index.html,,https://game.weixin.qq.com/,HTTP 404 页面不存在
+删除,xxyl/yule/index.html,,https://www.guduomedia.com/,端口拒绝连接
+删除,yykf/cunchu/index.html,,https://www.storj.io/,端口拒绝连接
+删除,yykf/cunchu/index.html,,https://www.deershare.com/,DNS 解析失败
+删除,yykf/design/index.html,,http://www.webshu.net,HTTP 404 页面不存在
+删除,yykf/idc/index.html,,https://www.aliyun.com/product/website,HTTP 404 页面不存在
+删除,yykf/idc/index.html,,https://www.dnion.com/,端口拒绝连接
+删除,yykf/idc/index.html,,https://www.ksyun.com/product/cdn/,HTTP 404 页面不存在
+删除,yykf/index.html,,http://soft.gougou.com,端口拒绝连接
+删除,yykf/index.html,,http://www.pchome.net/,HTTP 521（源站不可达）
+删除,yykf/it/index.html,,http://www.pchome.net/,HTTP 521（源站不可达）
+删除,yykf/it/index.html,,http://notebook.pchome.net/,HTTP 521（源站不可达）
+删除,yykf/it/index.html,,http://www.enet.com.cn/hardwares/,HTTP 404 页面不存在
+删除,yykf/soft/index.html,,http://soft.gougou.com,端口拒绝连接
+删除,yykf/soft/index.html,,http://www.ycff.com,HTTP 404 页面不存在
+删除,yykf/soft/index.html,,https://bbs.ruanmei.com/,端口拒绝连接
+删除,yykf/soft/index.html,,http://drivers.qudong.com,HTTP 410 页面不存在
+删除,yykf/soft/index.html,,http://www.kuaibo.com/download.html,HTTP 404 页面不存在
+删除,yykf/tool/index.html,,https://etax.chinatax.gov.cn/,HTTP 404 页面不存在
+删除,yykf/tool/index.html,,https://www.mps.gov.cn/,HTTP 521（源站不可达）
+删除,yykf/tool/index.html,,http://www.mtime.com/showtime/,HTTP 404 页面不存在
+删除,yykf/tool/index.html,,http://www.jctrans.com/tool/dm.htm,HTTP 404 页面不存在
+删除,yykf/tool/index.html,,http://www.jsyks.com/Tools/cphmcx/,HTTP 404 页面不存在
+删除,yykf/tool/index.html,,http://www.sogou.com/websearch/features/standardtimeDetail.jsp,HTTP 404 页面不存在
+删除,yykf/tool/index.html,,http://www.8684.cn/,DNS 解析失败
+删除,yykf/tool/index.html,,http://www.sogou.com/features/ip.jsp,HTTP 404 页面不存在
+删除,yykf/tool/index.html,,http://www.id5.cn/desktop/index.jsp?icpcode=bhc26,HTTP 404 页面不存在
+删除,yykf/tool/index.html,,http://www.zdic.net/appendix/f27.htm,HTTP 404 页面不存在
+删除,yykf/tool/index.html,,https://www.qiming.com/,HTTP 404 页面不存在
+删除,yykf/tool/index.html,,http://db.auto.sohu.com/price/,HTTP 404 页面不存在
+删除,yykf/tool/index.html,,http://www.zdic.net/appendix/f7.htm,HTTP 404 页面不存在
+新增,difang/anhui.html,安徽省人民政府,https://www.ah.gov.cn/,已连通校验
+新增,difang/anhui.html,安徽省交通运输厅,https://jtt.ah.gov.cn/,已连通校验
+新增,difang/beijing.html,北京市人民政府,https://www.beijing.gov.cn/,已连通校验
+新增,difang/beijing.html,北京市交通委员会,https://jtw.beijing.gov.cn/,已连通校验
+新增,difang/beijing.html,北京日报,https://www.beijingdaily.com.cn/,已连通校验
+新增,difang/chongqing.html,重庆市人民政府,https://www.cq.gov.cn/,已连通校验
+新增,difang/chongqing.html,重庆市交通局,https://jtj.cq.gov.cn/,已连通校验
+新增,difang/fujian.html,福建省人民政府,https://www.fujian.gov.cn/,已连通校验
+新增,difang/fujian.html,福建省交通运输厅,https://jtyst.fujian.gov.cn/,已连通校验
+新增,difang/fujian.html,东南网,https://www.fjsen.com/,已连通校验
+新增,difang/gansu.html,甘肃省人民政府,https://www.gansu.gov.cn/,已连通校验
+新增,difang/gansu.html,每日甘肃网,https://www.gansudaily.com.cn/,已连通校验
+新增,difang/guangdong.html,广东省人民政府,https://www.gd.gov.cn/,已连通校验
+新增,difang/guangdong.html,广东省交通运输厅,https://td.gd.gov.cn/,已连通校验
+新增,difang/guizhou.html,贵州省人民政府,https://www.guizhou.gov.cn/,已连通校验
+新增,difang/guizhou.html,多彩贵州网,https://www.gog.cn/,已连通校验
+新增,difang/guizhou.html,贵州省交通运输厅,https://jt.guizhou.gov.cn/,已连通校验
+新增,difang/hainan.html,海南省人民政府,https://www.hainan.gov.cn/,已连通校验
+新增,difang/hainan.html,海南省交通运输厅,https://jt.hainan.gov.cn/,已连通校验
+新增,difang/hainan.html,海南日报,https://www.hinews.cn/,已连通校验
+新增,difang/hebei.html,河北省人民政府,https://www.hebei.gov.cn/,已连通校验
+新增,difang/hebei.html,河北省交通运输厅,https://jtt.hebei.gov.cn/,已连通校验
+新增,difang/heilongjiang.html,黑龙江省人民政府,https://www.hlj.gov.cn/,已连通校验
+新增,difang/heilongjiang.html,黑龙江省交通运输厅,https://jt.hlj.gov.cn/,已连通校验
+新增,difang/henan.html,河南省人民政府,https://www.henan.gov.cn/,已连通校验
+新增,difang/henan.html,河南省交通运输厅,https://jtyst.henan.gov.cn/,已连通校验
+新增,difang/hongkong.html,文汇报,https://www.wenweipo.com/,已连通校验
+新增,difang/hubei.html,湖北省人民政府,https://www.hubei.gov.cn/,已连通校验
+新增,difang/hubei.html,湖北省交通运输厅,https://jtt.hubei.gov.cn/,已连通校验
+新增,difang/hunan.html,红网,https://www.rednet.cn/,已连通校验
+新增,difang/jiangsu.html,江苏省人民政府,https://www.jiangsu.gov.cn/,已连通校验
+新增,difang/jiangsu.html,江苏省交通运输厅,https://jtyst.jiangsu.gov.cn/,已连通校验
+新增,difang/jiangsu.html,新华报业网,https://www.xhby.net/,已连通校验
+新增,difang/jilin.html,吉林省人民政府,https://www.jl.gov.cn/,已连通校验
+新增,difang/jilin.html,中国吉林网,https://www.chinajilin.com.cn/,已连通校验
+新增,difang/jilin.html,吉林省交通运输厅,https://jtyst.jl.gov.cn/,已连通校验
+新增,difang/liaoning.html,辽宁省人民政府,https://www.ln.gov.cn/,已连通校验
+新增,difang/macao.html,澳门旅游局,https://www.macaotourism.gov.mo/,已连通校验
+新增,difang/neimenggu.html,内蒙古自治区人民政府,https://www.nmg.gov.cn/,已连通校验
+新增,difang/neimenggu.html,内蒙古交通运输厅,https://jtyst.nmg.gov.cn/,已连通校验
+新增,difang/neimenggu.html,正北方网,https://www.northnews.cn/,已连通校验
+新增,difang/ningxia.html,宁夏回族自治区人民政府,https://www.nx.gov.cn/,已连通校验
+新增,difang/ningxia.html,宁夏交通运输厅,https://jtt.nx.gov.cn/,已连通校验
+新增,difang/qinghai.html,青海省交通运输厅,https://jtyst.qinghai.gov.cn/,已连通校验
+新增,difang/shandong.html,山东省交通运输厅,https://jtt.shandong.gov.cn/,已连通校验
+新增,difang/shanghai.html,上海市人民政府,https://www.shanghai.gov.cn/,已连通校验
+新增,difang/shanghai.html,上海市交通委员会,https://jtw.sh.gov.cn/,已连通校验
+新增,difang/shanxi.html,陕西省人民政府,https://www.shaanxi.gov.cn/,已连通校验
+新增,difang/shanxi.html,陕西省交通运输厅,https://jtyst.shaanxi.gov.cn/,已连通校验
+新增,difang/shanxi2.html,山西省人民政府,https://www.shanxi.gov.cn/,已连通校验
+新增,difang/shanxi2.html,山西省交通运输厅,https://jtyst.shanxi.gov.cn/,已连通校验
+新增,difang/shanxi2.html,黄河新闻网,https://www.sxgov.cn/,已连通校验
+新增,difang/sichuan.html,四川省交通运输厅,https://jtt.sc.gov.cn/,已连通校验
+新增,difang/taiwan.html,台湾政府入口网,https://www.gov.tw/,已连通校验
+新增,difang/taiwan.html,中时新闻网,https://www.chinatimes.com/,已连通校验
+新增,difang/taiwan.html,台湾观光局,https://www.taiwan.net.tw/,已连通校验
+新增,difang/tianjin.html,天津市人民政府,https://www.tj.gov.cn/,已连通校验
+新增,difang/tianjin.html,天津市交通运输委员会,https://jtys.tj.gov.cn/,已连通校验
+新增,difang/xinjiang.html,新疆交通运输厅,https://jtyst.xinjiang.gov.cn/,已连通校验
+新增,difang/xinjiang.html,新疆维吾尔自治区人民政府,https://www.xinjiang.gov.cn/,已连通校验
+新增,difang/xinjiang.html,天山网,https://www.ts.cn/,已连通校验
+新增,difang/xizang.html,西藏自治区人民政府,https://www.xizang.gov.cn/,已连通校验
+新增,difang/xizang.html,西藏交通运输厅,https://jtt.xizang.gov.cn/,已连通校验
+新增,difang/yunnan.html,云南省交通运输厅,https://jtyst.yn.gov.cn/,已连通校验
+新增,difang/yunnan.html,云南省人民政府,https://www.yn.gov.cn/,已连通校验
+新增,difang/zhejiang.html,浙江省人民政府,https://www.zj.gov.cn/,已连通校验
+新增,gdfl/bank/index.html,中国工商银行,https://www.icbc.com.cn/,已连通校验
+新增,gdfl/bank/index.html,中国农业银行,https://www.abchina.com/,已连通校验
+新增,gdfl/desktop/index.html,Wallpaper Abyss,https://wall.alphacoders.com/,已连通校验
+新增,gdfl/desktop/index.html,10Wallpaper,https://10wallpaper.com/,已连通校验
+新增,gdfl/desktop/index.html,Desktop Nexus,https://www.desktopnexus.com/,已连通校验
+新增,gdfl/gongyi/index.html,联劝网,https://www.lianquan.org/,已连通校验
+新增,gdfl/guowai/index.html,Bing,https://www.bing.com/,已连通校验
+新增,gdfl/guowai/index.html,Ecosia,https://www.ecosia.org/,已连通校验
+新增,gdfl/guowai/index.html,Mojeek,https://www.mojeek.com/,已连通校验
+新增,gdfl/hangye/index.html,我的钢铁网,https://www.mysteel.com/,已连通校验
+新增,gdfl/hangye/index.html,阿里巴巴1688,https://www.1688.com/,已连通校验
+新增,gdfl/hangye/index.html,环球资源,https://www.globalsources.com/,已连通校验
+新增,gdfl/hangye/index.html,生意社,https://www.100ppi.com/,已连通校验
+新增,gdfl/jiaoyu/index.html,学堂在线,https://www.xuetangx.com/,已连通校验
+新增,gdfl/jiaoyu/index.html,网易公开课,https://open.163.com/,已连通校验
+新增,gdfl/jiaoyu/index.html,中国大学MOOC,https://www.icourse163.org/,已连通校验
+新增,gdfl/kaoshi/index.html,高考网,https://www.gaokao.com/,已连通校验
+新增,gdfl/kaoshi/index.html,考研帮,https://www.kaoyan.com/,已连通校验
+新增,gdfl/kaoshi/index.html,学信网,https://www.chsi.com.cn/,已连通校验
+新增,gdfl/kaoshi/index.html,研招网,https://yz.chsi.com.cn/,已连通校验
+新增,gdfl/keji/index.html,环球科学,https://www.huanqiukexue.com/,已连通校验
+新增,gdfl/keji/index.html,科技日报,https://www.stdaily.com/,已连通校验
+新增,gdfl/lady/index.html,蘑菇街,https://www.mogujie.com/,已连通校验
+新增,gdfl/law/index.html,中国审判流程信息公开网,https://splcgk.court.gov.cn/,已连通校验
+新增,gdfl/law/index.html,中国执行信息公开网,http://zxgk.court.gov.cn/,已连通校验
+新增,gdfl/law/index.html,OpenLaw,http://openlaw.cn/,已连通校验
+新增,gdfl/liuxue/index.html,金吉列留学,https://www.jjl.cn/,已连通校验
+新增,gdfl/mulu/index.html,搜狗搜索,https://www.sogou.com/,已连通校验
+新增,gdfl/mulu/index.html,360搜索,https://www.so.com/,已连通校验
+新增,gdfl/mulu/index.html,必应搜索,https://cn.bing.com/,已连通校验
+新增,gdfl/mulu/index.html,百度搜索,https://www.baidu.com/,已连通校验
+新增,gdfl/mulu/index.html,站长工具,https://tool.chinaz.com/,已连通校验
+新增,gdfl/quyi/index.html,中国京剧艺术网,https://www.jingju.com/,已连通校验
+新增,gdfl/quyi/index.html,戏曲网,https://www.xiquw.com/,已连通校验
+新增,gdfl/quyi/index.html,喜马拉雅,https://www.ximalaya.com/,已连通校验
+新增,gdfl/quyi/index.html,蜻蜓FM,https://www.qingting.fm/,已连通校验
+新增,gdfl/quyi/index.html,央视戏曲频道,https://cctv.com/,已连通校验
+新增,gdfl/shadu/index.html,卡巴斯基中国,https://www.kaspersky.com.cn/,已连通校验
+新增,gdfl/sheying/index.html,图虫,https://tuchong.com/,已连通校验
+新增,gdfl/sheying/index.html,DPReview,https://www.dpreview.com/,已连通校验
+新增,gdfl/shuma/index.html,天极网,https://www.yesky.com/,已连通校验
+新增,gdfl/shuma/index.html,雷锋网,https://www.leiphone.com/,已连通校验
+新增,gdfl/tongxin/index.html,人民邮电报,https://www.cnii.com.cn/,已连通校验
+新增,gdfl/tongxin/index.html,中国卫通,https://www.chinasatcom.com/,已连通校验
+新增,gdfl/wenku/index.html,豆丁网,https://www.docin.com/,已连通校验
+新增,gdfl/wenku/index.html,万方数据,https://www.wanfangdata.com.cn/,已连通校验
+新增,gdfl/yingjian/index.html,快科技,https://www.mydrivers.com/,已连通校验
+新增,gdfl/zhengfu/index.html,全国人大网,http://www.npc.gov.cn/,已连通校验
+新增,shfw/aihao/index.html,书法空间,https://www.9610.com/,已连通校验
+新增,shfw/baoxian/index.html,中国人寿,https://www.chinalife.com.cn/,已连通校验
+新增,shfw/baoxian/index.html,中国平安,https://www.pingan.com/,已连通校验
+新增,shfw/baoxian/index.html,中国太平洋保险,https://www.cpic.com.cn/,已连通校验
+新增,shfw/car/index.html,懂车帝,https://www.dongchedi.com/,已连通校验
+新增,shfw/child/index.html,巧虎中国,https://www.qiaohu.com/,已连通校验
+新增,shfw/child/index.html,贝瓦网,https://www.beva.com/,已连通校验
+新增,shfw/child/index.html,儿童资源网,https://www.61ertong.com/,已连通校验
+新增,shfw/chongwu/index.html,Petfinder,https://www.petfinder.com/,已连通校验
+新增,shfw/chongwu/index.html,ASPCA,https://www.aspca.org/,已连通校验
+新增,shfw/chongwu/index.html,RSPCA,https://www.rspca.org.uk/,已连通校验
+新增,shfw/chongwu/index.html,PetMD,https://www.petmd.com/,已连通校验
+新增,shfw/chongwu/index.html,The Spruce Pets,https://www.thesprucepets.com/,已连通校验
+新增,shfw/chongwu/index.html,宠物营养与健康,https://www.petco.com/,已连通校验
+新增,shfw/chuxing/index.html,一嗨租车,https://www.1hai.cn/,已连通校验
+新增,shfw/cool/index.html,单向空间,https://www.owspace.com/,已连通校验
+新增,shfw/cool/index.html,TOPYS,https://www.topys.cn/,已连通校验
+新增,shfw/cool/index.html,数字尾巴,https://www.dgtle.com/,已连通校验
+新增,shfw/cool/index.html,理想生活实验室,https://www.toodaylab.com/,已连通校验
+新增,shfw/cool/index.html,太平洋电脑网创意,https://www.pconline.com.cn/,已连通校验
+新增,shfw/cool/index.html,开眼,https://www.eyepetizer.net/,已连通校验
+新增,shfw/cool/index.html,花瓣网,https://huaban.com/,已连通校验
+新增,shfw/daxue/index.html,学信网,https://www.chsi.com.cn/,已连通校验
+新增,shfw/daxue/index.html,中国研究生招生信息网,https://yz.chsi.com.cn/,已连通校验
+新增,shfw/daxue/index.html,中国大学MOOC,https://www.icourse163.org/,已连通校验
+新增,shfw/daxue/index.html,阳光高考,https://gaokao.chsi.com.cn/,已连通校验
+新增,shfw/daxue/index.html,教育部,https://www.moe.gov.cn/,已连通校验
+新增,shfw/english/index.html,有道词典,https://dict.youdao.com/,已连通校验
+新增,shfw/english/index.html,可可英语,https://www.kekenet.com/,已连通校验
+新增,shfw/english/index.html,中国日报英文版,https://www.chinadaily.com.cn/,已连通校验
+新增,shfw/fangchan/index.html,安居客,https://www.anjuke.com/,已连通校验
+新增,shfw/fangchan/index.html,诸葛找房,https://www.zhuge.com/,已连通校验
+新增,shfw/football/index.html,虎扑体育,https://www.hupu.com/,已连通校验
+新增,shfw/gupiao/index.html,同花顺行情中心,https://q.10jqka.com.cn/,已连通校验
+新增,shfw/gupiao/index.html,腾讯自选股,https://gu.qq.com/,已连通校验
+新增,shfw/gupiao/index.html,富途牛牛,https://www.futunn.com/,已连通校验
+新增,shfw/gupiao/index.html,新浪财经行情中心,https://vip.stock.finance.sina.com.cn/mkt/,已连通校验
+新增,shfw/gupiao/index.html,东方财富网,https://www.eastmoney.com/,已连通校验
+新增,shfw/gupiao/index.html,巨潮资讯网,https://www.cninfo.com.cn/,已连通校验
+新增,shfw/jiaju/index.html,中华建材网,https://www.jc001.cn/,已连通校验
+新增,shfw/jiaju/index.html,装修保障网,https://www.bzw315.com/,已连通校验
+新增,shfw/jiankang/index.html,中国疾病预防控制中心,https://www.chinacdc.cn/,已连通校验
+新增,shfw/jiankang/index.html,用药助手,https://drugs.dxy.cn/,已连通校验
+新增,shfw/jiankang/index.html,国家药品监督管理局,https://www.nmpa.gov.cn/,已连通校验
+新增,shfw/jiankang/index.html,中国居民营养与健康,https://www.chinanutri.cn/,已连通校验
+新增,shfw/jijin/index.html,韭圈儿,https://www.jiucaishuo.com/,已连通校验
+新增,shfw/jijin/index.html,蚂蚁财富,https://www.antfortune.com/,已连通校验
+新增,shfw/jijin/index.html,天天基金网,https://fund.eastmoney.com/,已连通校验
+新增,shfw/jijin/index.html,中国证监会,https://www.csrc.gov.cn/,已连通校验
+新增,shfw/life/index.html,转转,https://www.zhuanzhuan.com/,已连通校验
+新增,shfw/life/index.html,闲鱼,https://www.goofish.com/,已连通校验
+新增,shfw/life/index.html,大众点评,https://www.dianping.com/,已连通校验
+新增,shfw/life/index.html,美团,https://www.meituan.com/,已连通校验
+新增,shfw/life/index.html,支付宝,https://www.alipay.com/,已连通校验
+新增,shfw/life/index.html,饿了么,https://www.ele.me/,已连通校验
+新增,shfw/life/index.html,58到家,https://www.daojia.com/,已连通校验
+新增,shfw/lvyou/index.html,马蜂窝,https://www.mafengwo.cn/,已连通校验
+新增,shfw/mall/index.html,网易严选,https://you.163.com/,已连通校验
+新增,shfw/man/index.html,GQ中国,https://www.gq.com.cn/,已连通校验
+新增,shfw/man/index.html,什么值得买,https://www.smzdm.com/,已连通校验
+新增,shfw/man/index.html,果壳网,https://www.guokr.com/,已连通校验
+新增,shfw/meishi/index.html,豆果美食,https://www.douguo.com/,已连通校验
+新增,shfw/meishi/index.html,中国烹饪协会,https://www.ccas.com.cn/,已连通校验
+新增,shfw/shouji/index.html,快科技,https://www.mydrivers.com/,已连通校验
+新增,shfw/shouji/index.html,苹果中国官网,https://www.apple.com.cn/,已连通校验
+新增,shfw/star/index.html,新浪娱乐,https://ent.sina.com.cn/,已连通校验
+新增,shfw/star/index.html,腾讯娱乐,https://ent.qq.com/,已连通校验
+新增,shfw/video/index.html,爱奇艺,https://www.iqiyi.com/,已连通校验
+新增,shfw/video/index.html,优酷,https://www.youku.com/,已连通校验
+新增,shfw/weibo/index.html,抖音,https://www.douyin.com/,已连通校验
+新增,shfw/xingzuo/index.html,星座乐,https://www.xingzuole.com/,已连通校验
+新增,xxyl/aihao/index.html,果壳网,https://www.guokr.com/,已连通校验
+新增,xxyl/movie/index.html,IMDb,https://www.imdb.com/,已连通校验
+新增,xxyl/movie/tv/index.html,央视频,https://www.yangshipin.cn/,已连通校验
+新增,xxyl/movie/video/index.html,Letterboxd,https://letterboxd.com/,已连通校验
+新增,xxyl/shequ/blog/index.html,搜狐博客,https://blog.sohu.com/,已连通校验
+新增,xxyl/shequ/blog/index.html,知乎,https://www.zhihu.com/,已连通校验
+新增,xxyl/shequ/flarum/index.html,InfoQ中文,https://www.infoq.cn/,已连通校验
+新增,xxyl/tuhua/index.html,堆糖,https://www.duitang.com/,已连通校验
+新增,xxyl/tuhua/tuku/index.html,沙沙野,https://www.ssyer.com/,已连通校验
+新增,xxyl/tuhua/tuku/index.html,Stocksnap,https://stocksnap.io/,已连通校验
+新增,xxyl/tuhua/tuku/index.html,Publicdomainpictures,https://www.publicdomainpictures.net/,已连通校验
+新增,xxyl/tuhua/tuku/index.html,Burst,https://burst.shopify.com/,已连通校验
+新增,xxyl/tuhua/tushe/index.html,图怪兽,https://818ps.com/,已连通校验
+新增,xxyl/tushe/index.html,人人秀,https://www.rrx.cn/,已连通校验
+新增,xxyl/xiaohua/index.html,极趣社区,https://www.jiqunet.com/,已连通校验
+新增,xxyl/xiaoshuo/xiaos/index.html,网易云阅读,https://yuedu.163.com/,已连通校验
+新增,xxyl/xiaoshuo/xiaos/index.html,藏书馆,https://www.cangshuguan.com/,已连通校验
+新增,xxyl/xinwen/index.html,央视网,https://www.cctv.com/,已连通校验
+新增,xxyl/youxi/danji/index.html,Epic游戏商城,https://www.epicgames.com/,已连通校验
+新增,xxyl/youxi/danji/index.html,WeGame,https://www.wegame.com.cn/,已连通校验
+新增,xxyl/youxi/danji/index.html,IGN中国,https://www.ign.com.cn/,已连通校验
+新增,xxyl/youxi/shouyo/index.html,华为应用市场,https://appgallery.huawei.com/,已连通校验
+新增,xxyl/youxi/wangyo/index.html,17173,https://www.17173.com/,已连通校验
+新增,xxyl/youxi/wangyo/index.html,多玩游戏网,https://www.duowan.com/,已连通校验
+新增,xxyl/youxi/wangyo/index.html,新浪游戏,https://games.sina.com.cn/,已连通校验
+新增,xxyl/youxi/wangyo/index.html,178游戏网,https://www.178.com/,已连通校验
+新增,xxyl/youxi/wangyo/index.html,腾讯游戏,https://game.qq.com/,已连通校验
+新增,xxyl/youxi/xiaoyox/index.html,87G小游戏,https://www.87g.com/,已连通校验
+新增,xxyl/youxi/xiaoyox/index.html,麻球游戏,https://www.mochi.com/,已连通校验
+新增,xxyl/youxi/yeyou/index.html,游族网络,https://www.youzu.com/,已连通校验
+新增,xxyl/yule/index.html,明星网,https://www.mingxing.com/,已连通校验
+新增,yykf/ai/index.html,OpenAI,https://openai.com/,已连通校验
+新增,yykf/cunchu/index.html,城通网盘,https://www.ctfile.com/,已连通校验
+新增,yykf/design/index.html,稿定设计,https://www.gaoding.com/,已连通校验
+新增,yykf/design/index.html,Canva可画,https://www.canva.cn/,已连通校验
+新增,yykf/design/index.html,Figma,https://www.figma.com/,已连通校验
+新增,yykf/it/index.html,IT之家,https://www.ithome.com/,已连通校验
+新增,yykf/kaiyuan/index.html,npm,https://www.npmjs.com/,已连通校验
+新增,yykf/qiye/index.html,天眼查,https://www.tianyancha.com/,已连通校验
+新增,yykf/qiye/index.html,企查查,https://www.qcc.com/,已连通校验
+新增,yykf/soft/index.html,太平洋下载中心,https://dl.pconline.com.cn/,已连通校验
+新增,yykf/soft/index.html,ZOL软件下载,https://soft.zol.com.cn/,已连通校验
+新增,yykf/soft/index.html,腾讯软件中心,https://pc.qq.com/,已连通校验
+新增,yykf/soft/index.html,天空下载,https://www.skycn.com/,已连通校验
+新增,yykf/tool/index.html,开源中国在线工具,https://tool.oschina.net/,已连通校验
+新增,yykf/tool/index.html,JSON在线解析,https://www.json.cn/,已连通校验
+新增,yykf/tool/index.html,Regex101,https://regex101.com/,已连通校验
+新增,yykf/tool/index.html,世界时间,https://time.is/,已连通校验
+新增,yykf/tool/index.html,Base64 在线编码,https://www.base64encode.org/,已连通校验
+新增,yykf/tool/index.html,支付宝,https://www.alipay.com/,已连通校验
+新增,yykf/xitong/index.html,MSDN我告诉你,https://next.itellyou.cn/,已连通校验
